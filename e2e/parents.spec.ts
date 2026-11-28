@@ -22,21 +22,20 @@ test('homepage explains the product and shows both exact prices', async ({ page 
   await expect(page.locator('.ph-plan.featured')).toHaveCount(1); // $25 plan gets stronger emphasis
 });
 
-test('all navigation links are functional', async ({ page }) => {
+test('navigation works and content links now meet the access gate when signed out', async ({ page }) => {
+  // Learning routes require an approved account (owner decision): they land on
+  // the gate, not straight into the content.
   await page.getByRole('link', { name: 'Learn Somali' }).first().click();
-  await expect(page.getByText('KU SOO DHAWOOW · DUGSIGA AF-SOOMAALIGA')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Akoon ayaa loo baahan yahay' })).toBeVisible();
   await page.goto('/');
   await page.getByRole('link', { name: 'Reading Books' }).first().click();
-  await expect(page.getByRole('heading', { name: 'Toob buugaag ah oo Af-Soomaali ah' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Akoon ayaa loo baahan yahay' })).toBeVisible();
   await page.goto('/');
   await page.getByRole('link', { name: 'Phonics' }).first().click();
-  await expect(page.getByRole('heading', { name: 'Salam, saaxiib!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Akoon ayaa loo baahan yahay' })).toBeVisible();
   await page.goto('/');
   await page.getByRole('link', { name: 'Somali Literature' }).first().click();
-  await expect(page.getByRole('heading', { name: /Hadraawi/ }).first()).toBeVisible();
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Speaking' }).first().click();
-  await expect(page).toHaveURL(/#\/stage\//);
+  await expect(page.getByRole('heading', { name: 'Akoon ayaa loo baahan yahay' })).toBeVisible();
 });
 
 test('book carousel shows every cover, navigates, and links into the reader', async ({ page }) => {
@@ -49,20 +48,23 @@ test('book carousel shows every cover, navigates, and links into the reader', as
   await expect(page.locator('.ph-car-detail h3')).not.toHaveText(first ?? '');
   await page.getByRole('button', { name: 'Buuggii hore' }).click();
   await expect(page.locator('.ph-car-detail h3')).toHaveText(first ?? '');
-  // the focused book opens the reader in one click
+  // the focused book's reader link is present; signed-out, it meets the gate
   await page.getByRole('link', { name: /Akhri buugga/ }).click();
-  await expect(page.getByText('Bogga 1 / 5').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Akoon ayaa loo baahan yahay' })).toBeVisible();
 });
 
 test('checkout and account entry points open honestly without simulating payment', async ({ page }) => {
   await page.getByRole('button', { name: 'Hel Website Access', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('lama xidhin');
-  await expect(page.getByRole('dialog')).toContainText('never simulates a payment');
+  await expect(page.getByRole('dialog')).toContainText('Halkan lacag lama bixin');
+  await expect(page.getByRole('dialog')).toContainText('access request');
   await expect(page.getByRole('dialog')).toContainText('$5.99');
+  await expect(page.getByRole('link', { name: 'Samee akoon · Create account' })).toHaveAttribute('href', '#/signup?plan=sr-website-access');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Create Account' }).click();
-  await expect(page.getByRole('dialog')).toContainText('akoon-yaraynta weli lama xidhin');
+  // Account entry points go to the real Supabase-backed auth pages.
+  await page.getByRole('link', { name: 'Create Account' }).click();
+  await expect(page).toHaveURL(/#\/signup/);
+  await expect(page.getByRole('heading', { name: 'Abuur akoon' })).toBeVisible();
 });
 
 test('faq accordion works', async ({ page }) => {

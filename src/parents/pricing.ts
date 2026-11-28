@@ -14,6 +14,18 @@ export type BillingPeriod = 'monthly' | 'annual' | 'one-time';
 
 export type PlanId = 'website' | 'full';
 
+import type { AccessPlanId } from '../access/access';
+
+/**
+ * The `public.subscription_plans` row each advertised plan maps to when the
+ * access request is filed. The ids must match the database exactly; the
+ * server rejects a plan that does not belong to this site.
+ */
+export const PLAN_ACCESS_IDS: Record<PlanId, AccessPlanId> = {
+  website: 'sr-website-access',
+  full: 'sr-website-lessons',
+};
+
 export type Plan = {
   id: PlanId;
   name: string;

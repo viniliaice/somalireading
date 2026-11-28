@@ -1,0 +1,167 @@
+/* Access gate + account page — reuses the parents.css blue/cream tokens,
+   which are always imported alongside these components. */
+
+.acc-main {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 34px 18px 44px;
+}
+
+.acc-page h1, .acc-page h2, .acc-page h3 { font-family: 'Nunito', sans-serif; }
+
+.acc-card {
+  width: min(560px, 100%);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 30px 28px 26px;
+  box-shadow: 0 20px 44px rgba(23, 32, 63, 0.12);
+}
+
+.acc-account { justify-content: flex-start; padding-top: 40px; }
+.acc-account .acc-card { width: min(680px, 100%); }
+
+.acc-account > h1 { margin: 0; color: var(--navy); font-size: 28px; letter-spacing: -0.4px; }
+.acc-sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+.acc-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-family: 'Nunito', sans-serif;
+  color: var(--blue-deep);
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.acc-identity-page { width: min(680px, 100%); }
+
+.acc-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--blue-deep);
+  background: var(--white);
+  color: var(--blue-deep);
+  border-radius: 10px;
+  padding: 6px 11px;
+  font: 800 12px 'Nunito', sans-serif;
+  cursor: pointer;
+  flex: none;
+}
+
+.acc-refresh:hover { background: var(--blue); color: #fff; }
+.acc-refresh:disabled { opacity: .6; cursor: wait; }
+
+/* loading / config error */
+.acc-loading { text-align: center; color: var(--muted); display: grid; justify-items: center; gap: 6px; }
+.acc-loading p { margin: 0; font-size: 13.5px; }
+.acc-loading p[lang="en"] { font-size: 12px; }
+.acc-spin { animation: acc-rotate .9s linear infinite; color: var(--blue); }
+@keyframes acc-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.acc-config-error h1, .acc-config-error h2 { margin: 0 0 8px; color: var(--navy); }
+.acc-config-error p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0 0 14px; }
+
+/* signed-out prompt */
+.acc-prompt { text-align: center; }
+.acc-prompt-icon { font-size: 40px; }
+.acc-prompt h1 { margin: 10px 0 6px; color: var(--navy); font-size: 25px; letter-spacing: -0.4px; }
+.acc-prompt p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.acc-prompt p[lang="en"] { font-size: 12.5px; }
+.acc-actions { justify-content: center; margin: 16px 0 4px; }
+.acc-back { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-weight: 800; font-size: 13px; text-decoration: none; margin-top: 14px; justify-self: center; }
+.acc-back:hover { gap: 10px; }
+
+/* state notice */
+.acc-notice { text-align: center; display: grid; justify-items: center; gap: 9px; color: var(--navy); }
+.acc-notice svg { color: var(--blue); }
+.acc-notice[data-state="suspended"] svg, .acc-notice[data-state="revoked"] svg { color: var(--terra); }
+.acc-notice[data-state="pending"] svg { color: var(--amber); }
+.acc-notice h2 { margin: 4px 0 0; font-size: 21px; letter-spacing: -0.3px; }
+.acc-notice p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.acc-notice p[lang="en"] { font-size: 12px; }
+.acc-notice .ph-btn { margin-top: 8px; }
+.acc-notice .ph-link { margin-top: 4px; }
+
+.acc-request-error {
+  background: #fdf0ec;
+  border: 2px solid #f0c4b3;
+  color: #9a3f22 !important;
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 12.5px !important;
+}
+
+/* account page cards */
+.acc-site-card {
+  width: min(680px, 100%);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(23, 32, 63, 0.08);
+}
+
+.acc-site-own { border-color: var(--blue); }
+
+.acc-site-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.acc-site-head h2 { margin: 0; color: var(--navy); font-size: 19px; }
+
+.acc-chip {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 800 11px 'Nunito', sans-serif;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+.acc-chip-none { background: var(--tint); color: var(--blue-deep); }
+.acc-chip-pending { background: #fdf3e2; color: #9a6b1c; }
+.acc-chip-active { background: #ecf7ef; color: #1e6b3c; }
+.acc-chip-expired, .acc-chip-suspended, .acc-chip-revoked { background: #fdf0ec; color: #9a3f22; }
+.acc-chip-rejected { background: #f3edf9; color: #5e3d8f; }
+
+.acc-site-note { margin: 10px 0 4px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.acc-site-note span { display: block; opacity: .85; }
+.acc-site-card .acc-notice { margin-top: 14px; }
+.acc-site-card .acc-request-error { width: 100%; }
+
+.acc-jp-status { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: var(--navy); font-size: 13.5px; font-weight: 600; flex-wrap: wrap; }
+
+.acc-approved { margin-top: 16px; border-top: 2px dashed var(--line); padding-top: 16px; text-align: center; display: grid; justify-items: center; gap: 6px; }
+.acc-approved h3 { margin: 0; color: var(--green); font-size: 12px; letter-spacing: 1.2px; }
+.acc-plan-name { margin: 0; font: 900 21px 'Nunito', sans-serif; color: var(--navy); }
+.acc-when { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+.acc-approved .ph-btn { margin-top: 8px; }
+
+.acc-plan-hint {
+  width: min(680px, 100%);
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.acc-plan-hint span { display: block; opacity: .85; }
+.acc-plan-hint a { color: var(--blue); font-weight: 800; text-decoration: none; }
+.acc-plan-hint a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .acc-main { padding: 22px 14px 34px; }
+  .acc-card { padding: 24px 20px 22px; border-radius: 18px; }
+  .acc-site-card { padding: 18px 16px; }
+  .acc-identity { flex-wrap: wrap; }
+}
