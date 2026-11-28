@@ -58,8 +58,13 @@ The browser tests use Chromium and require its Linux libraries (including NSS an
 
 ## Authentication (Supabase)
 
-Sign in (`#/signin`) and sign up (`#/signup`) are backed by one Supabase project that serves
-both websites: **somalireading.vercel.app** and **jollyphonetic.vercel.app**.
+Sign in (`#/signin`), sign up (`#/signup`) and the account page (`#/account`) are backed by one
+Supabase project that serves both websites: **somalireading.vercel.app** and
+**jollyphonetic.vercel.app** — one identity per person across both.
+
+Paid content (the learning app, bookshelf/reader and the phonics/culture experience) requires an
+**approved account**: access is granted manually in the admin dashboard after a payment has been
+verified. See **`docs/access.md`** for the exact customer-facing states and the verification log.
 
 ```bash
 cp .env.example .env     # then fill in the project URL and publishable key

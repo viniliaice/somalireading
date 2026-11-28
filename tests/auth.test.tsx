@@ -18,6 +18,8 @@ vi.mock('../src/lib/supabase', () => ({
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
       signOut: async () => ({ error: null }),
     },
+    // request_access / my_access — the auth pages file an access request after sign-up.
+    rpc: vi.fn(async () => ({ data: null, error: null })),
   },
   supabaseConfigured: true,
   authEmailRedirectTo: () => 'http://localhost:3000/',

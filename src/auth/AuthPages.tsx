@@ -6,14 +6,20 @@ import { useState, type FormEvent } from 'react';
 import { ArrowLeft, Check, Eye, EyeOff, GraduationCap, Loader2, MailCheck, Send } from 'lucide-react';
 import { supabase, supabaseConfigured, authEmailRedirectTo } from '../lib/supabase';
 import { friendlyAuthError, useAuth, type AuthMessage } from './AuthContext';
+import {
+  clearPendingRegistration, isAccessPlanId, rememberRegistration, requestSiteAccess,
+} from '../access/access';
 import '../parents/parents.css';
 import './auth.css';
 
 /** Reads `?next=` out of the current hash (e.g. #/signin?next=%23%2Fdashboard). */
-function nextTarget(): string {
+function queryParam(name: string): string | null {
   const query = window.location.hash.split('?')[1] ?? '';
-  const next = new URLSearchParams(query).get('next');
-  return next && next.startsWith('#/') ? next : '#/';
+  return new URLSearchParams(query).get(name);
+}
+function nextTarget(fallback = '#/'): string {
+  const next = queryParam('next');
+  return next && next.startsWith('#/') ? next : fallback;
 }
 function go(next: string) {
   if (window.location.hash === next) window.location.reload();
@@ -43,10 +49,10 @@ function AuthShell({ title, titleEn, children }: { title: string; titleEn: strin
 }
 
 function Field({
-  label, labelEn, type = 'text', value, onValue, autoComplete, children,
+  label, labelEn, type = 'text', value, onValue, autoComplete, children, required = true,
 }: {
   label: string; labelEn: string; type?: string; value: string;
-  onValue: (v: string) => void; autoComplete?: string; children?: React.ReactNode;
+  onValue: (v: string) => void; autoComplete?: string; children?: React.ReactNode; required?: boolean;
 }) {
   const [show, setShow] = useState(false);
   const isPassword = type === 'password';
@@ -59,8 +65,8 @@ function Field({
           value={value}
           onChange={e => onValue(e.target.value)}
           autoComplete={autoComplete}
-          inputMode={type === 'email' ? 'email' : undefined}
-          required
+          inputMode={type === 'email' ? 'email' : type === 'tel' ? 'tel' : undefined}
+          required={required}
         />
         {isPassword && (
           <button type="button" className="auth-eye" onClick={() => setShow(s => !s)}
@@ -203,6 +209,7 @@ export function SignInPage() {
 export function SignUpPage() {
   const { user } = useAuth();
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -210,9 +217,29 @@ export function SignUpPage() {
   const [error, setError] = useState<AuthMessage | null>(null);
   const [done, setDone] = useState<{ email: string; hasSession: boolean } | null>(null);
 
+  // A plan picked in the pricing section rides along in `?plan=<id>` and is
+  // carried into the access request — the server rejects foreign plan ids.
+  const planParam = queryParam('plan');
+  const planId = isAccessPlanId(planParam) ? planParam : null;
+
+  // After a sign-up the customer belongs on the account page, which shows the
+  // request that was just filed (unless a `next` target was given).
+  const target = nextTarget('#/account');
+
   if (user && !busy && !done) {
-    go(nextTarget());
+    go(target);
   }
+
+  const fileRequest = async (): Promise<void> => {
+    try {
+      await requestSiteAccess({ planId, fullName: name.trim() || null, phone: phone.trim() || null });
+      clearPendingRegistration();
+    } catch {
+      // The request could not be filed (network, rate limit…). Remember what
+      // was typed so the access hook retries as soon as a session exists.
+      rememberRegistration({ email: email.trim(), fullName: name.trim() || undefined, phone: phone.trim() || undefined, planId });
+    }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -234,10 +261,19 @@ export function SignUpPage() {
         emailRedirectTo: authEmailRedirectTo(),
       },
     });
+    if (err) { setBusy(false); setError(friendlyAuthError(err)); return; }
+    if (data.session) {
+      // Signed in immediately (email auto-confirm): file the access request now.
+      await fileRequest();
+      setBusy(false);
+      go(target);
+      return;
+    }
     setBusy(false);
-    if (err) { setError(friendlyAuthError(err)); return; }
-    setDone({ email: data.user?.email ?? email.trim(), hasSession: Boolean(data.session) });
-    if (data.session) go(nextTarget());
+    // No session yet (email confirmation enabled): remember the registration;
+    // the access hook files the request the moment the session appears.
+    rememberRegistration({ email: email.trim(), fullName: name.trim() || undefined, phone: phone.trim() || undefined, planId });
+    setDone({ email: data.user?.email ?? email.trim(), hasSession: false });
   };
 
   return (
@@ -249,18 +285,26 @@ export function SignUpPage() {
           <h2>Xaqiiji imeelkaaga</h2>
           <p>
             Waxaan kuu dirnay xiriir xaqiijin oo u socda <strong>{done.email}</strong>.
-            Fadlan fur email-kaaga oo guji xiriirka si aad akoonkaaga u hawlgeliso.
+            Fur email-kaaga oo guji xiriirka — marka lagaa soo dhawaado, codsiga gelitaanka
+            isla markiiba ayaa la soo gudbin doonaa.
           </p>
-          <p lang="en">We sent a confirmation link to <strong>{done.email}</strong>. Open it to activate your account, then come back and sign in.</p>
+          <p lang="en">We sent a confirmation link to <strong>{done.email}</strong>. Open it to activate your account — the access request is filed automatically as soon as the session appears.</p>
           <a className="ph-btn ghost sm" href="#/signin">Soo gal · Sign in</a>
         </div>
       )}
       {!done && (
         <>
+          {planId && (
+            <div className="auth-plan-note" role="note">
+              Qorshaha aad dooratay: <strong>{planId === 'sr-website-lessons' ? 'Website Access + Lessons' : 'Website Access'}</strong>
+              <span lang="en">The plan you picked — your access request will carry it.</span>
+            </div>
+          )}
           {error && <ErrorBanner message={error} />}
           <form className="auth-form" onSubmit={submit}>
             <Field label="Magacaaga" labelEn="Your name" value={name} onValue={setName} autoComplete="name" />
             <Field label="Imeel" labelEn="Email" type="email" value={email} onValue={setEmail} autoComplete="email" />
+            <Field label="Taleefan (ikhtiyaari)" labelEn="Phone (optional)" type="tel" value={phone} onValue={setPhone} autoComplete="tel" required={false} />
             <Field label="Fure siri" labelEn="Password · at least 6 characters" type="password" value={password} onValue={setPassword} autoComplete="new-password" />
             <Field label="Fure siri (mar kale)" labelEn="Confirm password" type="password" value={confirm} onValue={setConfirm} autoComplete="new-password" />
             <ul className="auth-rules" lang="en">
@@ -275,7 +319,7 @@ export function SignUpPage() {
             <span lang="en">By creating an account you accept our Terms and Privacy policy.</span>
           </p>
           <p className="auth-switch">
-            Akoon baad haysataa? <a href={`#/signin?next=${encodeURIComponent(nextTarget())}`}>Soo gal · Sign in</a>
+            Akoon baad haysataa? <a href={`#/signin?next=${encodeURIComponent(target)}`}>Soo gal · Sign in</a>
           </p>
         </>
       )}

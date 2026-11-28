@@ -6,8 +6,9 @@ import {
 } from 'lucide-react';
 import { books as libraryBooks } from '../books/index';
 import { stages, schoolTotals } from '../curriculum/index';
-import { BILLING_PERIOD, CURRENCY, PLANS, formatPrice, type Plan } from './pricing';
+import { BILLING_PERIOD, CURRENCY, PLANS, PLAN_ACCESS_IDS, formatPrice, type Plan } from './pricing';
 import { useAuth } from '../auth/AuthContext';
+import { useAccessStatus } from '../access/useAccessStatus';
 import './parents.css';
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
@@ -32,7 +33,7 @@ function useReveal() {
 
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-type Intent = 'login' | 'register' | { checkout: Plan };
+type Intent = { checkout: Plan };
 
 const SPEAKING_STAGE = stages[3] ?? stages[0];
 const READING_STAGE = stages[2] ?? stages[0];
@@ -83,7 +84,9 @@ export function ParentsHome() {
         <div className="ph-nav-cta">
           {!authLoading && user ? (
             <>
-              <span className="ph-userchip" title={user.email ?? ''}><User size={15} /> {displayName}</span>
+              <a className="ph-userchip" href="#/account" title={`${user.email ?? ''} — Akoonkayga`}>
+                <User size={15} /> {displayName}
+              </a>
               <button className="ph-btn ghost sm" onClick={() => { void signOut(); }}>Ka bax</button>
             </>
           ) : (
@@ -428,7 +431,7 @@ function FAQ() {
   );
 }
 
-/* ── honest checkout / account entry dialog ──────────────────────────── */
+/* ── plan request dialog — files a real access request, never a payment ─ */
 
 function IntentDialog({ intent, onClose }: { intent: Intent; onClose: () => void }) {
   useEffect(() => {
@@ -436,36 +439,90 @@ function IntentDialog({ intent, onClose }: { intent: Intent; onClose: () => void
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  const checkout = typeof intent === 'object' ? intent.checkout : null;
+  const { user, signOut } = useAuth();
+  const { request, requesting } = useAccessStatus();
+  const [requestDone, setRequestDone] = useState(false);
+  const [requestError, setRequestError] = useState<string | null>(null);
+  const checkout = intent.checkout;
+  const planId = PLAN_ACCESS_IDS[checkout.id];
+
+  const fileRequest = async () => {
+    setRequestError(null);
+    const result = await request({ planId });
+    if (result.ok) {
+      setRequestDone(true);
+      window.location.hash = '#/account';
+    } else {
+      setRequestError(result.message ?? 'Unknown error');
+    }
+  };
+
   return (
     <div className="ph-modal-backdrop" onClick={onClose}>
-      <div className="ph-modal" role="dialog" aria-modal="true" aria-label={checkout ? checkout.cta : 'Akoon'} onClick={e => e.stopPropagation()}>
+      <div className="ph-modal" role="dialog" aria-modal="true" aria-label={checkout.cta} onClick={e => e.stopPropagation()}>
         <button className="ph-modal-x" aria-label="Xir" onClick={onClose}><X size={18} /></button>
         {checkout ? (
           <>
             <h3>{checkout.cta}</h3>
             <p className="ph-price"><span className="ph-currency">{CURRENCY}</span>{formatPrice(checkout.price)}</p>
             <p className="ph-plan-desc">{checkout.descriptionSo}</p>
-            <p className="ph-modal-note">
-              <strong>Nidaamka lacag-bixintu weli lama xidhin.</strong> Bixinta waxaa lagu xaqiijiyaa server-ka
-              (payment verification) — boggani ma bixiyo lacag, mana sheeganno in lacag la bixiyay.
-            </p>
-            <p className="ph-sub" lang="en">Payment integration is not connected yet. Purchases must be verified server-side; this button never simulates a payment.</p>
+            {requestDone ? (
+              <p className="ph-modal-note" role="status">
+                <strong>Codsiga gelitaanka waa la soo gudbiyay.</strong> Akoonkayga bogga
+                ku eeg xaaladda — marka lacag-bixinta la hubiyo, qof ayaa gelitaanka ogolaanaya.
+              </p>
+            ) : (
+              <>
+                <p className="ph-modal-note">
+                  <strong>Halkan lacag lama bixin — codsi gelitaan ayaa la soo gudbinayaa.</strong>
+                  {' '}Marka lacag-bixinta la hubiyo, qof ayaa ogolaanaya gelitaanka. Boggani ma
+                  bixiyo card, mana sheeganno in lacag la bixiyay.
+                </p>
+                <p className="ph-sub" lang="en">
+                  No card payment happens here. This files an access request for the{' '}
+                  {checkout.name} plan; a person approves access after the payment has been checked.
+                </p>
+                {requestError && <p className="ph-modal-note" role="alert">Codsigu ma guulaysan: {requestError}</p>}
+              </>
+            )}
+            <div className="ph-actions">
+              {user ? (
+                requestDone
+                  ? <a className="ph-btn blue" href="#/account">Akoonkayga</a>
+                  : <button className="ph-btn blue" onClick={() => { void fileRequest(); }} disabled={requesting}>
+                      {requesting ? 'Sug…' : 'Soo gudbi codsiga · Request access'}
+                    </button>
+              ) : (
+                <a className="ph-btn blue" href={`#/signup?plan=${planId}`} onClick={onClose}>
+                  Samee akoon · Create account
+                </a>
+              )}
+              <button className="ph-btn ghost" onClick={onClose}>Xir · Close</button>
+            </div>
           </>
         ) : (
           <>
-            <h3>{intent === 'login' ? 'Soo gal · Log in' : 'Abuur akoon · Create Account'}</h3>
+            <h3>Abuur akoon · Create Account</h3>
             <p className="ph-modal-note">
-              <strong>Nidaamka akoon-yaraynta weli lama xidhin.</strong> Goobtan waa diyaar u ah in lagu xidho
-              akoonkaaga marka nidaamku furo.
+              Akoon waa la wadaagaa JollyPhonetic — haddii akoon hore baad haysataan, isla imeelka
+              iyo fure sirta baa adeegsan karta.
             </p>
-            <p className="ph-sub" lang="en">The account system is not connected yet. This entry point is ready to connect to it.</p>
+            <p className="ph-sub" lang="en">
+              Accounts are shared with JollyPhonetic (one identity per person). Sign in with the
+              same email and password and request access for this site.
+            </p>
+            <div className="ph-actions">
+              <a className="ph-btn blue" href="#/signup" onClick={onClose}>Samee akoon</a>
+              <a className="ph-btn ghost" href="#/signin" onClick={onClose}>Soo gal · Sign in</a>
+            </div>
           </>
         )}
-        <div className="ph-actions">
-          <button className="ph-btn blue" onClick={onClose}>Fahmay</button>
-          <a className="ph-btn ghost" href="#/dugsi" onClick={onClose}>Gal dugsi</a>
-        </div>
+        {user && (
+          <p className="ph-modal-signout">
+            <span>{user.email}</span>
+            <button className="ph-link as-btn" onClick={() => { void signOut(); onClose(); }}>Ka bax · Sign out</button>
+          </p>
+        )}
       </div>
     </div>
   );
