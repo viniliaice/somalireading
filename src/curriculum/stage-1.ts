@@ -1,26 +1,32 @@
 /**
  * Stage 1 — Xarfaha iyo Dhawaaqyada.
  *
- * The eight existing phonics lessons are preserved in `src/curriculum.ts` and
- * are delivered by the original phonics experience (`#/xaraf`). This file maps
- * them into the school pathway WITHOUT duplicating their content, and adds one
+ * The eight existing phonics units are preserved in `src/curriculum.ts` and in
+ * the original phonics experience (`#/xaraf`). This file turns them into school
+ * lessons whose letter cards and games are generated from that same data (no
+ * re-authored content, only the approved recordings), and adds one
  * supplementary lesson on doubled consonants as required by the curriculum
  * brief. All content is PENDING_REVIEW.
  */
 import { units } from '../curriculum';
+import { phonicsContent } from './phonics-lessons';
 import { exercise, grammar, lesson, module, passage, question, vocab, type LearningModule, type Lesson, type Stage } from './types';
 
 const s = 'stage-1';
 
-/** Map each preserved phonics unit onto a lesson record that links to the legacy UI. */
-const legacyLessons: Lesson[] = units.map(u => lesson({
+/**
+ * Map each preserved phonics unit onto a school lesson. The letter cards and
+ * games are generated from the preserved Stage 1 data (see `phonics-lessons.ts`),
+ * and `legacyRoute` still links to the full phonics app (tracing, scenes).
+ */
+const legacyLessons: Lesson[] = units.map(u => ({ ...lesson({
   id: `s1-legacy-${u.id}`,
   stageId: s,
   moduleId: 's1-m1',
   titleSo: u.title,
   titleEn: `${u.subtitle}`,
   objectivesSo: [u.description, u.activity],
-  objectivesEn: ['Delivered by the preserved Stage 1 phonics experience.'],
+  objectivesEn: ['Built from the preserved Stage 1 phonics letters, words and recordings.'],
   minutes: 20,
   skills: ['akhris', 'qoris', 'dhagaysi'],
   vocab: [],
@@ -32,7 +38,7 @@ const legacyLessons: Lesson[] = units.map(u => lesson({
   reviewSo: [u.description],
   review: 'PENDING_REVIEW',
   legacyRoute: `#/xaraf?unit=${u.id}`,
-}));
+}), ...phonicsContent(u) }));
 
 /**
  * Supplementary lesson: doubled consonants (labo qoraal oo isku mid ah).

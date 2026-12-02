@@ -16,8 +16,11 @@ export function emojiPath(symbol: string): string {
   return `/emoji/${Array.from(symbol).filter(c => c.codePointAt(0) !== 0xfe0f).map(c => c.codePointAt(0)!.toString(16)).join('-')}.svg`;
 }
 
-export function Emoji({ symbol }: { symbol: string }) {
-  return <img className="emoji" src={emojiPath(symbol)} alt="" aria-hidden="true" style={{ width: 26, height: 26, verticalAlign: 'middle' }} />;
+/** A bundled Twemoji picture; falls back to the system emoji if the SVG cannot load. */
+export function Emoji({ symbol, size = 26 }: { symbol: string; size?: number }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span className="emoji-text" aria-hidden="true" style={{ fontSize: size * 0.85, lineHeight: 1, display: 'inline-block', width: size, textAlign: 'center' }}>{symbol}</span>;
+  return <img className="emoji" src={emojiPath(symbol)} alt="" aria-hidden="true" onError={() => setFailed(true)} style={{ width: size, height: size, verticalAlign: 'middle' }} />;
 }
 
 export type GradeFn = (exerciseId: string, correct: boolean) => void;

@@ -134,7 +134,13 @@ export type ActivityType =
   | 'retell'
   | 'spelling'
   | 'open-speaking'
-  | 'review-game';
+  | 'review-game'
+  /* Stage 1 phonics games, built from the recorded letter sounds and words. */
+  | 'phonics-first-letter'
+  | 'phonics-picture-word'
+  | 'phonics-build'
+  | 'phonics-length'
+  | 'phonics-quiz';
 
 export type Exercise = {
   id: string;
@@ -173,6 +179,14 @@ export type Exercise = {
   sequence?: string[];
   translationEn?: string;
   audioId?: string;
+  /** Phonics lessons: the letter (or vowel pair) this practice belongs to, so it follows that card. */
+  group?: string;
+};
+
+/** A Stage 1 phonics lesson: the letters (or short/long vowel pairs) it teaches, in order. */
+export type PhonicsSpec = {
+  unit: number;
+  groups: { key: string; kind: 'letter' | 'pair' }[];
 };
 
 export type Lesson = {
@@ -196,6 +210,8 @@ export type Lesson = {
   review: ReviewStatus;
   /** Set when the lesson is delivered by the preserved Stage 1 phonics experience. */
   legacyRoute?: string;
+  /** Stage 1 phonics content rendered inside the school (letter cards, blending, games). */
+  phonics?: PhonicsSpec;
 };
 
 export type LearningModule = {

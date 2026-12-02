@@ -3,9 +3,9 @@
  * Hash routing: the preserved Stage 1 phonics experience lives at `#/xaraf`.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Award, BookOpen, Feather, GraduationCap, Home, LogIn, LogOut, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Award, Check, BookOpen, Feather, GraduationCap, Home, LogIn, LogOut, Menu, Sparkles, X } from 'lucide-react';
 import { schoolTotals, stages, lessonById } from '../curriculum/index';
-import { pathways, diagnosticItems, scoreDiagnostic } from '../curriculum/pathways';
+import { pathways, diagnosticItems, scoreDiagnostic, type PathId } from '../curriculum/pathways';
 import {
   addTimeSpent, awardCertificate, emptySchoolProgress, loadSchoolProgress, recordExerciseResult,
   recordSpeakingEvidence, recordVocabularyReview, saveSchoolProgress, SCHOOL_PROGRESS_KEY,
@@ -15,7 +15,7 @@ import type { Lesson } from '../curriculum/types';
 import { Dashboard } from './Dashboard';
 import { LessonView } from './LessonView';
 import { StageView } from './StageView';
-import { primeActivityCache } from './activities';
+import { Emoji, primeActivityCache } from './activities';
 import { books as libraryBooks, bookById } from '../books/index';
 import type { StoryBook } from '../books/types';
 import { loadBooksProgress, saveBooksProgress, type BooksProgress } from '../books/progress';
@@ -126,7 +126,7 @@ export function SchoolApp() {
   }
 
   return (
-    <div className={route.name === 'lesson' ? 'sc-app fit' : 'sc-app'}>
+    <div className={route.name === 'lesson' ? 'sc-app in-lesson' : 'sc-app'}>
       <div className="sc-shell">
         <aside className={`sc-side ${navOpen ? 'open' : ''}`}>
           <div className="sc-brand">
@@ -303,31 +303,43 @@ function PathsPage({ progress, onProgress, onOpenDiagnostic, onOpenStage }: {
   onOpenDiagnostic: () => void;
   onOpenStage: (id: string) => void;
 }) {
+  const start = (id: PathId, stageId: string) => {
+    onProgress({ ...progress, path: id });
+    onOpenStage(stageId);
+  };
   return (
-    <div>
-      <p className="sc-eyebrow">JIDKA WAXBARASHADA</p>
-      <h1 className="sc-h1">Hal marxalad, saddex bilow</h1>
-      <p className="sc-lead">Ilmo guriga ku hadla Af-Soomaali laakiin aan akhrin karin ma bilaabo “hello” bilood. Waxaa jira wado koowaad oo loo qaado akhriska, iyo tijaabo kooban oo muujinaysa meesha aad ka bilaabayso.</p>
-      <div className="sc-grid-wide">
-        {pathways.map(p => (
-          <div key={p.id} className={`sc-stage-card`} style={{ cursor: 'default' }}>
-            <span className="sc-pill">{p.titleEn}</span>
-            <strong>Jidka {p.id} — {p.titleSo}</strong>
-            <span className="sc-note">{p.descriptionSo}</span>
-            <div className="sc-audio-row">
-              <button className={`sc-btn small ${progress.path === p.id ? '' : 'secondary'}`} onClick={() => onProgress({ ...progress, path: p.id })}>
-                {progress.path === p.id ? 'Waa la doortay ✓' : `Dooro jidka ${p.id}`}
-              </button>
-              <button className="sc-btn ghost small" onClick={() => onOpenStage(p.startStage)}>Ka bilow {p.startStage.replace('stage-', 'heerka ')}</button>
-            </div>
-          </div>
-        ))}
+    <div className="sc-paths">
+      <div className="sc-paths-hero">
+        <Emoji symbol="🧭" size={64} />
+        <h1 className="sc-kid-title">Xaggee ka bilaabaysaa?</h1>
+        <p className="sc-kid-meaning">Dooro midka kugu habboon. Waxaad beddeli kartaa mar kasta.</p>
       </div>
-      <div className="sc-card">
-        <h3 className="sc-h3">Tijaabada bilowga (diagnostic)</h3>
-        <p className="sc-note">10 su’aalood oo akhris iyo naxwe ah ayaa ku hagaya heerka saxda ah. {progress.diagnostic ? `Natiijadaada: ${progress.diagnostic.score}/${progress.diagnostic.total} → ${progress.diagnostic.recommendedStage}.` : ''}</p>
-        <button className="sc-btn" onClick={onOpenDiagnostic}>Qaad tijaabada <ArrowRight size={15} /></button>
+      <div className="sc-path-list">
+        {pathways.map((p, i) => {
+          const chosen = progress.path === p.id;
+          return (
+            <button key={p.id} type="button" className={`sc-path-card c${i} ${chosen ? 'chosen' : ''}`} onClick={() => start(p.id, p.startStage)}>
+              <span className="sc-path-pic"><Emoji symbol={p.emoji} size={52} /></span>
+              <span className="sc-path-text">
+                <strong>{p.titleSo}</strong>
+                <span>{p.kidSo}</span>
+                <span className="sc-path-en" lang="en">{p.titleEn}</span>
+              </span>
+              <span className="sc-path-go" aria-hidden="true">{chosen ? <Check size={24} /> : <ArrowRight size={24} />}</span>
+              {chosen && <span className="sc-path-chosen">Jidkaaga</span>}
+            </button>
+          );
+        })}
       </div>
+      <button type="button" className="sc-path-quiz" onClick={onOpenDiagnostic}>
+        <Emoji symbol="🤔" size={40} />
+        <span>
+          <strong>Ma hubtid?</strong>
+          <span>Ka jawaab 10 su’aalood oo yar, annagaa kuu sheegaynaa meesha aad ka bilaabayso.</span>
+          {progress.diagnostic && <span className="sc-path-en">Natiijadaada: {progress.diagnostic.score}/{progress.diagnostic.total} → {progress.diagnostic.recommendedStage.replace('stage-', 'Heerka ')}</span>}
+        </span>
+        <ArrowRight size={22} aria-hidden="true" />
+      </button>
     </div>
   );
 }

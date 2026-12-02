@@ -203,14 +203,14 @@ export function lessonMastery(p: SchoolProgress, lesson: Lesson, threshold = SCH
   const hasListeningExercise = lesson.exercises.some(e => e.skill === 'dhagaysi');
   const speakingDone = Boolean(record && record.speakingEvidence.length > 0);
   if (!record) {
-    return { state: lesson.legacyRoute ? 'legacy' : 'not-started', objectiveScore: 0, distinctObjective: 0, required: objectives.length, speakingRequired, speakingDone, listeningPending: hasListeningExercise };
+    return { state: lesson.legacyRoute && objectives.length === 0 ? 'legacy' : 'not-started', objectiveScore: 0, distinctObjective: 0, required: objectives.length, speakingRequired, speakingDone, listeningPending: hasListeningExercise };
   }
   const results = objectives.map(e => record.exercises[e.id]).filter(Boolean);
   const distinctObjective = results.length;
   const latestCorrect = results.filter(r => r.latestCorrect).length;
   const objectiveScore = distinctObjective ? latestCorrect / distinctObjective : 0;
-  // Lessons delivered by the preserved phonics UI are mastered in that UI.
-  if (lesson.legacyRoute) {
+  // Link-only lessons (no practice of their own) are mastered in the preserved phonics UI.
+  if (lesson.legacyRoute && objectives.length === 0) {
     return { state: record.mastery === 'mastered' ? 'mastered' : record.attempts > 0 ? 'in-progress' : 'legacy', objectiveScore, distinctObjective, required: objectives.length, speakingRequired, speakingDone, listeningPending: hasListeningExercise };
   }
   const listeningPending = hasListeningExercise && distinctObjective < objectives.length;

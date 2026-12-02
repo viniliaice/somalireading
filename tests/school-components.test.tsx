@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { FillBlank, Flashcards, MatchPairs, OrderWords, Spelling, SchoolAudioButton } from '../src/school/activities';
 import { LessonView } from '../src/school/LessonView';
 import { StageView } from '../src/school/StageView';
+import { PhonicsGame } from '../src/school/phonics';
 import { Dashboard } from '../src/school/Dashboard';
 import { lessonById, stageById } from '../src/curriculum/index';
 import { emptySchoolProgress } from '../src/curriculum/progress';
@@ -113,6 +114,50 @@ describe('lesson and stage views', () => {
     expect(screen.getByRole('button', { name: /^Dib u eeg/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^Baro/ }));
     expect(screen.getByText('Erayada cusub')).toBeTruthy();
+  });
+
+  it('LessonView shows one page at a time with Next/Back and no inner scroll box', () => {
+    const lesson = lessonById('s0-m1-l1')!;
+    const { container } = render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);
+    expect(container.querySelector('.sc-lesson-scroll')).toBeNull();
+    // First page: the welcome page with the lesson goals.
+    expect(screen.getByText('Maanta waxaad baran doontaa:')).toBeTruthy();
+    const bar = screen.getByRole('progressbar');
+    expect(bar.getAttribute('aria-valuenow')).toBe('1');
+    fireEvent.click(screen.getByRole('button', { name: /Aan bilowno/ }));
+    expect(bar.getAttribute('aria-valuenow')).toBe('2');
+    expect(screen.queryByText('Maanta waxaad baran doontaa:')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Bogga hore' }));
+    expect(screen.getByText('Maanta waxaad baran doontaa:')).toBeTruthy();
+    // Jumping to the last step shows the celebration page.
+    fireEvent.click(screen.getByRole('button', { name: 'Dib u eeg' }));
+    expect(screen.getByText(/Hambalyo/)).toBeTruthy();
+  });
+
+  it('a Stage 1 phonics lesson opens with letter cards and games, not an empty page', () => {
+    const lesson = lessonById('s1-legacy-1')!;
+    render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);
+    fireEvent.click(screen.getByRole('button', { name: /Aan bilowno/ }));
+    expect(screen.getByRole('button', { name: 'Xarafka a, dhagayso dhawaaqiisa' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /^Xiga/ }));
+    // The game right after the "a" card: which letter does "af" start with?
+    expect(screen.getByText(/Erayga “af” xarafkee/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'O o' }));
+    expect(grade).toHaveBeenLastCalledWith('s1-u1-first-a', false);
+    expect(screen.getByRole('status').textContent).toContain('Isku day');
+    fireEvent.click(screen.getByRole('button', { name: 'A a' }));
+    expect(grade).toHaveBeenLastCalledWith('s1-u1-first-a', true);
+    expect(screen.getByRole('status').textContent).toContain('Waa sax');
+  });
+
+  it('the build-the-word game grades the order of the sound tiles', () => {
+    const lesson = lessonById('s1-legacy-4')!;
+    const ex = lesson.exercises.find(e => e.type === 'phonics-build' && e.word === 'dhar')!;
+    render(<PhonicsGame exercise={ex} onGrade={grade} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Dhawaaqa dh' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dhawaaqa a' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dhawaaqa r' }));
+    expect(grade).toHaveBeenLastCalledWith(ex.id, true);
   });
 
   it('StageView runs the stage assessment and reports per-skill results', () => {
