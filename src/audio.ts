@@ -11,7 +11,9 @@ export type AudioEntry = {
 //
 // Stage 1 phonics recordings (65 files) were supplied on 2026-12-02 as phone recordings
 // (audio-masters/*.m4a) and processed into public/audio/{sounds,words}/*.mp3 by
-// scripts/process-phonics-audio.py (silence trim, click-free fades, peak level only).
+// scripts/process-phonics-audio.py (keeps only the spoken part, 80 Hz high-pass
+// against mic pops, click-free fades, peak level). Sound clips are also chained by src/blend.ts
+// to sound out and blend words, so they are trimmed tightly.
 // Letter names reuse the sound recordings (project decision), so name:* entries point at the
 // sound file and inherit its audit record.
 // Approved on 2026-12-02 by the speaker (project owner). If a recording is re-recorded or
@@ -25,7 +27,7 @@ export const phonicsRecording:Partial<AudioEntry> = {
  recordedAt:'2026-12-02',
  reviewer:'Project owner (GitHub: viniliaice) — self-review by the speaker',
  reviewedAt:'2026-12-02',
- reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s change only the silence, fades and level of those recordings (scripts/process-phonics-audio.py). An independent second reviewer is still recommended.'
+ reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s only remove silence, stray clicks and mic pops around the speech and adjust fades and level (scripts/process-phonics-audio.py); the speech itself is unchanged. An independent second reviewer is still recommended.'
 };
 const recordedSounds=[...letters.map(l=>l.grapheme),'aa','ee','ii','oo','uu'];
 const recordedWords=Array.from(new Set([...letters.map(l=>l.word),...pairs.flatMap(p=>[p.short,p.long])]));
@@ -57,7 +59,10 @@ export async function audioFileAvailable(a:AudioEntry|undefined, fetcher:typeof 
 }
 export type AudioResult='played'|'unapproved'|'missing'|'playback-error';
 let activeAudio:HTMLAudioElement|undefined;
-export function stopAudio(){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=undefined;}}
+const stopListeners=new Set<()=>void>();
+/** Lets other players (e.g. word blending) stop whenever any audio is stopped or replaced. */
+export function onStopAudio(listener:()=>void):()=>void{stopListeners.add(listener);return()=>{stopListeners.delete(listener)}}
+export function stopAudio(){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=undefined;}for(const listener of Array.from(stopListeners))listener();}
 export async function playVerifiedAudio(a:AudioEntry|undefined):Promise<AudioResult>{
  if(!isApproved(a))return 'unapproved';
  // Start immediately inside the user's gesture (important on mobile browsers).
