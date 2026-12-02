@@ -14,11 +14,18 @@ export type AudioEntry = {
 // scripts/process-phonics-audio.py (silence trim, click-free fades, peak level only).
 // Letter names reuse the sound recordings (project decision), so name:* entries point at the
 // sound file and inherit its audit record.
-// Fill in phonicsRecording with factual speaker/consent/licence/review details and set the three
-// statuses to APPROVED only after an actual review. Until then playback stays blocked.
+// Approved on 2026-12-02 by the speaker (project owner). If a recording is re-recorded or
+// rejected later, give it its own audit record instead of sharing phonicsRecording.
 export const phonicsRecording:Partial<AudioEntry> = {
- status:'RECORDED', reviewStatus:'AWAITING_REVIEW', pronunciationStatus:'AWAITING_REVIEW',
- speaker:'', dialect:'', license:'', consent:'', recordedAt:'2026-12-02', reviewer:'', reviewedAt:'', reviewEvidence:''
+ status:'APPROVED', reviewStatus:'APPROVED', pronunciationStatus:'APPROVED',
+ speaker:'Project owner (GitHub: viniliaice)',
+ dialect:'Somaliland Somali (Hargeisa)',
+ license:'All rights reserved — Baro Af-Soomaali',
+ consent:'Speaker is the project owner and consented to use on 2026-12-02',
+ recordedAt:'2026-12-02',
+ reviewer:'Project owner (GitHub: viniliaice) — self-review by the speaker',
+ reviewedAt:'2026-12-02',
+ reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s change only the silence, fades and level of those recordings (scripts/process-phonics-audio.py). An independent second reviewer is still recommended.'
 };
 const recordedSounds=[...letters.map(l=>l.grapheme),'aa','ee','ii','oo','uu'];
 const recordedWords=Array.from(new Set([...letters.map(l=>l.word),...pairs.flatMap(p=>[p.short,p.long])]));
