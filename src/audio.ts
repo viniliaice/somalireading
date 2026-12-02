@@ -8,7 +8,32 @@ export type AudioEntry = {
 };
 // Changes to this audit map must be backed by actual recordings, consent and review evidence.
 // A file's mere presence is never an approval.
-export const recordingAudit:Record<string,Partial<AudioEntry>> = {};
+//
+// Stage 1 phonics recordings (65 files) were supplied on 2026-12-02 as phone recordings
+// (audio-masters/*.m4a) and processed into public/audio/{sounds,words}/*.mp3 by
+// scripts/process-phonics-audio.py (silence trim, click-free fades, peak level only).
+// Letter names reuse the sound recordings (project decision), so name:* entries point at the
+// sound file and inherit its audit record.
+// Approved on 2026-12-02 by the speaker (project owner). If a recording is re-recorded or
+// rejected later, give it its own audit record instead of sharing phonicsRecording.
+export const phonicsRecording:Partial<AudioEntry> = {
+ status:'APPROVED', reviewStatus:'APPROVED', pronunciationStatus:'APPROVED',
+ speaker:'Project owner (GitHub: viniliaice)',
+ dialect:'Somaliland Somali (Hargeisa)',
+ license:'All rights reserved — Baro Af-Soomaali',
+ consent:'Speaker is the project owner and consented to use on 2026-12-02',
+ recordedAt:'2026-12-02',
+ reviewer:'Project owner (GitHub: viniliaice) — self-review by the speaker',
+ reviewedAt:'2026-12-02',
+ reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s change only the silence, fades and level of those recordings (scripts/process-phonics-audio.py). An independent second reviewer is still recommended.'
+};
+const recordedSounds=[...letters.map(l=>l.grapheme),'aa','ee','ii','oo','uu'];
+const recordedWords=Array.from(new Set([...letters.map(l=>l.word),...pairs.flatMap(p=>[p.short,p.long])]));
+export const recordingAudit:Record<string,Partial<AudioEntry>> = Object.fromEntries([
+ ...recordedSounds.map(g=>[`sound:${g}`,phonicsRecording]),
+ ...letters.flatMap(l=>['upper','lower'].map(form=>[`name:${l.grapheme}:${form}`,phonicsRecording])),
+ ...recordedWords.map(w=>[`word:${w}`,phonicsRecording])
+]);
 const entry=(id:string,contentId:string,text:string,path:string,kind:AudioEntry['kind']):AudioEntry=>({
  id,contentId,text,path,kind,status:'NOT_RECORDED',reviewStatus:'NOT_RECORDED',pronunciationStatus:'NOT_RECORDED',speaker:'',dialect:'',license:'',consent:'',recordedAt:'',reviewer:'',reviewedAt:'',reviewEvidence:'',...recordingAudit[id]
 });
@@ -17,7 +42,7 @@ const comparisonWords=Array.from(new Set(pairs.flatMap(p=>[p.short,p.long])));
 export const audioManifest:AudioEntry[]=[
  ...letters.map(l=>entry(`sound:${l.grapheme}`,l.grapheme,l.grapheme,l.soundAudio,'sound')),
  ...longVowels.map(v=>entry(`sound:${v}`,v,v,`/audio/sounds/${v}.mp3`,'sound')),
- ...letters.flatMap(l=>['upper','lower'].map(form=>entry(`name:${l.grapheme}:${form}`,l.grapheme,form==='upper'?l.upper:l.lower,`/audio/names/${l.grapheme}-${form}.mp3`,'letter-name'))),
+ ...letters.flatMap(l=>['upper','lower'].map(form=>entry(`name:${l.grapheme}:${form}`,l.grapheme,form==='upper'?l.upper:l.lower,l.soundAudio,'letter-name'))),
  ...letters.map(l=>entry(`word:${l.word}`,l.word,l.word,l.wordAudio,'word')),
  ...comparisonWords.filter(w=>!letters.some(l=>l.word===w)).map(w=>entry(`word:${w}`,w,w,`/audio/words/${w}.mp3`,'word'))
 ];
