@@ -1,6 +1,8 @@
 # Recording and review workflow
 
-**No recordings are currently supplied or approved.** The central manifest is generated in `src/audio.ts`: one unique entry per short and long sound, upper/lower letter name, teaching word, and vowel-comparison word. All entries default to `NOT_RECORDED`. Glottal stop is deliberately deferred.
+**Stage 1 phonics recordings are supplied but not yet approved.** On 2026-12-02, 65 recordings were added: all 31 sounds (`sounds/*.mp3`: 26 letters + aa, ee, ii, oo, uu) and all 34 words (`words/*.mp3`: 26 teaching words + 8 vowel-comparison words). Letter names reuse the sound recordings by project decision, so `name:*` manifest entries point at `sounds/<letter>.mp3`. Every entry is `RECORDED` / `AWAITING_REVIEW` in `src/audio.ts` (`phonicsRecording`), so playback stays blocked until the approval metadata below is filled in. Original phone recordings are kept untouched in `audio-masters/`. Re-run `python3 scripts/process-phonics-audio.py` after replacing a master; it trims silence, adds click-free fades, and peak-normalises to -1.5 dBFS, with no other processing.
+
+The central manifest is generated in `src/audio.ts`: one unique entry per short and long sound, upper/lower letter name, teaching word, and vowel-comparison word. Glottal stop is deliberately deferred.
 
 1. Use `teacher-review/audio-recording-script.csv` as the complete script. A fluent Somaliland Somali speaker should record the actual sound (not an English letter name), each whole word, and both members of each comparison. Letter-name recordings are optional and separate from sound recordings. Document legitimate regional variation rather than labelling it an error.
 2. Capture clean, consistent, uncompressed mono WAV masters at 44.1 or 48 kHz, 16-bit or higher; no music or noise reduction artefacts. Export consistent MP3 files at the exact manifest paths. Check onset, end, clipping and audible silence. Maintain secure masters separately.
