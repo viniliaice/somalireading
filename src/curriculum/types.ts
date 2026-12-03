@@ -140,7 +140,9 @@ export type ActivityType =
   | 'phonics-picture-word'
   | 'phonics-build'
   | 'phonics-length'
-  | 'phonics-quiz';
+  | 'phonics-quiz'
+  /* Reading ladder: hear the sounds, combine, sound out, blend, then read alone (practice, not graded). */
+  | 'phonics-read';
 
 export type Exercise = {
   id: string;
@@ -181,6 +183,8 @@ export type Exercise = {
   audioId?: string;
   /** Phonics lessons: the letter (or vowel pair) this practice belongs to, so it follows that card. */
   group?: string;
+  /** phonics-read: 1 sounds · 2 combinations · 3 sounding out · 4 blending · 5 read alone, then check. */
+  level?: 1 | 2 | 3 | 4 | 5;
 };
 
 /** A Stage 1 phonics lesson: the letters (or short/long vowel pairs) it teaches, in order. */

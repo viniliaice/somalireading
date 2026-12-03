@@ -77,6 +77,13 @@ function audioContext(): AudioContext | undefined {
   return context;
 }
 
+/** A clip could not be loaded: the file is missing (404 / HTML fallback) or could not be decoded. */
+export class AudioLoadError extends Error {
+  constructor(readonly path: string, readonly kind: 'missing' | 'decode') {
+    super(`${kind === 'missing' ? 'Missing audio file' : 'Could not decode audio file'}: ${path}`);
+  }
+}
+
 const rawCache = new Map<string, Promise<ArrayBuffer>>();
 const decodedCache = new Map<string, Promise<AudioBuffer>>();
 function fetchRaw(path: string): Promise<ArrayBuffer> {
@@ -84,19 +91,24 @@ function fetchRaw(path: string): Promise<ArrayBuffer> {
   if (!p) {
     p = fetch(path).then(r => {
       const type = r.headers.get('content-type') || '';
-      if (!r.ok || type.startsWith('text/html')) throw new Error(`missing ${path}`);
+      if (!r.ok || type.startsWith('text/html')) throw new AudioLoadError(path, 'missing');
       return r.arrayBuffer();
-    });
+    }, () => { throw new AudioLoadError(path, 'missing'); });
     rawCache.set(path, p);
     p.catch(() => rawCache.delete(path));
   }
   return p;
 }
-function loadBuffer(ctx: AudioContext, path: string): Promise<AudioBuffer> {
+/** Fetch the raw bytes of a clip (cached). Safe before any user gesture: no audio is created. */
+export function prefetchClip(path: string): Promise<ArrayBuffer> { return fetchRaw(path); }
+
+/** Decode a clip once and cache it. */
+export function loadBuffer(ctx: AudioContext, path: string): Promise<AudioBuffer> {
   let p = decodedCache.get(path);
   if (!p) {
     // Copy the bytes: decodeAudioData detaches the buffer it is given.
-    p = fetchRaw(path).then(raw => new Promise<AudioBuffer>((resolve, reject) => ctx.decodeAudioData(raw.slice(0), resolve, reject)));
+    p = fetchRaw(path).then(raw => new Promise<AudioBuffer>((resolve, reject) =>
+      ctx.decodeAudioData(raw.slice(0), resolve, () => reject(new AudioLoadError(path, 'decode')))));
     decodedCache.set(path, p);
     p.catch(() => decodedCache.delete(path));
   }
@@ -126,26 +138,83 @@ function cancelAll() {
 }
 onStopAudio(cancelAll);
 
-function schedule(ctx: AudioContext, buffer: AudioBuffer, when: number): AudioBufferSourceNode {
+/** How one clip is played: a slice of the buffer (`offset`, `duration`), at a level, with a fade-out. */
+export type ClipShape = {offset?: number; duration?: number; level?: number; fadeOut?: number};
+
+function schedule(ctx: AudioContext, buffer: AudioBuffer, when: number, shape: ClipShape = {}): AudioBufferSourceNode {
+  const offset = Math.min(Math.max(0, shape.offset ?? 0), Math.max(0, buffer.duration - 0.02));
+  const duration = Math.max(0.02, Math.min(shape.duration ?? buffer.duration - offset, buffer.duration - offset));
+  const level = shape.level ?? 1;
+  const fadeOut = Math.min(shape.fadeOut ?? 0.015, duration / 2);
   const source = ctx.createBufferSource();
   source.buffer = buffer;
   const gain = ctx.createGain();
   // Tiny ramps keep overlapping sounds free of clicks.
-  const end = when + buffer.duration;
+  const end = when + duration;
   gain.gain.setValueAtTime(0, when);
-  gain.gain.linearRampToValueAtTime(1, when + 0.008);
-  gain.gain.setValueAtTime(1, Math.max(when + 0.008, end - 0.015));
+  gain.gain.linearRampToValueAtTime(level, when + 0.008);
+  gain.gain.setValueAtTime(level, Math.max(when + 0.008, end - fadeOut));
   gain.gain.linearRampToValueAtTime(0, end);
   source.connect(gain).connect(ctx.destination);
-  source.start(when);
+  source.start(when, offset, duration);
   return source;
 }
 
 /** Prepare the audio context. Call synchronously inside the tap/click handler (mobile browsers). */
-function unlock(): AudioContext | undefined {
+export function unlock(): AudioContext | undefined {
   const ctx = audioContext();
   if (ctx && ctx.state === 'suspended') void ctx.resume();
   return ctx;
+}
+
+/** One clip on a timeline: when it starts (seconds from the start), how it is shaped, and which tiles light up. */
+export type TimelineClip = ClipShape & {path: string; at: number; tiles: number[]};
+export type TimelineOutcome = {status: BlendResult | 'missing'; path?: string};
+
+/**
+ * Play a timeline of clips, sample-accurately, as the one active playback. Loads (and caches) every
+ * clip first, then asks `plan` to lay them out using the decoded buffers (so plans can use real
+ * durations). Any earlier playback is stopped first, and `stopAudio()` stops this one.
+ * Call it directly from the tap handler: the audio context is unlocked synchronously.
+ */
+export async function playTimeline(paths: string[], plan: (buffer: (path: string) => AudioBuffer) => {clips: TimelineClip[]; total: number},
+  onHighlight: (tiles: number[]) => void): Promise<TimelineOutcome> {
+  const ctx = unlock();
+  if (!ctx) return {status: 'playback-error'};
+  stopAudio(); // stops any other clip or blend
+  const id = ++session;
+  const loaded = new Map<string, AudioBuffer>();
+  try {
+    const unique = [...new Set(paths)];
+    const buffers = await Promise.all(unique.map(p => loadBuffer(ctx, p)));
+    unique.forEach((p, i) => loaded.set(p, buffers[i]));
+    if (ctx.state === 'suspended') await ctx.resume();
+  } catch (e) {
+    if (id !== session) return {status: 'stopped'};
+    return e instanceof AudioLoadError && e.kind === 'missing' ? {status: 'missing', path: e.path} : {status: 'playback-error', path: e instanceof AudioLoadError ? e.path : undefined};
+  }
+  if (id !== session) return {status: 'stopped'};
+
+  const {clips, total} = plan(p => loaded.get(p)!);
+  const lead = 0.05;
+  const start = ctx.currentTime + lead;
+  return new Promise<TimelineOutcome>(resolve => {
+    const sources: AudioScheduledSourceNode[] = [];
+    const timers: number[] = [];
+    try {
+      for (const clip of clips) {
+        sources.push(schedule(ctx, loaded.get(clip.path)!, start + clip.at, clip));
+        timers.push(window.setTimeout(() => onHighlight(clip.tiles), (lead + clip.at) * 1000));
+      }
+    } catch {
+      for (const s of sources) { try { s.stop(); } catch { /* ignore */ } }
+      for (const t of timers) window.clearTimeout(t);
+      resolve({status: 'playback-error'});
+      return;
+    }
+    timers.push(window.setTimeout(() => { active = undefined; onHighlight([]); resolve({status: 'played'}); }, (lead + total) * 1000 + 80));
+    active = {sources, timers, finish: r => { onHighlight([]); resolve({status: r}); }};
+  });
 }
 
 /** Sound out (and optionally blend) a word. `onHighlight` receives the tile indices to light up. */
@@ -153,42 +222,14 @@ export async function playBlend(tiles: string[], word: string | undefined, mode:
   onHighlight: (tiles: number[]) => void): Promise<BlendResult> {
   const {soundsOk, wordOk} = blendAvailability(tiles, word);
   if (!soundsOk) return 'unapproved';
-  const ctx = unlock();
-  if (!ctx) return 'playback-error';
-  stopAudio(); // stops any other clip or blend
-  const id = ++session;
-  let buffers: AudioBuffer[];
-  let wordBuffer: AudioBuffer | undefined;
-  try {
-    buffers = await Promise.all(tiles.map(t => loadBuffer(ctx, soundPath(t))));
-    if (mode === 'blend' && wordOk && word) wordBuffer = await loadBuffer(ctx, wordPath(word));
-    if (ctx.state === 'suspended') await ctx.resume();
-  } catch { return id === session ? 'playback-error' : 'stopped'; }
-  if (id !== session) return 'stopped';
-
-  const plan = planBlend(tiles, buffers.map(b => b.duration), mode,
-    wordBuffer && word ? {path: wordPath(word), duration: wordBuffer.duration} : null);
-  const lookup = new Map<string, AudioBuffer>(tiles.map((t, i) => [soundPath(t), buffers[i]]));
-  if (wordBuffer && word) lookup.set(wordPath(word), wordBuffer);
-  const lead = 0.05;
-  const start = ctx.currentTime + lead;
-  return new Promise<BlendResult>(resolve => {
-    const sources: AudioScheduledSourceNode[] = [];
-    const timers: number[] = [];
-    try {
-      for (const step of plan.steps) {
-        sources.push(schedule(ctx, lookup.get(step.path)!, start + step.at));
-        timers.push(window.setTimeout(() => onHighlight(step.tiles), (lead + step.at) * 1000));
-      }
-    } catch {
-      for (const s of sources) { try { s.stop(); } catch { /* ignore */ } }
-      for (const t of timers) window.clearTimeout(t);
-      resolve('playback-error');
-      return;
-    }
-    timers.push(window.setTimeout(() => { active = undefined; onHighlight([]); resolve('played'); }, (lead + plan.total) * 1000 + 80));
-    active = {sources, timers, finish: r => { onHighlight([]); resolve(r); }};
-  });
+  const withWord = mode === 'blend' && wordOk && !!word;
+  const paths = [...tiles.map(soundPath), ...(withWord ? [wordPath(word!)] : [])];
+  const outcome = await playTimeline(paths, buffer => {
+    const plan = planBlend(tiles, tiles.map(t => buffer(soundPath(t)).duration), mode,
+      withWord ? {path: wordPath(word!), duration: buffer(wordPath(word!)).duration} : null);
+    return {clips: plan.steps, total: plan.total};
+  }, onHighlight);
+  return outcome.status === 'missing' ? 'playback-error' : outcome.status;
 }
 
 /**
@@ -196,16 +237,24 @@ export async function playBlend(tiles: string[], word: string | undefined, mode:
  * into each other when a child slides a finger along the word. Resolves when the clip ends.
  */
 export async function playClip(path: string): Promise<BlendResult> {
-  if (!playable(path)) return 'unapproved';
+  const r = await playClipShaped(path);
+  return r.status === 'missing' ? 'playback-error' : r.status;
+}
+
+/** Like `playClip`, but reports a missing file separately and can play a slice of the clip at a level. */
+export async function playClipShaped(path: string, shape: ClipShape = {}): Promise<TimelineOutcome> {
+  if (!playable(path)) return {status: 'unapproved'};
   const ctx = unlock();
-  if (!ctx) return 'playback-error';
+  if (!ctx) return {status: 'playback-error'};
   const id = session;
   let buffer: AudioBuffer;
-  try { buffer = await loadBuffer(ctx, path); } catch { return 'playback-error'; }
-  if (id !== session) return 'stopped';
-  const source = schedule(ctx, buffer, ctx.currentTime + 0.005);
+  try { buffer = await loadBuffer(ctx, path); } catch (e) {
+    return {status: e instanceof AudioLoadError && e.kind === 'missing' ? 'missing' : 'playback-error', path};
+  }
+  if (id !== session) return {status: 'stopped'};
+  const source = schedule(ctx, buffer, ctx.currentTime + 0.005, shape);
   oneShots.add(source);
   return new Promise(resolve => {
-    source.onended = () => { const was = oneShots.delete(source); resolve(was ? 'played' : 'stopped'); };
+    source.onended = () => { const was = oneShots.delete(source); resolve({status: was ? 'played' : 'stopped'}); };
   });
 }

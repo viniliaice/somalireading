@@ -181,6 +181,42 @@ describe('lesson and stage views', () => {
     expect(grade).toHaveBeenLastCalledWith(ex.id, true);
   });
 
+  it('unit 6 has a five-step reading ladder that is practice only (it never changes mastery)', () => {
+    const lesson = lessonById('s1-legacy-6')!;
+    const ladder = lesson.exercises.filter(e => e.type === 'phonics-read');
+    expect(ladder.map(e => e.level)).toEqual([1, 2, 3, 4, 5, 5]);
+    expect(ladder.every(e => !e.objective)).toBe(true);
+  });
+
+  it('reading step 5: the child tries alone first, then reveals the sounds and checks', () => {
+    const lesson = lessonById('s1-legacy-6')!;
+    const ex = lesson.exercises.find(e => e.type === 'phonics-read' && e.level === 5)!;
+    const { container } = render(<PhonicsGame exercise={ex} onGrade={grade} />);
+    expect(container.querySelector('.blend-tile')).toBeNull(); // no help until the child asks
+    expect(screen.getByText(ex.word!)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Eeg oo dhagayso/ }));
+    expect(container.querySelectorAll('.blend-tile').length).toBeGreaterThan(2);
+    expect(screen.getByRole('button', { name: /Isku dar/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Haa' }));
+    expect(grade).toHaveBeenLastCalledWith(ex.id, true);
+    expect(screen.getByRole('status').textContent).toMatch(/fiican/);
+  });
+
+  it('reading steps 1–4 show only that step’s controls', () => {
+    const lesson = lessonById('s1-legacy-6')!;
+    const step = (n: number) => lesson.exercises.find(e => e.type === 'phonics-read' && e.level === n)!;
+    const { rerender } = render(<PhonicsGame exercise={step(1)} onGrade={grade} />);
+    expect(screen.queryByRole('button', { name: /Dhawaaq kasta/ })).toBeNull();
+    rerender(<PhonicsGame exercise={step(2)} onGrade={grade} />);
+    expect(screen.getByRole('button', { name: 'Isku dar caa' })).toBeTruthy();
+    rerender(<PhonicsGame exercise={step(3)} onGrade={grade} />);
+    expect(screen.getByRole('button', { name: /Dhawaaq kasta/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Isku dar$/ })).toBeNull();
+    rerender(<PhonicsGame exercise={step(4)} onGrade={grade} />);
+    expect(screen.getByRole('button', { name: /Isku dar/ })).toBeTruthy();
+    expect(grade).not.toHaveBeenCalled();
+  });
+
   it('StageView runs the stage assessment and reports per-skill results', () => {
     const stage = stageById('stage-2')!;
     const onProgress = vi.fn();

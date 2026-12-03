@@ -80,6 +80,28 @@ const longVowel = (unit: number, p: typeof pairs[number], i: number): Exercise =
   answer: p.long, options: arrange(p.long, [p.short], i),
 });
 
+/**
+ * The reading ladder (practice, not graded — it never changes mastery or saved progress):
+ * 1 hear each sound, 2 small combinations (c+aa, n+o), 3 sound the word out, 4 blend it,
+ * 5 try to read it alone first, then reveal the sounds and check. Words come from the lesson vocabulary.
+ */
+const READ_LEVELS: Record<1 | 2 | 3 | 4 | 5, { titleSo: string; promptSo: string; promptEn: string }> = {
+  1: { titleSo: 'Tallaabo 1 · Dhawaaqyada', promptSo: 'Taabo xaraf kasta oo dhagayso dhawaaqiisa.', promptEn: 'Tap each tile and listen to its sound.' },
+  2: { titleSo: 'Tallaabo 2 · Isku-darka yaryar', promptSo: 'Taabo qayb kasta: shibbanaha iyo shaqalka ayaa wada socda.', promptEn: 'Tap each part: a consonant and its vowel go together.' },
+  3: { titleSo: 'Tallaabo 3 · Dhawaaq dhawaaq', promptSo: 'Riix “Dhawaaq kasta” oo dhawaaq kasta ku celi.', promptEn: 'Press “Sound out” and repeat each sound.' },
+  4: { titleSo: 'Tallaabo 4 · Isku dar', promptSo: 'Riix “Isku dar” si dhawaaqyadu isugu xirmaan, kadib adiguna dheh.', promptEn: 'Press “Blend” to join the sounds, then say it yourself.' },
+  5: { titleSo: 'Tallaabo 5 · Keligaa akhri', promptSo: 'Marka hore keligaa akhri. Kadib eeg oo dhagayso.', promptEn: 'Read it on your own first. Then reveal and listen.' },
+};
+const readStep = (unit: number, level: 1 | 2 | 3 | 4 | 5, word: string): Exercise => exercise({
+  id: `s1-u${unit}-read${level}-${word}`, type: 'phonics-read', level, word,
+  emoji: letters.find(l => l.word === word)?.emoji,
+  skill: 'akhris', objective: false, ...READ_LEVELS[level],
+});
+export const readingLadder = (unit: number): Exercise[] => [
+  readStep(unit, 1, 'dhar'), readStep(unit, 2, 'caano'), readStep(unit, 3, 'bisad'),
+  readStep(unit, 4, 'moos'), readStep(unit, 5, 'libaax'), readStep(unit, 5, 'shukumaan'),
+];
+
 /** The Stage 1 check (unit 8) reuses the preserved assessment questions. */
 const checkItem = (item: typeof assessment[number], i: number): Exercise => {
   const pictured = letters.find(l => item.prompt.includes('sawir') && l.word === item.answer);
@@ -137,7 +159,7 @@ export function phonicsContent(u: Unit): PhonicsLessonContent {
     case 6: // blending whole words from the unit's letters
       return {
         phonics: { unit: id, groups: asLetters(u.letters) },
-        exercises: u.letters.map(g => buildWord(id, byG(g).word, g)),
+        exercises: [...u.letters.map(g => buildWord(id, byG(g).word, g)), ...readingLadder(id)],
       };
     case 7: // practice games only, mixing everything from the unit's letters
       return {

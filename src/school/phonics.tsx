@@ -5,7 +5,7 @@
  * recordings in `public/audio` via the blend engine; nothing is synthesised.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { RotateCcw, Volume2 } from 'lucide-react';
+import { Eye, RotateCcw, Volume2 } from 'lucide-react';
 import { byG, letters, pairs, tokenize } from '../curriculum';
 import { playClip, soundPath, wordPath } from '../blend';
 import { stopAudio } from '../audio';
@@ -190,7 +190,58 @@ function BuildGame({ exercise, onGrade }: { exercise: Exercise; onGrade: GradeFn
   );
 }
 
+/**
+ * One step of the reading ladder. Steps 1–4 show the word's sound tiles with only that step's
+ * controls; step 5 shows the plain word first so the child tries alone, then reveals the sounds.
+ * Practice only: the child's own "I read it / not yet" is saved as a practice note, not a score.
+ */
+function ReadGame({ exercise, onGrade }: { exercise: Exercise; onGrade: GradeFn }) {
+  const level = exercise.level ?? 4;
+  const word = exercise.word ?? '';
+  const [revealed, setRevealed] = useState(false);
+  const [self, setSelf] = useState<boolean | null>(null);
+  useEffect(() => { setRevealed(false); setSelf(null); }, [exercise.id]);
+  const answer = (ok: boolean) => { setSelf(ok); onGrade(exercise.id, ok); };
+  return (
+    <div className="sc-kid-card sc-read-card">
+      <span className="sc-pill">Tallaabo {level} / 5</span>
+      <p className="sc-kid-ask">{exercise.promptSo}</p>
+      {level < 5 && (
+        <>
+          {exercise.emoji && <div className="sc-kid-picture"><Emoji symbol={exercise.emoji} size={64} /></div>}
+          <BlendWord word={word} level={level as 1 | 2 | 3 | 4} />
+        </>
+      )}
+      {level === 5 && !revealed && (
+        <>
+          <p className="sc-read-word" lang="so">{word}</p>
+          <button type="button" className="sc-btn" onClick={() => setRevealed(true)}><Eye size={18} /> Eeg oo dhagayso</button>
+        </>
+      )}
+      {level === 5 && revealed && (
+        <>
+          {exercise.emoji && <div className="sc-kid-picture"><Emoji symbol={exercise.emoji} size={64} /></div>}
+          <BlendWord word={word} compact />
+          {self === null ? (
+            <div className="sc-read-self">
+              <p>Ma si sax ah ayaad u akhriday?</p>
+              <button type="button" className="sc-btn" onClick={() => answer(true)}>Haa</button>
+              <button type="button" className="sc-btn secondary" onClick={() => answer(false)}>Weli</button>
+            </div>
+          ) : (
+            <p className="sc-kid-feedback right" role="status">
+              {self ? <><Emoji symbol="🌟" size={22} /> Waa fiican tahay!</> : <><Emoji symbol="💪" size={22} /> Waa caadi. Mar kale dhawaaq dhawaaq u akhri.</>}
+            </p>
+          )}
+        </>
+      )}
+      {meaningOf(word) && (level < 5 || revealed) && <p className="sc-kid-meaning" lang="en">{meaningOf(word)}</p>}
+    </div>
+  );
+}
+
 export function PhonicsGame({ exercise, onGrade }: { exercise: Exercise; onGrade: GradeFn }) {
+  if (exercise.type === 'phonics-read') return <ReadGame exercise={exercise} onGrade={onGrade} />;
   return exercise.type === 'phonics-build' ? <BuildGame exercise={exercise} onGrade={onGrade} /> : <ChoiceGame exercise={exercise} onGrade={onGrade} />;
 }
 

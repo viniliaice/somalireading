@@ -12,7 +12,15 @@ vi.mock('../src/blend', async importOriginal => ({
   playClip: vi.fn(async () => 'played'),
   preloadBlend: vi.fn()
 }));
+vi.mock('../src/phonics/engine', async importOriginal => ({
+  ...await importOriginal<typeof import('../src/phonics/engine')>(),
+  readSomaliWord: vi.fn(async (_w: unknown, _m: string, o?: {onHighlight?: (i: number | null) => void}) => { o?.onHighlight?.(1); return {status: 'played', sounds: [], unsupported: [], missing: [], message: ''}; }),
+  readSounds: vi.fn(async () => ({status: 'played', sounds: [], unsupported: [], missing: [], message: ''})),
+  playSomaliSound: vi.fn(async () => ({status: 'played', sounds: [], unsupported: [], missing: [], message: ''})),
+  preloadWord: vi.fn()
+}));
 import * as blend from '../src/blend';
+import * as engine from '../src/phonics/engine';
 import BlendWord from '../src/BlendWord';
 
 // jsdom has no PointerEvent; without it clientX is dropped from fireEvent.pointer*.
@@ -75,7 +83,7 @@ describe('blending timeline', () => {
 });
 
 describe('BlendWord', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); });
   afterEach(cleanup);
 
   it('shows one sound button per tile, with bars for digraphs and long vowels', () => {
@@ -85,20 +93,81 @@ describe('BlendWord', () => {
     expect(container.querySelectorAll('.blend-tile.multi')).toHaveLength(2);
   });
 
-  it('blends the word with the recorded sounds and the whole-word recording', async () => {
+  const readCall = (i = 0) => vi.mocked(engine.readSomaliWord).mock.calls[i];
+
+  it('blends the word from its recorded sounds only (phonemes, not the word recording)', async () => {
     render(<BlendWord word="geri"/>);
     fireEvent.click(screen.getByRole('button', {name: /Isku dar/}));
-    await waitFor(() => expect(blend.playBlend).toHaveBeenCalledWith(['g', 'e', 'r', 'i'], 'geri', 'blend', expect.any(Function)));
+    await waitFor(() => expect(engine.readSomaliWord).toHaveBeenCalled());
+    const [parsed, mode] = readCall();
+    expect(mode).toBe('blend');
+    expect((parsed as ReturnType<typeof import('../src/phonics/parser').parseSomaliWord>).sounds.map(s => s.sound)).toEqual(['g', 'e', 'r', 'i']);
+    expect(blend.playClip).not.toHaveBeenCalled();
   });
 
-  it('sounds out each sound slowly, and plays a single sound when its tile is tapped', async () => {
+  it('sounds out with an adjustable pause, plays one sound per tile, and the recorded word separately', async () => {
     render(<BlendWord word="dhar"/>);
     fireEvent.click(screen.getByRole('button', {name: /Dhawaaq kasta/}));
-    await waitFor(() => expect(blend.playBlend).toHaveBeenCalledWith(['dh', 'a', 'r'], 'dhar', 'sounds', expect.any(Function)));
+    await waitFor(() => expect(engine.readSomaliWord).toHaveBeenCalledTimes(1));
+    expect(readCall()[1]).toBe('sound-out');
+    expect(readCall()[2]).toMatchObject({gap: engine.SOUND_OUT_PACES.medium});
+    fireEvent.click(screen.getByRole('button', {name: /Xawaaraha: caadi/}));
+    fireEvent.click(screen.getByRole('button', {name: /Dhawaaq kasta/}));
+    await waitFor(() => expect(engine.readSomaliWord).toHaveBeenCalledTimes(2));
+    expect(readCall(1)[2]).toMatchObject({gap: engine.SOUND_OUT_PACES.fast});
     fireEvent.click(screen.getByRole('button', {name: 'Dhawaaqa dh'}));
-    expect(blend.playClip).toHaveBeenCalledWith('/audio/sounds/dh.mp3');
+    expect(engine.playSomaliSound).toHaveBeenCalledWith('dh');
     fireEvent.click(screen.getByRole('button', {name: /Erayga/}));
     expect(blend.playClip).toHaveBeenCalledWith('/audio/words/dhar.mp3');
+  });
+
+  it('keeps the capitals as written: "Caano" is C | aa | n | o', () => {
+    const {container} = render(<BlendWord word="Caano"/>);
+    expect(Array.from(container.querySelectorAll('.blend-tile')).map(t => t.textContent)).toEqual(['C', 'aa', 'n', 'o']);
+    expect(screen.getByRole('button', {name: 'Dhawaaqa c'})).toBeTruthy();
+  });
+
+  it('lights up the sound being heard', async () => {
+    const {container} = render(<BlendWord word="caano"/>);
+    fireEvent.click(screen.getByRole('button', {name: /Isku dar/}));
+    await waitFor(() => expect(engine.readSomaliWord).toHaveBeenCalled());
+    // The mock reports sound 1 (aa) and then finishes, which clears the highlight.
+    await waitFor(() => expect(container.querySelectorAll('.blend-tile.on')).toHaveLength(0));
+  });
+
+  it('plays nothing until a button is tapped (no autoplay)', () => {
+    render(<BlendWord word="khudaar"/>);
+    expect(engine.readSomaliWord).not.toHaveBeenCalled();
+    expect(engine.playSomaliSound).not.toHaveBeenCalled();
+    expect(blend.playClip).not.toHaveBeenCalled();
+    expect(engine.preloadWord).toHaveBeenCalled(); // downloads only
+  });
+
+  it('shows only the controls for each reading step', () => {
+    const {rerender} = render(<BlendWord word="caano" level={1}/>);
+    expect(screen.queryByRole('button', {name: /Dhawaaq kasta/})).toBeNull();
+    expect(screen.queryByRole('button', {name: /Isku dar$/})).toBeNull();
+    expect(screen.getAllByRole('button', {name: /^Dhawaaqa /})).toHaveLength(4);
+    rerender(<BlendWord word="caano" level={2}/>);
+    fireEvent.click(screen.getByRole('button', {name: 'Isku dar caa'}));
+    expect(engine.readSounds).toHaveBeenCalledWith(['c', 'aa'], 'blend', expect.anything());
+    expect(screen.getByRole('button', {name: 'Isku dar no'})).toBeTruthy();
+    rerender(<BlendWord word="caano" level={3}/>);
+    expect(screen.getByRole('button', {name: /Dhawaaq kasta/})).toBeTruthy();
+    expect(screen.queryByRole('button', {name: /^Isku dar$/})).toBeNull();
+    rerender(<BlendWord word="caano" level={4}/>);
+    expect(screen.getByRole('button', {name: /Isku dar/})).toBeTruthy();
+  });
+
+  it('shows an unsupported character with a “?” and explains why the word cannot be read', () => {
+    const {container} = render(<BlendWord word="su’aal"/>);
+    const odd = container.querySelector('.blend-tile.unsupported')!;
+    expect(odd.textContent).toBe('’?');
+    expect(screen.getByRole('status').textContent).toMatch(/hamsa/);
+    expect(screen.queryByRole('button', {name: /Dhawaaq kasta/})).toBeNull();
+    // The sounds that do exist can still be tapped one by one.
+    fireEvent.click(screen.getByRole('button', {name: 'Dhawaaqa aa'}));
+    expect(engine.playSomaliSound).toHaveBeenCalledWith('aa');
   });
 
   it('plays each sound as a finger slides along the arrow, then the word at the end', () => {
@@ -117,9 +186,9 @@ describe('BlendWord', () => {
     ]);
   });
 
-  it('does not offer blending when a sound is not approved', () => {
+  it('does not offer blending when a letter has no recorded sound', () => {
     render(<BlendWord word="pa"/>); // Somali spelling has no p, so there is no recording for it
     expect(screen.queryByRole('button', {name: /Isku dar/})).toBeNull();
-    expect(screen.getByRole('status').textContent).toMatch(/lama ansixin/);
+    expect(screen.getByRole('status').textContent).toMatch(/“p” kuma jiro/);
   });
 });

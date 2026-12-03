@@ -260,3 +260,9 @@
 .sc-answer-list { list-style: none; padding: 0; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .sc-answer-list li { background: #f4f8f2; border-radius: 12px; padding: 8px 10px; }
 .sc-answer-list li.no { background: #fdf1dc; }
+
+/* Reading ladder (phonics-read) */
+.sc-read-card .sc-pill { align-self: center; }
+.sc-read-word { font: 900 clamp(40px, 12vw, 64px)/1.1 'Nunito', sans-serif; color: #2f5d3d; margin: 10px 0 16px; letter-spacing: .02em; }
+.sc-read-self { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.sc-read-self p { width: 100%; margin: 0; font-weight: 800; text-align: center; }
