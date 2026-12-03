@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { FillBlank, Flashcards, MatchPairs, OrderWords, Spelling, SchoolAudioButton } from '../src/school/activities';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { FillBlank, Flashcards, MatchPairs, OrderWords, ReadAnswer, Spelling, SchoolAudioButton } from '../src/school/activities';
 import { LessonView } from '../src/school/LessonView';
 import { StageView } from '../src/school/StageView';
 import { PhonicsGame } from '../src/school/phonics';
@@ -148,6 +148,27 @@ describe('lesson and stage views', () => {
     fireEvent.click(screen.getByRole('button', { name: 'A a' }));
     expect(grade).toHaveBeenLastCalledWith('s1-u1-first-a', true);
     expect(screen.getByRole('status').textContent).toContain('Waa sax');
+  });
+
+  it('ReadAnswer asks one question per screen and grades once at the end', () => {
+    vi.useFakeTimers();
+    try {
+      const lesson = lessonById('s3-m10-l1')!;
+      const ex = lesson.exercises.find(e => e.type === 'read-answer')!;
+      const passage = lesson.passages.find(p => p.id === ex.passageId)!;
+      render(<ReadAnswer exercise={ex} lesson={lesson} onGrade={grade} />);
+      passage.questions.forEach((q, i) => {
+        expect(screen.getByText(`${passage.titleSo} · Su’aal ${i + 1}/${passage.questions.length}`)).toBeTruthy();
+        expect(screen.queryByText(passage.questions[(i + 1) % passage.questions.length].so)).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: q.answer }));
+        act(() => { vi.advanceTimersByTime(400); });
+      });
+      expect(grade).toHaveBeenCalledTimes(1);
+      expect(grade).toHaveBeenLastCalledWith(ex.id, true);
+      expect(screen.getByRole('status').textContent).toContain('Waa sax dhammaan');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('the build-the-word game grades the order of the sound tiles', () => {

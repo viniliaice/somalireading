@@ -112,32 +112,47 @@
   .sc-lib-head .sc-btn { width: 100%; justify-content: center; }
 }
 
-/* ── Lesson wizard — one small page at a time, big buttons, normal page scroll ── */
-.sc-app.in-lesson > .sc-shell > .sc-main > .sc-footer-note { display: none; }
-.sc-app.in-lesson .sc-main { padding-bottom: 0; }
-.sc-wizard { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; min-height: calc(100dvh - 120px); }
-.sc-wizard-top { display: flex; align-items: center; gap: 12px; padding: 4px 0 6px; }
-.sc-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #ecdcc0; background: #fff; color: #6b5636; display: grid; place-items: center; cursor: pointer; }
+/* ── Lesson wizard — full screen, one small page at a time, nothing scrolls ──
+   The school header/menu are hidden during a lesson (the ✕ button exits). The lesson is
+   exactly one screen tall: top bar, page, Back/Next. Pages that would be too tall are
+   split in LessonView or shrunk to fit by useFitToArea. */
+.sc-app.in-lesson, .sc-app.in-lesson .sc-shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; overscroll-behavior: none; }
+.sc-app.in-lesson .sc-side { display: none; }
+.sc-app.in-lesson .sc-main { flex: 1; display: flex; flex-direction: column; min-height: 0; height: 100%; max-width: none; padding: 0 14px; }
+.sc-app.in-lesson .sc-main > .sc-footer-note { display: none; }
+.sc-wizard { flex: 1; min-height: 0; width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; }
+.sc-wizard-top { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: max(10px, env(safe-area-inset-top)) 0 4px; }
+.sc-close { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #ecdcc0; background: #fff; color: #6b5636; display: grid; place-items: center; cursor: pointer; }
 .sc-close:hover { border-color: #f6b93b; }
 .sc-wizard-bar { flex: 1; height: 16px; background: #f1e7d5; border-radius: 999px; overflow: hidden; }
 .sc-wizard-bar > div { height: 100%; background: linear-gradient(90deg, #7cc47f, #4fae63); border-radius: 999px; transition: width .35s ease; }
 .sc-wizard-count { font-weight: 800; font-size: 14px; color: #6b5636; min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
-.sc-wizard-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px; margin: 6px 0 4px; text-align: center; }
-.sc-stepmap { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
-.sc-stepmap button { height: 38px; min-width: 38px; border-radius: 999px; border: 2px solid #ecdcc0; background: #fff; color: #8a6d45; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+.sc-wizard-title { flex-shrink: 0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px; line-height: 1.2; margin: 4px 0 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-stepmap { flex-shrink: 0; display: flex; justify-content: center; flex-wrap: nowrap; gap: 5px; margin: 4px 0 8px; }
+.sc-stepmap button { flex-shrink: 0; height: 34px; min-width: 34px; border-radius: 999px; border: 2px solid #ecdcc0; background: #fff; color: #8a6d45; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; }
 .sc-stepmap button.done { background: #e2f0e4; border-color: #b9d8b4; color: #2f6b3c; }
-.sc-stepmap button.active { background: #f6b93b; border-color: #f6b93b; color: #283d37; padding: 0 14px; }
-.sc-page { flex: 1; animation: sc-page-in .28s ease; padding-bottom: 12px; }
+.sc-stepmap button.active { background: #f6b93b; border-color: #f6b93b; color: #283d37; padding: 0 12px; }
+@media (max-width: 380px) { .sc-stepmap button.active span { display: none; } .sc-stepmap button.active { padding: 0 10px; } }
+.sc-page-area { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.sc-page { margin: auto 0; padding: 2px 0 4px; animation: sc-page-in .28s ease; }
 @keyframes sc-page-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sc-page, .sc-kid-option.right, .sc-kid-option.wrong { animation: none !important; } }
-.sc-page-badge { display: inline-flex; align-items: center; gap: 7px; background: #fff3d6; color: #8a5c22; border-radius: 999px; padding: 5px 14px 5px 8px; font-weight: 800; font-size: 14px; margin: 0 0 6px; }
-.sc-page .sc-card { border-radius: 22px; border-width: 3px; padding: 18px; }
-.sc-wizard-nav { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 12px; align-items: center; padding: 12px 0 max(14px, env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(251,250,246,0), #fbfaf6 30%); }
-.sc-nav-back { flex-shrink: 0; width: 60px; height: 60px; border-radius: 20px; border: 3px solid #ecdcc0; background: #fff; color: #6b5636; display: grid; place-items: center; cursor: pointer; }
-.sc-nav-next { flex: 1; height: 60px; border: 0; border-radius: 20px; background: #4fae63; color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 21px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 5px 0 #3a8a4b; transition: transform .08s ease, box-shadow .08s ease; }
+.sc-page .sc-card { border-radius: 22px; border-width: 3px; padding: 16px; margin: 0; }
+.sc-page .sc-card .sc-h3:first-child, .sc-page .sc-card > .sc-eyebrow:first-child { margin-top: 0; }
+.sc-page .sc-passage { font-size: 17px; line-height: 1.7; padding: 14px; }
+.sc-wizard-nav { flex-shrink: 0; display: flex; gap: 12px; align-items: center; padding: 8px 0 max(12px, env(safe-area-inset-bottom)); }
+.sc-nav-back { flex-shrink: 0; width: 58px; height: 58px; border-radius: 20px; border: 3px solid #ecdcc0; background: #fff; color: #6b5636; display: grid; place-items: center; cursor: pointer; }
+.sc-nav-next { flex: 1; height: 58px; border: 0; border-radius: 20px; background: #4fae63; color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 21px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 5px 0 #3a8a4b; transition: transform .08s ease, box-shadow .08s ease; }
 .sc-nav-next:active { transform: translateY(4px); box-shadow: 0 1px 0 #3a8a4b; }
 .sc-nav-back:active { transform: translateY(2px); }
 .sc-btn.big { padding: 15px 26px; font-size: 17px; }
+@media (max-height: 700px) {
+  .sc-wizard-title { font-size: 17px; margin: 2px 0 0; }
+  .sc-stepmap { margin: 3px 0 6px; }
+  .sc-stepmap button { height: 32px; min-width: 32px; }
+  .sc-nav-back, .sc-nav-next { height: 52px; }
+  .sc-nav-next { font-size: 19px; }
+}
 
 /* Kid cards: intro, letters, games, celebration */
 .sc-kid-card { background: #fff; border: 3px solid #efe3cf; border-radius: 26px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 4px 0 rgba(176,121,60,.10); }
@@ -191,9 +206,9 @@
 .sc-pair-words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
 .sc-pair-word { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fffaf0; border-radius: 18px; padding: 10px 4px; min-width: 0; }
 .sc-word-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.sc-word-card { border: 3px solid #f0e3cd; border-radius: 20px; padding: 14px 8px; background: #fffdf8; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-.sc-word-card strong { font-family: 'Nunito', sans-serif; font-size: 22px; }
-.sc-word-en { color: #8a5c22; font-size: 14px; }
+.sc-word-card { border: 3px solid #f0e3cd; border-radius: 20px; padding: 18px 8px 14px; background: #fffdf8; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.sc-word-card strong { font-family: 'Nunito', sans-serif; font-size: 28px; line-height: 1.15; margin-top: 4px; }
+.sc-word-en { color: #8a5c22; font-size: 16px; }
 @media (max-width: 420px) {
   .sc-big-letter { font-size: 76px; padding: 14px 24px; }
   .sc-big-letter .lower { font-size: 52px; }
@@ -239,3 +254,9 @@
   .sc-build-slot { min-width: 42px; height: 56px; font-size: 24px; padding: 0 5px; border-radius: 13px; }
   .sc-build-tile { min-width: 46px; height: 56px; font-size: 24px; padding: 0 7px; border-radius: 13px; }
 }
+.sc-question-text { font-size: 17px; line-height: 1.45; margin: 4px 0 10px; }
+.sc-answer-options { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+.sc-answer-options .sc-chip { justify-content: center; min-height: 50px; font-size: 16.5px; font-weight: 700; border-radius: 16px; }
+.sc-answer-list { list-style: none; padding: 0; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+.sc-answer-list li { background: #f4f8f2; border-radius: 12px; padding: 8px 10px; }
+.sc-answer-list li.no { background: #fdf1dc; }
