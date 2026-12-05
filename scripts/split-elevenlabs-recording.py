@@ -182,8 +182,12 @@ def main() -> None:
             while b < next_start - 1 and lv[b + 1] > peak - TRAIL_BELOW_PEAK_DB and b - burst[-1] < 5:
                 b += 1
         bounds.append((a, b, prev_end, next_start))
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    if OUT.exists():  # rebuild the clips, but keep hand-written notes such as README.md
+        for old in OUT.iterdir():
+            if old.is_dir():
+                shutil.rmtree(old)
+            elif old.name == "manifest.csv":
+                old.unlink()
     rows, used = [], set()
     for n, ((group, text), (a, b, prev_end, next_start)) in enumerate(zip(expected, bounds)):
         start = max(a * 0.01 - PAD_LEAD, (prev_end + a) / 2 * 0.01 if n else 0.0)
