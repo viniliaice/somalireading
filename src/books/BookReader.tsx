@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Award, Headphones, Languages, SlidersHorizontal, Type } from 'lucide-react';
-import { tokenize } from '../curriculum';
+import BlendWord from '../BlendWord';
 import { isApproved } from '../audio';
 import type { StoryBook, BookWord } from './types';
 import type { BooksProgress } from './progress';
@@ -195,7 +195,7 @@ export function BookReader({ book, progress, onBack, onProgress, onOpenBooks }: 
         <div className="bk-popover" role="dialog" aria-label="Macluumaadka erayga">
           <h4>{cleanToken(picked.token)}</h4>
           <div className="bk-graphemes" aria-label="Qaybaha dhawaaqa">
-            {tokenize(cleanToken(picked.token)).map((g, i) => <span key={i}>{g}</span>)}
+            <BlendWord key={picked.token} word={cleanToken(picked.token)} compact />
           </div>
           {showEn && meaning && <p className="bk-en" lang="en">{meaning}</p>}
           {showEn && !meaning && (

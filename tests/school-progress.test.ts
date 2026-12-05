@@ -63,9 +63,17 @@ describe('lesson mastery rules', () => {
     expect(SCHOOL_MIN_DISTINCT).toBe(3);
   });
 
-  it('legacy phonics lessons stay linked to the preserved experience', () => {
-    const legacy = allLessons().find(l => l.legacyRoute)!;
-    expect(lessonMastery(emptySchoolProgress(), legacy).state).toBe('legacy');
+  it('Stage 1 phonics lessons are mastered through their own games', () => {
+    const phonics = allLessons().find(l => l.legacyRoute && l.phonics)!;
+    expect(lessonMastery(emptySchoolProgress(), phonics).state).toBe('not-started');
+    let p = emptySchoolProgress();
+    for (const e of phonics.exercises.filter(x => x.objective)) p = recordExerciseResult(p, phonics.id, e.id, true);
+    expect(lessonMastery(p, phonics).state).toBe('mastered');
+  });
+
+  it('a link-only lesson (no practice of its own) stays linked to the preserved experience', () => {
+    const linkOnly = { ...allLessons().find(l => l.legacyRoute)!, exercises: [], phonics: undefined };
+    expect(lessonMastery(emptySchoolProgress(), linkOnly).state).toBe('legacy');
   });
 });
 

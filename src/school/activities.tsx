@@ -16,8 +16,11 @@ export function emojiPath(symbol: string): string {
   return `/emoji/${Array.from(symbol).filter(c => c.codePointAt(0) !== 0xfe0f).map(c => c.codePointAt(0)!.toString(16)).join('-')}.svg`;
 }
 
-export function Emoji({ symbol }: { symbol: string }) {
-  return <img className="emoji" src={emojiPath(symbol)} alt="" aria-hidden="true" style={{ width: 26, height: 26, verticalAlign: 'middle' }} />;
+/** A bundled Twemoji picture; falls back to the system emoji if the SVG cannot load. */
+export function Emoji({ symbol, size = 26 }: { symbol: string; size?: number }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span className="emoji-text" aria-hidden="true" style={{ fontSize: size * 0.85, lineHeight: 1, display: 'inline-block', width: size, textAlign: 'center' }}>{symbol}</span>;
+  return <img className="emoji" src={emojiPath(symbol)} alt="" aria-hidden="true" onError={() => setFailed(true)} style={{ width: size, height: size, verticalAlign: 'middle' }} />;
 }
 
 export type GradeFn = (exerciseId: string, correct: boolean) => void;
@@ -303,42 +306,64 @@ export function Spelling({ exercise, onGrade }: { exercise: Exercise; onGrade: G
 
 /* --------------------------- reading comprehension --------------------------- */
 
+/**
+ * Questions about a passage, one question per screen so it fits a phone. The passage itself
+ * is read on the lesson's "Akhri" pages just before (Back returns to it). Tapping an answer
+ * moves to the next question; after the last one the exercise is graded once, all or nothing.
+ */
 export function ReadAnswer({ exercise, lesson, onGrade }: { exercise: Exercise; lesson: Lesson; onGrade: GradeFn }) {
   const passage = lesson.passages.find(p => p.id === exercise.passageId);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [showEn, setShowEn] = useState(false);
+  const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   if (!passage) return <p className="sc-note">Qoraal lama helin.</p>;
   const questions = passage.questions;
-  const allCorrect = questions.every(q => answers[q.id] === q.answer);
+  const score = questions.filter(q => answers[q.id] === q.answer).length;
+  const choose = (qid: string, o: string) => {
+    if (finished) return;
+    const next = { ...answers, [qid]: o };
+    setAnswers(next);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      if (index + 1 < questions.length) setIndex(index + 1);
+      else {
+        setFinished(true);
+        onGrade(exercise.id, questions.every(q => next[q.id] === q.answer));
+      }
+    }, 350);
+  };
+  const restart = () => { setAnswers({}); setIndex(0); setFinished(false); };
+  if (finished) {
+    return (
+      <div>
+        <p className="sc-note">{passage.titleSo}</p>
+        <p className={`sc-feedback ${score === questions.length ? 'ok' : 'retry'}`} role="status">
+          {score === questions.length ? `Waa sax dhammaan! (${score}/${questions.length})` : `${score}/${questions.length} sax — eeg jawaabaha saxda ah.`}
+        </p>
+        <ul className="sc-answer-list">
+          {questions.map(q => (
+            <li key={q.id} className={answers[q.id] === q.answer ? 'ok' : 'no'}>
+              <span aria-hidden="true">{answers[q.id] === q.answer ? '✓' : '✗'}</span> {q.so} <strong>{q.answer}</strong>
+            </li>
+          ))}
+        </ul>
+        <button className="sc-btn secondary small" onClick={restart}><RotateCcw size={14} /> Mar kale</button>
+      </div>
+    );
+  }
+  const q = questions[index];
   return (
     <div>
-      <h3 className="sc-h3">{passage.titleSo} <small className="sc-note">({passage.titleEn} · heerka akhriska {passage.level})</small></h3>
-      <p className="sc-note">Ujeeddo: {passage.purposeSo}</p>
-      <div className="sc-passage">{passage.so}</div>
-      <div className="sc-glossary">
-        {passage.glossary.map(g => <span key={g.word} className="sc-pill">{g.word} — {g.meaning}</span>)}
-        {passage.en && <button className="sc-btn ghost small" onClick={() => setShowEn(!showEn)}>{showEn ? 'Qari turjumaadda' : 'Muuji turjumaadda (Ingiriisi)'}</button>}
-        <SchoolAudioButton audioId={passage.audioId ?? `passage:${passage.id}`} label="Dhagayso qoraalka" />
+      <p className="sc-note">{passage.titleSo} · Su’aal {index + 1}/{questions.length}</p>
+      <p className="sc-question-text"><strong>{q.so}</strong> <small className="sc-note" lang="en">({q.en})</small></p>
+      <div className="sc-answer-options">
+        {q.options.map(o => (
+          <button key={o} className={`sc-chip ${answers[q.id] === o ? 'selected' : ''}`} onClick={() => choose(q.id, o)}>{o}</button>
+        ))}
       </div>
-      {showEn && passage.en && <div className="sc-passage" lang="en" style={{ fontSize: 14.5, color: '#5c6f66' }}>{passage.en}</div>}
-      {questions.map(q => (
-        <div className="sc-question" key={q.id}>
-          <p><strong>{q.so}</strong> <small className="sc-note" lang="en">({q.en})</small></p>
-          <div className="sc-options">
-            {q.options.map(o => (
-              <button key={o} className={`sc-chip ${answers[q.id] === o ? 'selected' : ''} ${finished && o === q.answer ? 'correct' : ''} ${finished && answers[q.id] === o && o !== q.answer ? 'wrong' : ''}`}
-                disabled={finished} onClick={() => setAnswers({ ...answers, [q.id]: o })}>{o}</button>
-            ))}
-          </div>
-        </div>
-      ))}
-      {!finished
-        ? <button className="sc-btn small" disabled={Object.keys(answers).length < questions.length} onClick={() => { setFinished(true); onGrade(exercise.id, allCorrect); }}>Hubi jawaabaha</button>
-        : <div>
-            <p className={`sc-feedback ${allCorrect ? 'ok' : 'retry'}`} role="status">{allCorrect ? 'Waa sax dhammaan!' : 'Qaar waa khalad — eeg jawaabaha cagaaran.'}</p>
-            <button className="sc-btn secondary small" onClick={() => { setFinished(false); setAnswers({}); }}><RotateCcw size={14} /> Mar kale</button>
-          </div>}
+      {index > 0 && <button className="sc-btn ghost small" onClick={() => setIndex(index - 1)}>← Su’aashii hore</button>}
     </div>
   );
 }

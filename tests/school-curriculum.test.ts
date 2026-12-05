@@ -4,7 +4,7 @@
  * phonics lessons without duplicating them.
  */
 import { describe, expect, it } from 'vitest';
-import { units } from '../src/curriculum';
+import { letters, pairs, units } from '../src/curriculum';
 import {
   allDialogues, allExercises, allLessons, allModules, allPassages, allVocabulary,
   lessonSkills, objectiveExercises, schoolTotals, stages,
@@ -137,11 +137,35 @@ describe('Stage 1 preservation', () => {
     const legacy = stage1.modules.flatMap(m => m.lessons).filter(l => l.legacyRoute);
     expect(legacy).toHaveLength(units.length);
     expect(legacy.map(l => l.id)).toEqual(units.map(u => `s1-legacy-${u.id}`));
-    // Legacy records link to the preserved UI instead of re-authoring lessons.
+    // Each unit still links to the preserved UI, and its school content is generated from the
+    // preserved letters, pairs and Stage 1 check — never re-authored, never empty.
     for (const l of legacy) {
       expect(l.legacyRoute).toMatch(/^#\/xaraf\?unit=\d$/);
       expect(l.vocab.length).toBe(0);
-      expect(l.exercises.length).toBe(0);
+      expect(l.phonics).toBeTruthy();
+      expect(l.exercises.filter(e => e.objective).length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('builds Stage 1 phonics games only from recorded letters and words', () => {
+    const recordedWords = new Set([...letters.map(l => l.word), ...pairs.flatMap(p => [p.short, p.long])]);
+    const graphemes = new Set(letters.map(l => l.grapheme));
+    const legacy = stages.find(s => s.id === 'stage-1')!.modules.flatMap(m => m.lessons).filter(l => l.phonics);
+    for (const l of legacy) {
+      for (const g of l.phonics!.groups) {
+        if (g.kind === 'letter') expect(graphemes.has(g.key)).toBe(true);
+        else expect(pairs.some(p => p.long === g.key)).toBe(true);
+      }
+      for (const e of l.exercises) {
+        expect(e.type.startsWith('phonics-')).toBe(true);
+        if (e.word) expect(recordedWords.has(e.word)).toBe(true);
+        if (e.options) {
+          expect(e.options).toContain(e.answer);
+          expect(new Set(e.options).size).toBe(e.options.length);
+        }
+        if (e.type === 'phonics-build') expect((e.answer as string[]).join('')).toBe(e.word);
+        if (e.type === 'phonics-first-letter') expect(e.word!.startsWith(e.answer as string)).toBe(true);
+      }
     }
   });
 

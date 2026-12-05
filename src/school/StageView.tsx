@@ -2,7 +2,7 @@
  * Stage view — modules, lessons, stage assessment and certificate state.
  */
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, Check, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Check, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { stageTotals } from '../curriculum/index';
 import { applyAssessment, scoreStageAssessment, summariseStageAssessment, type AssessmentAnswer } from '../curriculum/assessment';
 import {
@@ -10,6 +10,24 @@ import {
   SCHOOL_MASTERY_THRESHOLD, type SchoolProgress,
 } from '../curriculum/progress';
 import type { Lesson, Stage } from '../curriculum/types';
+import { units } from '../curriculum';
+import { Emoji } from './activities';
+
+/** A picture for a lesson card: the phonics unit icon, else the first word picture, else the stage emoji. */
+function lessonEmoji(l: Lesson, stage: Stage): string {
+  if (l.phonics) return units.find(u => u.id === l.phonics!.unit)?.icon ?? stage.emoji;
+  return l.vocab.find(v => v.emoji)?.emoji ?? stage.emoji;
+}
+
+/** Short "what's inside" line for a lesson card. */
+function lessonMeta(l: Lesson): string {
+  if (l.phonics) {
+    const cards = l.phonics.groups.length;
+    const games = l.exercises.length;
+    return [cards ? `${cards} ${l.phonics.groups[0].kind === 'pair' ? 'labo eray' : 'xaraf'}` : '', `${games} ciyaar`].filter(Boolean).join(' · ');
+  }
+  return `${l.vocab.length} eray · ${l.exercises.length} howl${l.speaking.length ? ` · ${l.speaking.length} howl hadal` : ''}`;
+}
 
 export function StageView({ stage, progress, onBack, onOpenLesson, onProgress }: {
   stage: Stage;
@@ -26,7 +44,7 @@ export function StageView({ stage, progress, onBack, onOpenLesson, onProgress }:
     <div>
       <button className="sc-back" onClick={onBack}><ArrowLeft size={16} /> Dib u noqo heerarka</button>
       <p className="sc-eyebrow">HEERKA {stage.index} · {stage.levelSo}</p>
-      <h1 className="sc-h1">{stage.emoji} {stage.titleSo}</h1>
+      <h1 className="sc-h1"><Emoji symbol={stage.emoji} size={34} /> {stage.titleSo}</h1>
       <p className="sc-lead">{stage.descriptionSo}</p>
       <p className="sc-note" lang="en">{stage.descriptionEn}</p>
       <div className="sc-card">
@@ -43,19 +61,19 @@ export function StageView({ stage, progress, onBack, onOpenLesson, onProgress }:
           <h2 className="sc-h2">{m.titleSo} <small className="sc-note">({m.titleEn})</small></h2>
           <p className="sc-note">{m.descriptionSo}</p>
           <div className="sc-grid-wide">
-            {m.lessons.map(l => {
+            {m.lessons.map((l, n) => {
               const mastery = lessonMastery(progress, l);
+              const done = mastery.state === 'mastered';
               return (
-                <button key={l.id} className="sc-stage-card" onClick={() => onOpenLesson(l)}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <button key={l.id} className={`sc-stage-card sc-lesson-card ${done ? 'done' : ''}`} onClick={() => onOpenLesson(l)} aria-label={`${l.titleSo} — bilow casharka`}>
+                  <span className="sc-lesson-pic"><Emoji symbol={lessonEmoji(l, stage)} size={40} /><span className="sc-lesson-num">{n + 1}</span></span>
+                  <span className="sc-lesson-body">
                     <strong>{l.titleSo}</strong>
-                    {mastery.state === 'mastered' && <span className="sc-pill green"><Check size={13} /> dhammeystiran</span>}
-                    {mastery.state === 'in-progress' && <span className="sc-pill">socda</span>}
-                    {mastery.state === 'legacy' && <span className="sc-pill blue">casharka xarfaha</span>}
-                  </div>
-                  <span className="sc-note">{l.titleEn} · {l.minutes} daqiiqo · {l.skills.join(', ')}</span>
-                  <span className="sc-note">{l.vocab.length} eray · {l.exercises.length} howl {l.speaking.length ? `· ${l.speaking.length} howl hadal` : ''}</span>
-                  <span className="sc-back" style={{ pointerEvents: 'none' }}>Fur casharka <ArrowRight size={14} /></span>
+                    <span className="sc-note"><Emoji symbol="⏱️" size={16} /> {l.minutes} daqiiqo · {lessonMeta(l)}</span>
+                    {done && <span className="sc-pill green" style={{ alignSelf: 'flex-start' }}><Check size={13} /> dhammeystiran</span>}
+                    {mastery.state === 'in-progress' && <span className="sc-pill" style={{ alignSelf: 'flex-start' }}>socda</span>}
+                  </span>
+                  <span className="sc-lesson-play" aria-hidden="true">{done ? <Check size={22} /> : <Play size={22} />}</span>
                 </button>
               );
             })}
