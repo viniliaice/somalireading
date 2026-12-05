@@ -1,0 +1,35 @@
+/* Lesson shell additions. Colours, fonts and shapes match school.css; only what the shell adds lives here. */
+
+/* Exit to the stage map: an icon and a word, at least 44 px. */
+.ln-exit { flex-shrink: 0; min-width: 44px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; border: 2px solid #ecdcc0; background: #fff; color: #6b5636; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.ln-exit:hover { border-color: #f6b93b; }
+
+/* Back: icon and word. */
+.ln-shell .ln-back { width: auto; min-width: 58px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 17px; }
+
+/* Touch targets inside the shell are at least 44 px (words inside running text are the usual exception). */
+.ln-shell .blend-actions button, .ln-shell .blend-chunk, .ln-shell .blend-pace, .ln-shell .sc-btn { min-height: 44px; }
+.ln-shell .blend-tile, .ln-shell .blend.compact .blend-tile { min-width: 44px; }
+
+/* Step map dots are touch targets too. */
+.ln-shell .sc-stepmap button { height: 44px; min-width: 44px; }
+
+/* Small “hear this word” button next to an option: icon and word. */
+.sc-hear.ln-hear-small { padding: 0 12px; min-height: 46px; font-size: 14px; flex-shrink: 0; }
+.ln-audio { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.ln-audio-msg { display: block; max-width: 34ch; font-size: 13px; }
+
+.ln-shell :is(button, input):focus-visible { outline: 3px solid #2743c9; outline-offset: 2px; }
+
+.ln-stars { margin: 0; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 40px; line-height: 1; }
+.ln-stars .on { color: #f6b93b; }
+.ln-stars .off { color: #eadfcb; }
+.ln-stars-words { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #6b5636; margin-left: 8px; }
+
+@media (max-width: 380px) { .ln-exit span, .ln-shell .ln-back span { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ln-shell *, .ln-shell *::before, .ln-shell *::after { animation: none !important; transition: none !important; }
+}
+
+/* The feedback line sits under the card, centred like the card’s own text. */
+.ln-feedback { text-align: center; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; }

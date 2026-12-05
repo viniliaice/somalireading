@@ -1,6 +1,7 @@
 /**
  * School shell — home, pathways, diagnostic, stages, lessons and dashboard.
- * Hash routing: the preserved Stage 1 phonics experience lives at `#/xaraf`.
+ * Hash routing (see `src/learn/routes.ts`); the preserved Stage 1 phonics app lives at `#/xaraf`.
+ * Lessons of migrated stages (Stage 1 today) play in the lesson shell; the rest in LessonView.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Award, Check, BookOpen, Feather, GraduationCap, Home, LogIn, LogOut, Menu, Sparkles, X } from 'lucide-react';
@@ -23,41 +24,22 @@ import { useAuth } from '../auth/AuthContext';
 import { Bookshelf } from '../books/Bookshelf';
 import { BookReader } from '../books/BookReader';
 import { BookImage } from '../books/BookImage';
+import { parseRoute, routeToPath, type Route } from '../learn/routes';
+import { stageIdOf, stageKey } from '../learn/stages';
+import { isMigratedStage, learnLessonById } from '../learn/content/index';
+import { LessonShell } from '../learn/shell/LessonShell';
 import './school.css';
 import '../books/books.css';
 
-type Route =
-  | { name: 'home' }
-  | { name: 'paths' }
-  | { name: 'diagnostic' }
-  | { name: 'stage'; stageId: string }
-  | { name: 'lesson'; lessonId: string }
-  | { name: 'dashboard' }
-  | { name: 'books' }
-  | { name: 'book'; bookId: string };
-
-function parseHash(): Route {
-  const h = window.location.hash.replace(/^#\/?/, '');
-  const [head, id] = h.split('/');
-  if (head === 'stage' && id) return { name: 'stage', stageId: id };
-  if (head === 'lesson' && id) return { name: 'lesson', lessonId: id };
-  if (head === 'book' && id) return { name: 'book', bookId: id };
-  if (head === 'dashboard') return { name: 'dashboard' };
-  if (head === 'paths') return { name: 'paths' };
-  if (head === 'diagnostic') return { name: 'diagnostic' };
-  if (head === 'books') return { name: 'books' };
-  return { name: 'home' };
-}
-
 export function SchoolApp() {
-  const [route, setRoute] = useState<Route>(parseHash);
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
   const [progress, setProgress] = useState<SchoolProgress>(loadSchoolProgress);
   const [bookProgress, setBookProgress] = useState<BooksProgress>(loadBooksProgress);
   const [navOpen, setNavOpen] = useState(false);
   const { user, loading: authLoading, signOut } = useAuth();
 
   useEffect(() => {
-    const handler = () => setRoute(parseHash());
+    const handler = () => setRoute(parseRoute(window.location.hash));
     window.addEventListener('hashchange', handler);
     return () => window.removeEventListener('hashchange', handler);
   }, []);
@@ -70,10 +52,12 @@ export function SchoolApp() {
   }, [bookProgress]);
   useEffect(() => {
     primeActivityCache(stages.flatMap(st => st.modules.flatMap(m => m.lessons)));
+    // Development only: print curriculum problems (errors also fail the test suite).
+    if (import.meta.env.DEV) void import('../learn/validate').then(m => m.reportCurriculumIssues());
   }, []);
 
   const navigate = useCallback((r: Route) => {
-    const hash = r.name === 'home' ? '#/dugsi' : r.name === 'stage' ? `#/stage/${r.stageId}` : r.name === 'lesson' ? `#/lesson/${r.lessonId}` : r.name === 'book' ? `#/book/${r.bookId}` : r.name === 'dashboard' ? '#/dashboard' : `#/${r.name}`;
+    const hash = routeToPath(r);
     if (window.location.hash !== hash) window.location.hash = hash;
     else setRoute(r);
     setNavOpen(false);
@@ -84,9 +68,15 @@ export function SchoolApp() {
     window.location.hash = route.startsWith('#') ? route : `#${route}`;
   }, []);
 
+  const openStage = useCallback((id: string) => {
+    const stage = stageIdOf(id);
+    navigate(stage === undefined ? { name: 'home' } : { name: 'stage', stage });
+  }, [navigate]);
+
   const update = useCallback((p: SchoolProgress) => setProgress(p), []);
   const lesson = route.name === 'lesson' ? lessonById(route.lessonId) : undefined;
-  const stage = route.name === 'stage' ? stages.find(s => s.id === route.stageId) : undefined;
+  const shellLesson = route.name === 'lesson' && isMigratedStage(route.stage) ? learnLessonById(route.lessonId) : undefined;
+  const stage = route.name === 'stage' ? stages.find(s => s.id === stageKey(route.stage)) : undefined;
   const totals = useMemo(() => schoolTotals(), []);
 
   const onGrade = useCallback((exerciseId: string, correct: boolean) => {
@@ -109,7 +99,10 @@ export function SchoolApp() {
     });
   }, [route]);
 
-  const openLesson = useCallback((l: Lesson) => navigate({ name: 'lesson', lessonId: l.id }), [navigate]);
+  const openLesson = useCallback((l: Lesson) => {
+    const stage = stageIdOf(l.stageId);
+    if (stage !== undefined) navigate({ name: 'lesson', stage, lessonId: l.id });
+  }, [navigate]);
   const activeBook = route.name === 'book' ? bookById(route.bookId) : undefined;
 
   // The book reader is distraction-free: it renders full-screen without the school chrome.
@@ -171,7 +164,7 @@ export function SchoolApp() {
               progress={progress}
               totals={totals}
               books={libraryBooks}
-              onOpenStage={id => navigate({ name: 'stage', stageId: id })}
+              onOpenStage={openStage}
               onOpenPaths={() => navigate({ name: 'paths' })}
               onOpenDashboard={() => navigate({ name: 'dashboard' })}
               onOpenBooks={() => navigate({ name: 'books' })}
@@ -188,18 +181,27 @@ export function SchoolApp() {
             />
           )}
           {route.name === 'paths' && (
-            <PathsPage progress={progress} onProgress={update} onOpenDiagnostic={() => navigate({ name: 'diagnostic' })} onOpenStage={id => navigate({ name: 'stage', stageId: id })} />
+            <PathsPage progress={progress} onProgress={update} onOpenDiagnostic={() => navigate({ name: 'diagnostic' })} onOpenStage={openStage} />
           )}
           {route.name === 'diagnostic' && (
-            <DiagnosticPage progress={progress} onProgress={update} onOpenStage={id => navigate({ name: 'stage', stageId: id })} />
+            <DiagnosticPage progress={progress} onProgress={update} onOpenStage={openStage} />
           )}
           {route.name === 'stage' && stage && (
             <StageView stage={stage} progress={progress} onBack={() => navigate({ name: 'home' })} onOpenLesson={openLesson} onProgress={update} />
           )}
-          {route.name === 'lesson' && lesson && (
+          {route.name === 'lesson' && shellLesson && (
+            <LessonShell
+              lesson={shellLesson}
+              onExit={() => navigate({ name: 'stage', stage: route.stage })}
+              onGrade={onGrade}
+              onVocab={onVocab}
+              onLegacyOpen={openLegacy}
+            />
+          )}
+          {route.name === 'lesson' && lesson && !shellLesson && (
             <LessonView
               lesson={lesson}
-              onBack={() => navigate({ name: 'stage', stageId: lesson.stageId })}
+              onBack={() => openStage(lesson.stageId)}
               onGrade={onGrade}
               onVocab={onVocab}
               onSpeak={onSpeak}
@@ -207,7 +209,7 @@ export function SchoolApp() {
             />
           )}
           {route.name === 'dashboard' && (
-            <Dashboard progress={progress} onOpenStage={id => navigate({ name: 'stage', stageId: id })} />
+            <Dashboard progress={progress} onOpenStage={openStage} />
           )}
           <footer className="sc-footer-note">
             Baro Af-Soomaali — Dhagaysi, Hadal, Akhris iyo Qoris · wax kasta waa dib-u-eegis macallin u baahan · horumarku wuxuu ku kaydsan yahay biraawsarkan ({SCHOOL_PROGRESS_KEY}).

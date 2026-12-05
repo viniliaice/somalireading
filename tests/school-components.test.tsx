@@ -5,7 +5,6 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { FillBlank, Flashcards, MatchPairs, OrderWords, ReadAnswer, Spelling, SchoolAudioButton } from '../src/school/activities';
 import { LessonView } from '../src/school/LessonView';
 import { StageView } from '../src/school/StageView';
-import { PhonicsGame } from '../src/school/phonics';
 import { Dashboard } from '../src/school/Dashboard';
 import { lessonById, stageById } from '../src/curriculum/index';
 import { emptySchoolProgress } from '../src/curriculum/progress';
@@ -160,22 +159,6 @@ describe('lesson and stage views', () => {
     expect(screen.getByText(/Hambalyo/)).toBeTruthy();
   });
 
-  it('a Stage 1 phonics lesson opens with letter cards and games, not an empty page', () => {
-    const lesson = lessonById('s1-legacy-1')!;
-    render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);
-    fireEvent.click(screen.getByRole('button', { name: /Aan bilowno/ }));
-    expect(screen.getByRole('button', { name: 'Xarafka a, dhagayso dhawaaqiisa' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /^Xiga/ }));
-    // The game right after the "a" card: which letter does "af" start with?
-    expect(screen.getByText(/Erayga “af” xarafkee/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'O o' }));
-    expect(grade).toHaveBeenLastCalledWith('s1-u1-first-a', false);
-    expect(screen.getByRole('status').textContent).toContain('Isku day');
-    fireEvent.click(screen.getByRole('button', { name: 'A a' }));
-    expect(grade).toHaveBeenLastCalledWith('s1-u1-first-a', true);
-    expect(screen.getByRole('status').textContent).toContain('Waa sax');
-  });
-
   it('ReadAnswer asks one question per screen and grades once at the end', () => {
     vi.useFakeTimers();
     try {
@@ -195,52 +178,6 @@ describe('lesson and stage views', () => {
     } finally {
       vi.useRealTimers();
     }
-  });
-
-  it('the build-the-word game grades the order of the sound tiles', () => {
-    const lesson = lessonById('s1-legacy-4')!;
-    const ex = lesson.exercises.find(e => e.type === 'phonics-build' && e.word === 'dhar')!;
-    render(<PhonicsGame exercise={ex} onGrade={grade} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Dhawaaqa dh' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Dhawaaqa a' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Dhawaaqa r' }));
-    expect(grade).toHaveBeenLastCalledWith(ex.id, true);
-  });
-
-  it('unit 6 has a five-step reading ladder that is practice only (it never changes mastery)', () => {
-    const lesson = lessonById('s1-legacy-6')!;
-    const ladder = lesson.exercises.filter(e => e.type === 'phonics-read');
-    expect(ladder.map(e => e.level)).toEqual([1, 2, 3, 4, 5, 5]);
-    expect(ladder.every(e => !e.objective)).toBe(true);
-  });
-
-  it('reading step 5: the child tries alone first, then reveals the sounds and checks', () => {
-    const lesson = lessonById('s1-legacy-6')!;
-    const ex = lesson.exercises.find(e => e.type === 'phonics-read' && e.level === 5)!;
-    const { container } = render(<PhonicsGame exercise={ex} onGrade={grade} />);
-    expect(container.querySelector('.blend-tile')).toBeNull(); // no help until the child asks
-    expect(screen.getByText(ex.word!)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /Eeg oo dhagayso/ }));
-    expect(container.querySelectorAll('.blend-tile').length).toBeGreaterThan(2);
-    expect(screen.getByRole('button', { name: /Isku dar/ })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Haa' }));
-    expect(grade).toHaveBeenLastCalledWith(ex.id, true);
-    expect(screen.getByRole('status').textContent).toMatch(/fiican/);
-  });
-
-  it('reading steps 1–4 show only that step’s controls', () => {
-    const lesson = lessonById('s1-legacy-6')!;
-    const step = (n: number) => lesson.exercises.find(e => e.type === 'phonics-read' && e.level === n)!;
-    const { rerender } = render(<PhonicsGame exercise={step(1)} onGrade={grade} />);
-    expect(screen.queryByRole('button', { name: /Dhawaaq kasta/ })).toBeNull();
-    rerender(<PhonicsGame exercise={step(2)} onGrade={grade} />);
-    expect(screen.getByRole('button', { name: 'Isku dar caa' })).toBeTruthy();
-    rerender(<PhonicsGame exercise={step(3)} onGrade={grade} />);
-    expect(screen.getByRole('button', { name: /Dhawaaq kasta/ })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^Isku dar$/ })).toBeNull();
-    rerender(<PhonicsGame exercise={step(4)} onGrade={grade} />);
-    expect(screen.getByRole('button', { name: /Isku dar/ })).toBeTruthy();
-    expect(grade).not.toHaveBeenCalled();
   });
 
   it('StageView runs the stage assessment and reports per-skill results', () => {

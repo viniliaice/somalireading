@@ -1,0 +1,357 @@
+number,group,say_this,where_used,audio_ids
+1,1,haddii,Heerka 1 (phonics),phonics:haddii word:s1-haddii word:s4-haddii-2
+2,1,Dhagayso,Heerka 0,word:s0-dhagayso
+3,1,Cod,Heerka 0,word:s0-cod
+4,1,Dhawaaq,Heerka 0,word:s0-dhawaaq
+5,1,Qoraal,Heerka 0,word:s0-qoraal
+6,1,Hadal,Heerka 0,word:s0-hadal
+7,1,Su’aal,Heerka 0,word:s0-su-aal
+8,1,Jawaab,Heerka 0,word:s0-jawaab
+9,1,As-salaamu calaykum,Heerka 0,word:s0-salaam
+10,1,Wa calaykumu salaam,Heerka 0,word:s0-wa-calaykum
+11,2,Subax wanaagsan,Heerka 0,word:s0-subax
+12,2,Galab wanaagsan,Heerka 0,word:s0-galab
+13,2,Habeen wanaagsan,Heerka 0,word:s0-habeen
+14,2,Iska warran?,Heerka 0,word:s0-iskawarran
+15,2,Waan fiicanahay,Heerka 0,word:s0-fiicanahay
+16,2,Mahadsanid,Heerka 0,word:s0-mahadsanid book:b01:word:b01-mahadsanid
+17,2,Fadlan,Heerka 0,word:s0-fadlan
+18,2,Magacaa?,Heerka 0,word:s0-magacaa
+19,2,Magacaygu waa …,Heerka 0,word:s0-magacaygu
+20,2,Magacaaga?,Heerka 0,word:s0-magacaaga
+21,3,Waan ku faraxsanahay,Heerka 0,word:s0-ku-farahay
+22,3,Halkee ayaad ka timid?,Heerka 0,word:s0-ka-yimid
+23,3,Waxaan ka imid …,Heerka 0,word:s0-waxaan-ka-yimid
+24,3,Haa,Heerka 0,word:s0-haa book:b01:word:b01-haa
+25,3,Maya,Heerka 0,word:s0-maya book:b01:word:b01-maya
+26,3,Halkan,Heerka 0,word:s0-halkan
+27,3,Halkaas,Heerka 0,word:s0-halkaas
+28,3,Waan fahmay,Heerka 0,word:s0-waan-fahmay
+29,3,Ma fahmin,Heerka 0,word:s0-ma-fahmin
+30,3,"Mar kale, fadlan",Heerka 0,word:s0-mar-kale
+31,4,Waan ka xumahay,Heerka 0,word:s0-waan-ka-xumahay
+32,4,Fadhiiso,Heerka 0,word:s0-fadhiiso
+33,4,Istaag,Heerka 0,word:s0-istaag
+34,4,Akhri,Heerka 0,word:s0-akhri
+35,4,Qor,Heerka 0,word:s0-qor
+36,4,Dhegayso,Heerka 0,word:s0-dhegayso
+37,4,Ku celi,Heerka 0,word:s0-ku-celi word:s4-ku-celi-2
+38,4,Fiiri,Heerka 0,word:s0-fiiri
+39,4,Fur buugga,Heerka 0,word:s0-fur-buugga
+40,4,Xir buugga,Heerka 0,word:s0-xir-buugga
+41,5,Gacanta taag,Heerka 0,word:s0-gacanta-taag
+42,5,Aabbe,Heerka 0,word:s0-aabbe book:b02:word:b02-aabbe
+43,5,Walaal,Heerka 0,word:s0-walaal book:b02:word:b02-walaal
+44,5,Adeer,Heerka 0,word:s0-adeer
+45,5,Eeddo,Heerka 0,word:s0-eeddo
+46,5,Awoowe,Heerka 0,word:s0-awoowe book:b02:word:b02-awoowe
+47,5,Ayeeyo,Heerka 0,word:s0-ayeeyo book:b02:word:b02-ayeeyo
+48,5,Qoys,Heerka 0,word:s0-qoys book:b02:word:b02-qoys book:b09:word:b09-qoys book:b10:word:b10-qoys
+49,5,Ilmo,Heerka 0,word:s0-ilmo book:b02:word:b02-ilmo
+50,5,Saaxiib,Heerka 0,word:s0-saaxiib word:s4-saaxiib-2 book:b01:word:b01-saaxiib
+51,6,Waxaan leeyahay …,Heerka 0,word:s0-waxaan-leeyahay
+52,6,Waxaan ku noolahay …,Heerka 0,word:s0-ku-nool
+53,6,Dhammaan,Heerka 0,word:s0-dhammaan
+54,6,Weyn,Heerka 0,word:s0-weyn
+55,6,Yar,Heerka 0,word:s0-yar
+56,6,Biyo ayaan rabaa,Heerka 0,word:s0-biyo-rabaa
+57,6,Cunto ayaan rabaa,Heerka 0,word:s0-cunto-rabaa
+58,6,Waan daalay,Heerka 0,word:s0-daalay
+59,6,Waan faraxsanahay,Heerka 0,word:s0-faraxsanahay
+60,6,Waan gaajaysanahay,Heerka 0,word:s0-gaajaysanahay
+61,7,Waan harraadsanahay,Heerka 0,word:s0-harraadsanahay
+62,7,Waxaan rabaa inaan tago,Heerka 0,word:s0-rabaa-ino-tag
+63,7,Fadlan i caawi,Heerka 0,word:s0-i-caawi
+64,7,Waa maxay?,Heerka 0,word:s0-waa-maxay
+65,7,Waa kuma?,Heerka 0,word:s0-waa-kuma
+66,7,Xaggee?,Heerka 0,word:s0-xaggee
+67,7,Goorma?,Heerka 0,word:s0-goorma
+68,7,Immisa?,Heerka 0,word:s0-immisa
+69,7,Sidee?,Heerka 0,word:s0-sidee
+70,7,Maxaa?,Heerka 0,word:s0-maxaa
+71,8,Yaa?,Heerka 0,word:s0-yaa
+72,8,Soo dhawoow,Heerka 0,word:s0-soo-dhawoow
+73,8,Maalin fiican,Heerka 0,word:s0-iska-warran-maal
+74,8,Ii sheeg,Heerka 0,word:s0-ii-sheeg
+75,8,Caawimaad,Heerka 0,word:s0-caawimaad
+76,8,Waqtiga,Heerka 0,word:s0-waqtiga
+77,8,dabcan,Heerka 1,word:s1-dabcan
+78,8,ammaan,Heerka 1,word:s1-ammaan
+79,8,ummadda,Heerka 1,word:s1-ummadda
+80,8,waddada,Heerka 1,word:s1-waddada
+81,9,habboon,Heerka 1,word:s1-habboon
+82,9,arrimaha,Heerka 1,word:s1-arrimaha
+83,9,dammaanad,Heerka 1,word:s1-dammaanad
+84,9,baro,Heerka 2,word:s2-baro
+85,9,guri,Heerka 2,word:s2-guri word:s2-guri-2 word:s4-guri-3 book:b03:word:b03-guri
+86,9,buug,Heerka 2,word:s2-buug word:s2-buug-2 word:s4-buug book:b04:word:b04-buug
+87,9,biyo,Heerka 2,word:s2-biyo word:s2-biyo-2 book:b07:word:b07-biyo
+88,9,albaab,Heerka 2,word:s2-albaab word:s2-albaab-2 book:b03:word:b03-albaab
+89,9,weedho,Heerka 2,word:s2-weedho
+90,9,erayo,Heerka 2,word:s2-erayo
+91,10,miis,Heerka 2,word:s2-miis word:s2-miis-2 book:b03:word:b03-miis
+92,10,kursi,Heerka 2,word:s2-kursi word:s2-kursi-2 book:b03:word:b03-kursi
+93,10,daaqad,Heerka 2,word:s2-daaqad word:s2-daaqad-2 book:b03:word:b03-daaqad
+94,10,dugsi,Heerka 2,word:s2-dugsi book:b04:word:b04-dugsi
+95,10,cunto,Heerka 2,word:s2-cunto
+96,10,arday,Heerka 2,word:s2-arday book:b04:word:b04-arday
+97,10,macallimad,Heerka 2,word:s2-macallimad
+98,10,macallin,Heerka 2,word:s2-macallin book:b04:word:b04-macallin
+99,10,akhriyaa,Heerka 2,word:s2-akhriyaa
+100,10,cunaya,Heerka 2,word:s2-cunaya
+101,11,cabaya,Heerka 2,word:s2-cabaya
+102,11,ciyaaraya,Heerka 2,word:s2-ciyaaraya
+103,11,akhriyaya,Heerka 2,word:s2-akhriyaya
+104,11,qoraya,Heerka 2,word:s2-qoraya
+105,11,buugga,Heerka 2,word:s2-buugga
+106,11,keen,Heerka 2,word:s2-keen
+107,11,waan,Heerka 2,word:s2-waan
+108,11,bisadda,Heerka 2,word:s2-bisadda
+109,11,huruddaa,Heerka 2,word:s2-huruddaa
+110,11,weyn yahay,Heerka 2,word:s2-weyn-yahay
+111,12,subax,Heerka 2,word:s2-subax
+112,12,galab,Heerka 2,word:s2-galab
+113,12,habeen,Heerka 2,word:s2-habeen
+114,12,su’aalaha,Heerka 2,word:s2-su-aalaha
+115,12,jawaabaha,Heerka 2,word:s2-jawaabaha
+116,12,da’,Heerka 3,word:s3-da
+117,12,jir,Heerka 3,word:s3-jir
+118,12,degan,Heerka 3,word:s3-degan
+119,12,ku hadlaa,Heerka 3,word:s3-ku-hadlaa
+120,12,xiiso,Heerka 3,word:s3-xiiso
+121,13,maalinle,Heerka 3,word:s3-maalinle
+122,13,waxaan jecelahay,Heerka 3,word:s3-waxaan-jecelahay
+123,13,kacaa,Heerka 3,word:s3-kacaa
+124,13,shqeeyaa,Heerka 3,word:s3-shaqeeyaa
+125,13,tagaa,Heerka 3,word:s3-tagaa
+126,13,soo laabtaa,Heerka 3,word:s3-soo-laabtaa
+127,13,hurdaa,Heerka 3,word:s3-hurdaa
+128,13,abti,Heerka 3,word:s3-abti
+129,13,hooyadeed,Heerka 3,word:s3-hooyadeed
+130,13,naxariis badan,Heerka 3,word:s3-naxariis
+131,14,caqli badan,Heerka 3,word:s3-caqli
+132,14,shqeeya,Heerka 3,word:s3-shaqeeya
+133,14,dhakhtarad,Heerka 3,word:s3-dhakhtarad
+134,14,ganacsade,Heerka 3,word:s3-ganacsade
+135,14,xisaab,Heerka 3,word:s3-xisaab
+136,14,cilmi,Heerka 3,word:s3-cilmi
+137,14,taariikh,Heerka 3,word:s3-taariikh
+138,14,suugaan,Heerka 3,word:s3-suugaan
+139,14,maaddo,Heerka 3,word:s3-maaddo
+140,14,fasalka,Heerka 3,word:s3-fasalka
+141,15,buugaag,Heerka 3,word:s3-buugaag word:s4-buugaag-2
+142,15,su’aal weydii,Heerka 3,word:s3-su-aal-weydii
+143,15,bariis,Heerka 3,word:s3-bariis
+144,15,hilib,Heerka 3,word:s3-hilib
+145,15,midho,Heerka 3,word:s3-midho
+146,15,shaah,Heerka 3,word:s3-shaah
+147,15,dalbo,Heerka 3,word:s3-dalbo
+148,15,macan,Heerka 3,word:s3-macan
+149,15,jeclahay,Heerka 3,word:s3-jeclahay
+150,15,maqaaxi,Heerka 3,word:s3-maqaaxi
+151,16,quraac,Heerka 3,word:s3-quraac
+152,16,qado,Heerka 3,word:s3-qado
+153,16,casho,Heerka 3,word:s3-casho
+154,16,wada cun,Heerka 3,word:s3-wada-cun
+155,16,jiko,Heerka 3,word:s3-jiko
+156,16,qolka hurdada,Heerka 3,word:s3-qol-hurdo
+157,16,musqul,Heerka 3,word:s3-musqul
+158,16,fariis,Heerka 3,word:s3-fariis
+159,16,sariir,Heerka 3,word:s3-sariir book:b03:word:b03-sariir
+160,16,karinta,Heerka 3,word:s3-karinta
+161,17,nadiif,Heerka 3,word:s3-nadiif
+162,17,kow / mid,Heerka 3,word:s3-kow
+163,17,laba,Heerka 3,word:s3-laba
+164,17,saddex,Heerka 3,word:s3-saddex
+165,17,afar,Heerka 3,word:s3-afar
+166,17,shan,Heerka 3,word:s3-shan
+167,17,toban,Heerka 3,word:s3-toban
+168,17,kun,Heerka 3,word:s3-kun
+169,17,saacad,Heerka 3,word:s3-saacad
+170,17,daqiiqo,Heerka 3,word:s3-daqiiqo
+171,18,taariikhda,Heerka 3,word:s3-taariikhda
+172,18,bil,Heerka 3,word:s3-bil
+173,18,sannad,Heerka 3,word:s3-sannad
+174,18,dhalasho,Heerka 3,word:s3-dhalasho
+175,18,suuq,Heerka 3,word:s3-suuq book:b05:word:b05-suuq
+176,18,isbitaal,Heerka 3,word:s3-isbitaal book:b08:word:b08-isbitaal
+177,18,masjid,Heerka 3,word:s3-masjid
+178,18,waddo,Heerka 3,word:s3-waddo book:b08:word:b08-waddo
+179,18,gaadiid,Heerka 3,word:s3-gaadiid
+180,18,baas / bas,Heerka 3,word:s3-baas
+181,19,tagid,Heerka 3,word:s3-tagid
+182,19,toos,Heerka 3,word:s3-toos
+183,19,bidix,Heerka 3,word:s3-bidix
+184,19,midig,Heerka 3,word:s3-midig
+185,19,madax,Heerka 3,word:s3-madax
+186,19,gacan,Heerka 3,word:s3-gacan
+187,19,lug,Heerka 3,word:s3-lug
+188,19,indho,Heerka 3,word:s3-indho
+189,19,caloos,Heerka 3,word:s3-caloos
+190,19,xanuun,Heerka 3,word:s3-xanuun
+191,20,xanuunsan,Heerka 3,word:s3-xanuunsan
+192,20,dhakhtar,Heerka 3,word:s3-dhakhtar
+193,20,dawo,Heerka 3,word:s3-dawo
+194,20,roob,Heerka 3,word:s3-roob book:b07:word:b07-roob
+195,20,qorrax,Heerka 3,word:s3-qorrax book:b07:word:b07-qorrax
+196,20,dabayl,Heerka 3,word:s3-dabayl book:b07:word:b07-dabayl
+197,20,qabow,Heerka 3,word:s3-qabow
+198,20,kulul,Heerka 3,word:s3-kulul
+199,20,xilli,Heerka 3,word:s3-xilli
+200,20,xayawaan,Heerka 3,word:s3-xayawaan
+201,21,geed,Heerka 3,word:s3-geed
+202,21,biyaha,Heerka 3,word:s3-biyaha
+203,21,qiimo,Heerka 3,word:s3-qiimo
+204,21,iibin,Heerka 3,word:s3-iibin
+205,21,gadan,Heerka 3,word:s3-gadan
+206,21,lacag,Heerka 3,word:s3-lacag book:b05:word:b05-lacag
+207,21,rasiidh,Heerka 3,word:s3-rasiidh
+208,21,dhow,Heerka 3,word:s3-dhow
+209,21,badan,Heerka 3,word:s3-badan
+210,21,gabagabo,Heerka 3,word:s3-gabagabo
+211,22,wiil,Heerka 4,word:s4-wiil
+212,22,gabar,Heerka 4,word:s4-gabar
+213,22,naag,Heerka 4,word:s4-naag
+214,22,guryo,Heerka 4,word:s4-guryo
+215,22,aniga,Heerka 4,word:s4-aniga
+216,22,adiga,Heerka 4,word:s4-adiga
+217,22,isaga,Heerka 4,word:s4-isaga
+218,22,iyada,Heerka 4,word:s4-iyada
+219,22,annaga,Heerka 4,word:s4-annaga
+220,22,innaga,Heerka 4,word:s4-innaga
+221,23,idinka,Heerka 4,word:s4-idinka
+222,23,iyaga,Heerka 4,word:s4-iyaga
+223,23,buuggayga,Heerka 4,word:s4-buuggayga
+224,23,gurigaaga,Heerka 4,word:s4-gurigaaga
+225,23,qoyskiisa,Heerka 4,word:s4-qoyskiisa
+226,23,dugsigeeda,Heerka 4,word:s4-dugsigeeda
+227,23,afkeenna,Heerka 4,word:s4-afkeenna
+228,23,magacooda,Heerka 4,word:s4-magacooda
+229,23,tagay,Heerka 4,word:s4-tagay
+230,23,imanaya,Heerka 4,word:s4-imanaya
+231,24,doonaa,Heerka 4,word:s4-doonaa
+232,24,qorshe,Heerka 4,word:s4-qorshe
+233,24,codsi,Heerka 4,word:s4-codsi
+234,24,akhriyay,Heerka 4,word:s4-akhriyay
+235,24,qoray,Heerka 4,word:s4-qoray
+236,24,cunay,Heerka 4,word:s4-cunay
+237,24,cabay,Heerka 4,word:s4-cabay
+238,24,arkay,Heerka 4,word:s4-arkay
+239,24,hadlay,Heerka 4,word:s4-hadlay
+240,24,diirad,Heerka 4,word:s4-diirad
+241,25,sheeko,Heerka 4,word:s4-sheeko book:b09:word:b09-sheeko book:b10:word:b10-sheeko
+242,25,ma tagin,Heerka 4,word:s4-ma-tagin
+243,25,ma rabo,Heerka 4,word:s4-ma-rabo
+244,25,ma aha,Heerka 4,word:s4-ma-aha
+245,25,"haa, sidaas",Heerka 4,word:s4-haa-2
+246,25,kan,Heerka 4,word:s4-kan
+247,25,tani,Heerka 4,word:s4-tani
+248,25,kaas,Heerka 4,word:s4-kaas
+249,25,taas,Heerka 4,word:s4-taas
+250,25,kor,Heerka 4,word:s4-kor
+251,26,hoos,Heerka 4,word:s4-hoos
+252,26,gudaha,Heerka 4,word:s4-gudaha-2
+253,26,dibadda,Heerka 4,word:s4-dibadda
+254,26,iyo,Heerka 4,word:s4-iyo
+255,26,laakiin / laakiinse,Heerka 4,word:s4-laakiin
+256,26,maxaa yeelay,Heerka 4,word:s4-maxaa-yeelay
+257,26,marka,Heerka 4,word:s4-marka
+258,26,ka hor,Heerka 4,word:s4-ka-hor
+259,26,ka dib,Heerka 4,word:s4-ka-dib word:s5-ka-dib-2
+260,26,nolol,Heerka 4,word:s4-nolol
+261,27,dugsiga,Heerka 4,word:s4-dugsiga-2
+262,27,fikrad,Heerka 4,word:s4-fikrad word:s5-fikrad
+263,27,faahfaahin,Heerka 4,word:s4-faahfaahin
+264,27,gunaanad,Heerka 4,word:s4-gunaanad
+265,27,sabab,Heerka 4,word:s4-sabab word:s5-sabab
+266,27,natiijo,Heerka 4,word:s4-natiijo
+267,27,marka hore,Heerka 5,word:s5-marka-hore
+268,27,ugu dambeyntii,Heerka 5,word:s5-ugu-dambeyntii
+269,27,dhacdo,Heerka 5,word:s5-dhacdo book:b09:word:b09-dhacdo
+270,27,xusuus,Heerka 5,word:s5-xusuus book:b09:word:b09-xusuus
+271,28,safar,Heerka 5,word:s5-safar book:b09:word:b09-safar
+272,28,tallaabo,Heerka 5,word:s5-tallaabo
+273,28,markaas,Heerka 5,word:s5-markaas
+274,28,ugu dambeyn,Heerka 5,word:s5-ugu-dambeyn
+275,28,sharax,Heerka 5,word:s5-sharax
+276,28,sababta,Heerka 5,word:s5-sababta
+277,28,aragti,Heerka 5,word:s5-aragti
+278,28,waxaan rumaysanahay,Heerka 5,word:s5-waxaan-rumaysanahay
+279,28,waxaan u malaynayaa,Heerka 5,word:s5-waxaan-malaynayaa
+280,28,waan ku raacsanahay,Heerka 5,word:s5-waan-ku-raacsanahay
+281,29,ma ku raacsana,Heerka 5,word:s5-ma-ku-raacsana
+282,29,su’aal xigta,Heerka 5,word:s5-su-aal-xigta
+283,29,dood,Heerka 5,word:s5-dood
+284,29,hoggaamin,Heerka 5,word:s5-hoggaamin
+285,29,ixtiraam,Heerka 5,word:s5-ixtiraam book:b10:word:b10-ixtiraam
+286,29,jile,Heerka 5,word:s5-jile
+287,29,goob,Heerka 5,word:s5-goob
+288,29,khilaaf,Heerka 5,word:s5-khilaaf
+289,29,xal,Heerka 5,word:s5-xal
+290,29,cawo,Heerka 5,word:s5-cawo
+291,30,warbixin,Heerka 5,word:s5-warbixin
+292,30,xog,Heerka 5,word:s5-xog
+293,30,cabir,Heerka 5,word:s5-cabir
+294,30,barbar dhig,Heerka 5,word:s5-barbar-dhig
+295,30,ujeeddo,Heerka 5,word:s5-ujeeddo
+296,30,soo koob,Heerka 5,word:s5-soo-koob
+297,30,hadal dadweyne,Heerka 5,word:s5-hadal-dadweyne
+298,30,bilow,Heerka 5,word:s5-bilow
+299,30,jidh,Heerka 5,word:s5-jidh word:s6-jidh-2
+300,30,dhamaad,Heerka 5,word:s5-dhamaad
+301,31,gabay,Heerka 6,word:s6-gabay
+302,31,geeraar,Heerka 6,word:s6-geeraar
+303,31,buraanbur,Heerka 6,word:s6-buraanbur
+304,31,hees,Heerka 6,word:s6-hees
+305,31,sheeko-xariir,Heerka 6,word:s6-sheeko-xariir
+306,31,maahmaah,Heerka 6,word:s6-maahmaah
+307,31,hal-xidhaale,Heerka 6,word:s6-hal-xidhaale
+308,31,riwaayad,Heerka 6,word:s6-riwaayad
+309,31,tix,Heerka 6,word:s6-tix
+310,31,tiraab,Heerka 6,word:s6-tiraab
+311,32,abwaan,Heerka 6,word:s6-abwaan
+312,32,dhaxal,Heerka 6,word:s6-dhaxal
+313,32,abaalmarin,Heerka 6,word:s6-abaalmarin
+314,32,nabad,Heerka 6,word:s6-nabad-2 book:b10:word:b10-nabad
+315,32,xikmad,Heerka 6,word:s6-xikmad
+316,32,isticmaal,Heerka 6,word:s6-isticmaal
+317,32,sawir maskaxeed,Heerka 6,word:s6-sawir-maskaxeed
+318,32,celcelis,Heerka 6,word:s6-celcelis
+319,32,laxan,Heerka 6,word:s6-laxan
+320,32,mawduuc,Heerka 6,word:s6-mawduuc
+321,33,dareen,Heerka 6,word:s6-dareen
+322,33,caddayn,Heerka 6,word:s6-caddayn
+323,33,qiimayn,Heerka 6,word:s6-qiimayn
+324,33,dhaqan,Heerka 6,word:s6-dhaqan
+325,33,xuquuq,Heerka 6,word:s6-xuquuq
+326,33,maqaal,Heerka 6,word:s6-maqaal
+327,33,cinwaan,Heerka 6,word:s6-cinwaan
+328,33,rasmi,Heerka 6,word:s6-rasmi
+329,33,mashruuc,Heerka 6,word:s6-mashruuc
+330,33,bandhig,Heerka 6,word:s6-bandhig
+331,34,hal-abuur,Heerka 6,word:s6-hal-abuur
+332,34,salaan,"Buug 1: Salaan, saaxiib!",book:b01:word:b01-salaan
+333,34,magac,"Buug 1: Salaan, saaxiib!",book:b01:word:b01-magac
+334,34,fiican,"Buug 1: Salaan, saaxiib!",book:b01:word:b01-fiican
+335,34,qol,Buug 3: Gurigayga,book:b03:word:b03-qol
+336,34,fasal,Buug 4: Dugsigayga,book:b04:word:b04-fasal
+337,34,waxbarasho,Buug 4: Dugsigayga,book:b04:word:b04-waxbarasho
+338,34,qiime,Buug 5: Suuqa,book:b05:word:b05-qiime
+339,34,geel,Buug 6: Xayawaanka,book:b06:word:b06-geel
+340,34,ari,Buug 6: Xayawaanka,book:b06:word:b06-ari
+341,35,ido,Buug 6: Xayawaanka,book:b06:word:b06-ido
+342,35,daruur,Buug 7: Maalin roobaad,book:b07:word:b07-daruur
+343,35,cimilo,Buug 7: Maalin roobaad,book:b07:word:b07-cimilo
+344,35,dhul,Buug 7: Maalin roobaad,book:b07:word:b07-dhul
+345,35,magaalo,Buug 8: Socodka magaalada,book:b08:word:b08-magaalo
+346,35,maktabad,Buug 8: Socodka magaalada,book:b08:word:b08-maktabad
+347,35,masaajid,Buug 8: Socodka magaalada,book:b08:word:b08-masaajid
+348,35,dukaan,Buug 8: Socodka magaalada,book:b08:word:b08-dukaan
+349,35,xaafad,Buug 8: Socodka magaalada,book:b08:word:b08-xaafad
+350,35,farxad,Buug 9: Maalin aan la illaabi karin,book:b09:word:b09-farxad
+351,36,booqasho,Buug 9: Maalin aan la illaabi karin,book:b09:word:b09-booqasho
+352,36,wadajir,Buug 10: Nabad iyo wadajir,book:b10:word:b10-wadajir
+353,36,midnimo,Buug 10: Nabad iyo wadajir,book:b10:word:b10-midnimo
+354,36,caawimo,Buug 10: Nabad iyo wadajir,book:b10:word:b10-caawimo
+355,36,caddaalad,Buug 10: Nabad iyo wadajir,book:b10:word:b10-caddaalad
+356,36,jacayl,Buug 10: Nabad iyo wadajir,book:b10:word:b10-jacayl

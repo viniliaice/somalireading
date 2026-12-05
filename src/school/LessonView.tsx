@@ -5,20 +5,19 @@
  * Every dialogue, word group, grammar note, speaking task, passage and exercise
  * gets its own page, with a progress bar on top and big Back / Next buttons at the
  * bottom. The lesson fills the screen exactly and nothing scrolls: long content is
- * split into small pages, and a page that is still too tall is shrunk to fit. Steps with no content are omitted. Stage 1 phonics lessons show
- * a letter card for each letter, followed by its games.
+ * split into small pages, and a page that is still too tall is shrunk to fit. Steps with no content are omitted. Stage 1 lessons are
+ * played by the lesson shell in `src/learn/shell/LessonShell.tsx`.
  *
  * Every Somali word on a page can be tapped to sound it out (TapText → BlendWord card).
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Ear, MessageCircle, PenLine, Repeat, RotateCcw, Sparkles, X } from 'lucide-react';
 import { stageById } from '../curriculum/index';
-import { units } from '../curriculum';
 import type { Exercise, Lesson } from '../curriculum/types';
 import { Emoji, ExerciseCard, SchoolAudioButton, SpeakingTaskCard, registerLesson, type GradeFn, type SpeakFn, type VocabFn } from './activities';
-import { LetterCard, PairCard, PhonicsGame, isPhonicsExercise } from './phonics';
 import { TapText as T, WordTapContext, type WordTap } from './TapWords';
 import BlendWord from '../BlendWord';
+import { useFitToArea } from './fit';
 
 export type LessonStepId = 'dhagayso' | 'baro' | 'ku-hadal' | 'akhri' | 'faham' | 'isticmaal' | 'dib-u-eeg';
 
@@ -48,37 +47,15 @@ type PageCtx = { lesson: Lesson; onGrade: GradeFn; onVocab: VocabFn; onSpeak: Sp
 
 const exercisePage = (ex: Exercise, c: PageCtx): Page => ({
   key: `ex-${ex.id}`,
-  step: isPhonicsExercise(ex) ? 'isticmaal' : bucketOf(ex),
-  body: isPhonicsExercise(ex)
-    ? <PhonicsGame exercise={ex} onGrade={c.onGrade} />
-    : <ExerciseCard exercise={ex} lesson={c.lesson} onGrade={c.onGrade} onVocab={c.onVocab} onSpeak={c.onSpeak} />,
+  step: bucketOf(ex),
+  body: <ExerciseCard exercise={ex} lesson={c.lesson} onGrade={c.onGrade} onVocab={c.onVocab} onSpeak={c.onSpeak} />,
 });
 
-/** Pages for a Stage 1 phonics lesson: each letter (or vowel pair) card, then its games. */
-function phonicsPages(c: PageCtx): Page[] {
-  const { lesson } = c;
-  const spec = lesson.phonics!;
-  const pages: Page[] = [];
-  const used = new Set<string>();
-  for (const g of spec.groups) {
-    pages.push({
-      key: `card-${g.key}`, step: 'baro',
-      body: g.kind === 'pair' ? <PairCard long={g.key} /> : <LetterCard grapheme={g.key} />,
-    });
-    for (const ex of lesson.exercises.filter(e => e.group === g.key && !used.has(e.id))) {
-      used.add(ex.id);
-      pages.push(exercisePage(ex, c));
-    }
-  }
-  for (const ex of lesson.exercises.filter(e => !used.has(e.id))) pages.push(exercisePage(ex, c));
-  return pages;
-}
-
-/** Pages for every other lesson, in learning-cycle order. */
+/** A lesson's pages, in learning-cycle order. (Stage 1 lessons play in the lesson shell, `src/learn/shell/LessonShell.tsx`.) */
 function cyclePages(c: PageCtx): Page[] {
   const { lesson } = c;
   const pages: Page[] = [];
-  const exIn = (s: LessonStepId) => lesson.exercises.filter(e => !isPhonicsExercise(e) && bucketOf(e) === s).map(e => exercisePage(e, c));
+  const exIn = (s: LessonStepId) => lesson.exercises.filter(e => bucketOf(e) === s).map(e => exercisePage(e, c));
 
   // Dialogues: at most three lines per page so every page fits a phone screen.
   lesson.dialogues.forEach(d => {
@@ -171,48 +148,7 @@ function cyclePages(c: PageCtx): Page[] {
   return pages;
 }
 
-/** Smallest zoom used to make a page fit; below this the page may scroll as a last resort. */
-const MIN_FIT_ZOOM = 0.6;
-
-/**
- * Keep the current page inside the screen: if its content is taller than the space
- * between the top bar and the Back/Next buttons, shrink it (CSS zoom) just enough to fit.
- * Re-fits when the page changes, its content changes (feedback, flipped cards), pictures
- * load or the window is resized.
- */
-function useFitToArea(area: RefObject<HTMLDivElement | null>, content: RefObject<HTMLDivElement | null>, pageKey: string) {
-  useLayoutEffect(() => {
-    const a = area.current, c = content.current;
-    if (!a || !c) return;
-    let frame = 0;
-    const fit = () => {
-      cancelAnimationFrame(frame);
-      c.style.zoom = '1';
-      a.style.overflowY = 'hidden';
-      let z = 1;
-      for (let i = 0; i < 12 && a.scrollHeight > a.clientHeight + 1 && z > MIN_FIT_ZOOM; i++) {
-        z = Math.max(MIN_FIT_ZOOM, z * Math.min(0.97, Math.max(0.8, a.clientHeight / a.scrollHeight)));
-        c.style.zoom = String(z);
-      }
-      if (a.scrollHeight > a.clientHeight + 1) a.style.overflowY = 'auto';
-    };
-    const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit); };
-    fit();
-    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(later) : null;
-    mo?.observe(c, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'src'] });
-    c.addEventListener('load', later, true);
-    window.addEventListener('resize', later);
-    return () => {
-      cancelAnimationFrame(frame);
-      mo?.disconnect();
-      c.removeEventListener('load', later, true);
-      window.removeEventListener('resize', later);
-    };
-  }, [area, content, pageKey]);
-}
-
 function lessonPicture(lesson: Lesson): string {
-  if (lesson.phonics) return units.find(u => u.id === lesson.phonics!.unit)?.icon ?? '🔤';
   return stageById(lesson.stageId)?.emoji ?? '📚';
 }
 
@@ -229,7 +165,7 @@ export function LessonView({ lesson, onBack, onGrade, onVocab, onSpeak, onLegacy
 
   const pages = useMemo<Page[]>(() => {
     const c: PageCtx = { lesson, onGrade, onVocab, onSpeak };
-    const content = lesson.phonics ? phonicsPages(c) : cyclePages(c);
+    const content = cyclePages(c);
     const intro: Page = {
       key: 'intro', step: 'intro',
       body: (
