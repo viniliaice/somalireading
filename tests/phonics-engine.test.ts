@@ -262,13 +262,36 @@ describe('playing words', () => {
   });
 
   it('refuses words with unsupported characters without loading or playing anything', async () => {
-    const r = await engine.readSomaliWord('su’aal', 'sound-out');
+    const r = await engine.readSomaliWord('pasta', 'sound-out');
     expect(r.status).toBe('unsupported');
-    expect(r.unsupported.map(u => u.text)).toEqual(['’']);
-    expect(r.message).toMatch(/hamsa/);
-    expect(await engine.readSomaliWord('pasta', 'blend')).toMatchObject({status: 'unsupported'});
+    expect(r.unsupported.map(u => u.text)).toEqual(['p']);
+    const n = await engine.readSomaliWord('1943', 'blend');
+    expect(n).toMatchObject({status: 'unsupported'});
+    expect(n.message).toMatch(/^Tani waa tiro: “1943”/);
     expect(await engine.readSomaliWord('', 'blend')).toMatchObject({status: 'empty'});
     expect(FakeCtx.instances).toHaveLength(0);
+  });
+
+  it('plays the glottal stop as a real stop: a sharp cut, silence, then a fresh start (blend)', async () => {
+    const lit: (number | null)[] = [];
+    const done = engine.readSomaliWord('su’aal', 'blend', {onHighlight: i => lit.push(i)});
+    await run();
+    expect(await done).toMatchObject({status: 'played', sounds: ['s', 'u', '’', 'aa', 'l']});
+    const s = ctx().sources.map(x => x.started!);
+    expect(s).toHaveLength(4); // s, u, aa, l — the stop itself plays nothing
+    const silence = s[2].when - (s[1].when + s[1].duration);
+    expect(silence).toBeGreaterThanOrEqual(engine.GLOTTAL_STOP_BLEND - 1e-9); // no overlap into or out of the stop
+    expect(s[3].when).toBeLessThan(s[2].when + s[2].duration); // ordinary sounds still overlap slightly
+    expect(lit).toContain(2); // the ’ tile lights up
+    const plan = engine.planReading(['s', 'u', '’', 'aa', 'l'], [0.4, 0.3, 0, 0.7, 0.4], 'blend');
+    expect(plan.clips[1].fadeOut).toBe(engine.GLOTTAL_CUT_FADE);
+    expect(plan.clips[2]).toMatchObject({silent: true, duration: engine.GLOTTAL_STOP_BLEND, path: ''});
+  });
+
+  it('gives the glottal stop its own silent beat in sound-out mode', () => {
+    const plan = engine.planReading(['d', 'a', '’'], [0.4, 0.3, 0], 'sound-out', 0.5);
+    expect(plan.clips[2]).toMatchObject({silent: true, duration: engine.GLOTTAL_STOP_SOUND_OUT, tiles: [2]});
+    expect(plan.clips[2].at).toBeCloseTo(plan.clips[1].at + plan.clips[1].duration + 0.5, 6);
   });
 
   it('leaves a longer pause between the words of a phrase', async () => {

@@ -11,6 +11,7 @@ import { schoolAudioById } from '../curriculum/audio';
 import { allLessons, lessonById } from '../curriculum/index';
 import { selfChecklistSo, speakingTypeLabelsSo } from '../curriculum/speaking';
 import type { Exercise, Lesson, SpeakingTask, VocabularyItem } from '../curriculum/types';
+import { TapText as T } from './TapWords';
 
 export function emojiPath(symbol: string): string {
   return `/emoji/${Array.from(symbol).filter(c => c.codePointAt(0) !== 0xfe0f).map(c => c.codePointAt(0)!.toString(16)).join('-')}.svg`;
@@ -178,7 +179,7 @@ export function MatchPairs({ exercise, onGrade }: { exercise: Exercise; onGrade:
   };
   return (
     <div>
-      <p className="sc-note">{exercise.promptSo ?? 'Dhinaca bidix dooro, ka dibna dhinaca midig u dhigma.'}</p>
+      <p className="sc-note"><T text={exercise.promptSo ?? 'Dhinaca bidix dooro, ka dibna dhinaca midig u dhigma.'} /></p>
       <div className="sc-tile-row">
         {lefts.map(left => (
           <button key={left} className={`sc-chip ${chosenLeft === left ? 'selected' : ''} ${matches[left] ? 'correct' : ''} ${matches[left] ? 'disabled' : ''}`}
@@ -207,7 +208,7 @@ export function ListenChoose({ exercise, onGrade }: { exercise: Exercise; onGrad
   const correct = selected === exercise.answer;
   return (
     <div>
-      <p>{exercise.promptSo}</p>
+      <p><T text={exercise.promptSo ?? ''} /></p>
       <SchoolAudioButton audioId={exercise.audioId} />
       <div className="sc-options">
         {(exercise.options ?? []).map(o => (
@@ -236,7 +237,7 @@ export function OrderWords({ exercise, onGrade }: { exercise: Exercise; onGrade:
   const correct = placed.length === answer.length && placed.every((t, i) => t === answer[i]);
   return (
     <div>
-      <p>{exercise.promptSo ?? 'U kala dhig erayada si sax ah.'}</p>
+      <p><T text={exercise.promptSo ?? 'U kala dhig erayada si sax ah.'} /></p>
       <div className="sc-sentence-slot">{placed.join(' ') || '…'}</div>
       <div className="sc-tile-row">
         {pool.map((t, i) => (
@@ -264,7 +265,7 @@ export function FillBlank({ exercise, onGrade }: { exercise: Exercise; onGrade: 
   const sentence = (exercise.sentenceSo ?? '').replace('___', selected ? `[${selected}]` : '___');
   return (
     <div>
-      <p style={{ fontSize: 17 }}>{sentence}</p>
+      <p style={{ fontSize: 17 }}><T text={sentence} /></p>
       {exercise.translationEn && <p className="sc-note" lang="en">{exercise.translationEn}</p>}
       <div className="sc-options">
         {(exercise.options ?? []).map(o => (
@@ -291,8 +292,8 @@ export function Spelling({ exercise, onGrade }: { exercise: Exercise; onGrade: G
   return (
     <div>
       {exercise.emoji && <div className="sc-big-emoji"><Emoji symbol={exercise.emoji} /></div>}
-      <p>{exercise.promptSo ?? 'Qor erayga si sax ah.'}</p>
-      {exercise.hintSo && <p className="sc-note">Talo: {exercise.hintSo}</p>}
+      <p><T text={exercise.promptSo ?? 'Qor erayga si sax ah.'} /></p>
+      {exercise.hintSo && <p className="sc-note">Talo: <T text={exercise.hintSo} /></p>}
       <input className="sc-input" aria-label="Qoraalka erayga" value={value} onChange={e => setValue(e.target.value)} disabled={checked} placeholder="Halkan ku qor…" />
       <div className="sc-audio-row">
         {!checked
@@ -357,7 +358,7 @@ export function ReadAnswer({ exercise, lesson, onGrade }: { exercise: Exercise; 
   return (
     <div>
       <p className="sc-note">{passage.titleSo} · Su’aal {index + 1}/{questions.length}</p>
-      <p className="sc-question-text"><strong>{q.so}</strong> <small className="sc-note" lang="en">({q.en})</small></p>
+      <p className="sc-question-text"><strong><T text={q.so} /></strong> <small className="sc-note" lang="en">({q.en})</small></p>
       <div className="sc-answer-options">
         {q.options.map(o => (
           <button key={o} className={`sc-chip ${answers[q.id] === o ? 'selected' : ''}`} onClick={() => choose(q.id, o)}>{o}</button>
@@ -377,13 +378,13 @@ export function Roleplay({ exercise, lesson, onSpeak }: { exercise: Exercise; le
   if (!dialogue) return <p className="sc-note">Wadahadal lama helin.</p>;
   return (
     <div>
-      <h3 className="sc-h3">{dialogue.titleSo} <small className="sc-note">({dialogue.titleEn})</small></h3>
-      <p className="sc-note">{dialogue.contextSo} · Dooro qof: {dialogue.roles.join(' ama ')}</p>
+      <h3 className="sc-h3"><T text={dialogue.titleSo} /> <small className="sc-note">({dialogue.titleEn})</small></h3>
+      <p className="sc-note"><T text={dialogue.contextSo} /> · Dooro qof: {dialogue.roles.join(' ama ')}</p>
       {dialogue.lines.slice(0, revealed).map((l, i) => (
         <div className="sc-dialogue-line" key={i}>
           <span className="who">{l.speaker}:</span>
           <span>
-            <span className="so">{l.so}</span>
+            <span className="so"><T text={l.so} /></span>
             <br /><span className="en" lang="en">{l.en}</span>
             <SchoolAudioButton audioId={`line:${dialogue.id}:${i}`} label="Dhagayso" />
           </span>
@@ -412,9 +413,9 @@ export function SpeakingTaskCard({ task, onSpeak }: { task: SpeakingTask; onSpea
   return (
     <div className="sc-card">
       <p className="sc-eyebrow">{speakingTypeLabelsSo[task.type]}</p>
-      <p style={{ fontSize: 16 }}>{task.promptSo}</p>
+      <p style={{ fontSize: 16 }}><T text={task.promptSo} /></p>
       {task.promptEn && <p className="sc-note" lang="en">{task.promptEn}</p>}
-      {task.phraseSo && <p style={{ fontSize: 18 }}><strong>{task.phraseSo}</strong> {task.phraseEn && <small className="sc-note" lang="en">({task.phraseEn})</small>}</p>}
+      {task.phraseSo && <p style={{ fontSize: 18 }}><strong><T text={task.phraseSo} /></strong> {task.phraseEn && <small className="sc-note" lang="en">({task.phraseEn})</small>}</p>}
       <SchoolAudioButton audioId={task.audioId ?? (task.phraseSo ? `phrase:${task.id}` : undefined)} />
       {task.emoji && <div className="sc-big-emoji"><Emoji symbol={task.emoji} /></div>}
       {task.hintsSo && task.hintsSo.length > 0 && (
@@ -442,7 +443,7 @@ export function SpeakingTaskCard({ task, onSpeak }: { task: SpeakingTask; onSpea
 export function DescribePictureExercise({ exercise, onSpeak }: { exercise: Exercise; onSpeak: SpeakFn }) {
   return (
     <div>
-      <p>{exercise.promptSo}</p>
+      <p><T text={exercise.promptSo ?? ''} /></p>
       {exercise.emoji && <div className="sc-big-emoji"><Emoji symbol={exercise.emoji} /></div>}
       {exercise.wordBank && <div className="sc-glossary">{exercise.wordBank.map(w => <span key={w} className="sc-pill">{w}</span>)}</div>}
       <SpeakingInline onSpeak={onSpeak} taskId={exercise.id} />
@@ -453,7 +454,7 @@ export function DescribePictureExercise({ exercise, onSpeak }: { exercise: Exerc
 export function OpenSpeakingExercise({ exercise, onSpeak }: { exercise: Exercise; onSpeak: SpeakFn }) {
   return (
     <div>
-      <p>{exercise.promptSo}</p>
+      <p><T text={exercise.promptSo ?? ''} /></p>
       {exercise.promptEn && <p className="sc-note" lang="en">{exercise.promptEn}</p>}
       {exercise.sequence && <ul className="sc-note">{exercise.sequence.map((s, i) => <li key={i}>{s}</li>)}</ul>}
       <SpeakingInline onSpeak={onSpeak} taskId={exercise.id} />
@@ -501,8 +502,8 @@ export function ExerciseCard({ exercise, lesson, onGrade, onVocab, onSpeak }: {
       {exercise.type === 'open-speaking' && <OpenSpeakingExercise exercise={exercise} onSpeak={onSpeak} />}
       {exercise.type === 'repeat-record' && (
         <div>
-          <p>{exercise.promptSo}</p>
-          <p style={{ fontSize: 18 }}><strong>{exercise.phraseSo}</strong></p>
+          <p><T text={exercise.promptSo ?? ''} /></p>
+          <p style={{ fontSize: 18 }}><strong><T text={exercise.phraseSo ?? ''} /></strong></p>
           <SchoolAudioButton audioId={exercise.audioId} />
           <SpeakingInline onSpeak={onSpeak} taskId={exercise.id} />
         </div>

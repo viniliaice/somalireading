@@ -7,6 +7,8 @@
  * bottom. The lesson fills the screen exactly and nothing scrolls: long content is
  * split into small pages, and a page that is still too tall is shrunk to fit. Steps with no content are omitted. Stage 1 phonics lessons show
  * a letter card for each letter, followed by its games.
+ *
+ * Every Somali word on a page can be tapped to sound it out (TapText → BlendWord card).
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Ear, MessageCircle, PenLine, Repeat, RotateCcw, Sparkles, X } from 'lucide-react';
@@ -15,6 +17,8 @@ import { units } from '../curriculum';
 import type { Exercise, Lesson } from '../curriculum/types';
 import { Emoji, ExerciseCard, SchoolAudioButton, SpeakingTaskCard, registerLesson, type GradeFn, type SpeakFn, type VocabFn } from './activities';
 import { LetterCard, PairCard, PhonicsGame, isPhonicsExercise } from './phonics';
+import { TapText as T, WordTapContext, type WordTap } from './TapWords';
+import BlendWord from '../BlendWord';
 
 export type LessonStepId = 'dhagayso' | 'baro' | 'ku-hadal' | 'akhri' | 'faham' | 'isticmaal' | 'dib-u-eeg';
 
@@ -84,12 +88,12 @@ function cyclePages(c: PageCtx): Page[] {
         key: `dlg-${d.id}-${i}`, step: 'dhagayso',
         body: (
           <div className="sc-card">
-            <h2 className="sc-h3">{d.titleSo} <small className="sc-note">({d.titleEn})</small></h2>
-            {i === 0 && <p className="sc-note">{d.contextSo}</p>}
+            <h2 className="sc-h3"><T text={d.titleSo} /> <small className="sc-note">({d.titleEn})</small></h2>
+            {i === 0 && <p className="sc-note"><T text={d.contextSo} /></p>}
             {lines.map((l, j) => (
               <div className="sc-dialogue-line" key={i + j}>
                 <span className="who">{l.speaker}:</span>
-                <span><span className="so">{l.so}</span><br /><span className="en" lang="en">{l.en}</span></span>
+                <span><span className="so"><T text={l.so} /></span><br /><span className="en" lang="en">{l.en}</span></span>
               </div>
             ))}
             <SchoolAudioButton audioId={`dialogue:${d.id}`} label="Dhagayso wadahadalka" />
@@ -112,9 +116,9 @@ function cyclePages(c: PageCtx): Page[] {
             {chunk.map(v => (
               <div key={v.id} className="sc-word-card">
                 {v.emoji && <Emoji symbol={v.emoji} size={76} />}
-                <strong>{v.so}</strong>
+                <strong><T text={v.so} /></strong>
                 <span className="sc-word-en" lang="en">{v.en}</span>
-                {v.exampleSo && <span className="sc-note">{v.exampleSo}</span>}
+                {v.exampleSo && <span className="sc-note"><T text={v.exampleSo} /></span>}
                 <SchoolAudioButton audioId={v.audioId} label="Dhagayso" />
               </div>
             ))}
@@ -127,12 +131,12 @@ function cyclePages(c: PageCtx): Page[] {
     key: `gram-${g.id}`, step: 'baro',
     body: (
       <div className="sc-card">
-        <h2 className="sc-h3">{g.titleSo} <small className="sc-note">({g.titleEn})</small></h2>
-        <p>{g.explanationSo}</p>
+        <h2 className="sc-h3"><T text={g.titleSo} /> <small className="sc-note">({g.titleEn})</small></h2>
+        <p><T text={g.explanationSo} /></p>
         <p className="sc-note" lang="en">{g.explanationEn}</p>
-        <ul>{g.examples.map((ex, i) => <li key={i}><strong>{ex.so}</strong> — <span className="sc-note" lang="en">{ex.en}</span></li>)}</ul>
+        <ul>{g.examples.map((ex, i) => <li key={i}><strong><T text={ex.so} /></strong> — <span className="sc-note" lang="en">{ex.en}</span></li>)}</ul>
         {g.commonErrors && <div className="sc-pending">Khaladaadka caadka ah: {g.commonErrors.map(e => `${e.wrong} → ${e.right} (${e.noteSo})`).join(' · ')}</div>}
-        {g.dialectNoteSo && <p className="sc-note">Ogeysiis deegaan: {g.dialectNoteSo}</p>}
+        {g.dialectNoteSo && <p className="sc-note">Ogeysiis deegaan: <T text={g.dialectNoteSo} /></p>}
       </div>
     ),
   }));
@@ -154,9 +158,9 @@ function cyclePages(c: PageCtx): Page[] {
       key: `read-${p.id}-${i}`, step: 'akhri',
       body: (
         <div className="sc-card">
-          <h2 className="sc-h3">{p.titleSo} <small className="sc-note">({p.titleEn}{paras.length > 1 ? ` · ${i + 1}/${paras.length}` : ''})</small></h2>
-          {i === 0 && <p className="sc-note">Ujeeddo: {p.purposeSo}</p>}
-          <div className="sc-passage">{para}</div>
+          <h2 className="sc-h3"><T text={p.titleSo} /> <small className="sc-note">({p.titleEn}{paras.length > 1 ? ` · ${i + 1}/${paras.length}` : ''})</small></h2>
+          {i === 0 && <p className="sc-note">Ujeeddo: <T text={p.purposeSo} /></p>}
+          <div className="sc-passage"><T text={para} /></div>
           {i === paras.length - 1 && p.glossary.length > 0 && <div className="sc-glossary">{p.glossary.map(g => <span key={g.word} className="sc-pill">{g.word} — {g.meaning}</span>)}</div>}
           <SchoolAudioButton audioId={`passage:${p.id}`} label="Dhagayso qoraalka" />
         </div>
@@ -232,7 +236,7 @@ export function LessonView({ lesson, onBack, onGrade, onVocab, onSpeak, onLegacy
         <div className="sc-kid-card sc-intro">
           <div className="sc-intro-pic"><Emoji symbol={picture} size={88} /></div>
           <p className="sc-kid-ask">Maanta waxaad baran doontaa:</p>
-          <ul className="sc-goals">{lesson.objectivesSo.map((o, i) => <li key={i}><Emoji symbol="⭐" size={20} /> {o}</li>)}</ul>
+          <ul className="sc-goals">{lesson.objectivesSo.map((o, i) => <li key={i}><Emoji symbol="⭐" size={20} /> <T text={o} /></li>)}</ul>
           <p className="sc-note"><Emoji symbol="⏱️" size={18} /> qiyaastii {lesson.minutes} daqiiqo · {content.length} bog</p>
         </div>
       ),
@@ -261,9 +265,14 @@ export function LessonView({ lesson, onBack, onGrade, onVocab, onSpeak, onLegacy
   useFitToArea(areaRef, contentRef, page?.key ?? 'done');
   const jumpTo = (s: LessonStepId) => go(s === 'dib-u-eeg' && !pages.some(p => p.step === s) ? pages.length : pages.findIndex(p => p.step === s));
   const pct = Math.round(((index + 1) / total) * 100);
+  // Tap a word to sound it out: one card at a time, closed when the page changes.
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => { setPicked(null); }, [index, lesson.id]);
+  const wordTap = useMemo<WordTap>(() => ({ pick: w => setPicked(cur => (cur === w ? null : w)), active: picked }), [picked]);
   const currentStepIdx = step === 'intro' ? -1 : steps.indexOf(step);
 
   return (
+    <WordTapContext.Provider value={wordTap}>
     <div className="sc-lesson sc-wizard">
       <div className="sc-wizard-top">
         <button className="sc-close" onClick={onBack} aria-label="Dib u noqo"><X size={22} /></button>
@@ -294,7 +303,7 @@ export function LessonView({ lesson, onBack, onGrade, onVocab, onSpeak, onLegacy
             <div className="sc-done-pic" aria-hidden="true"><Emoji symbol="🏆" size={92} /></div>
             <h2 className="sc-kid-title">Hambalyo! Waad dhammaysay casharka.</h2>
             <p className="sc-kid-ask">Waxa aad baratay:</p>
-            <ul className="sc-goals">{lesson.reviewSo.map((r, i) => <li key={i}><Emoji symbol="✅" size={20} /> {r}</li>)}</ul>
+            <ul className="sc-goals">{lesson.reviewSo.map((r, i) => <li key={i}><Emoji symbol="✅" size={20} /> <T text={r} /></li>)}</ul>
             <div className="sc-done-actions">
               <button className="sc-btn secondary" onClick={() => go(0)}><RotateCcw size={16} /> Mar kale</button>
               {lesson.legacyRoute && (
@@ -318,6 +327,19 @@ export function LessonView({ lesson, onBack, onGrade, onVocab, onSpeak, onLegacy
         )}
         {isDone && <button className="sc-nav-next" onClick={onBack}>Dib u noqo heerka <Check size={20} /></button>}
       </div>
+
+      {picked && (
+        <div className="bk-popover sc-word-pop" role="dialog" aria-label="Dhawaaq erayga">
+          <h4>{picked}</h4>
+          <div className="bk-graphemes" aria-label="Qaybaha dhawaaqa">
+            <BlendWord key={picked} word={picked} compact />
+          </div>
+          <div className="bk-popover-row">
+            <button type="button" className="sc-btn secondary" onClick={() => setPicked(null)}><X size={16} /> Xidh</button>
+          </div>
+        </div>
+      )}
     </div>
+    </WordTapContext.Provider>
   );
 }

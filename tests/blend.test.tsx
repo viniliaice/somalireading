@@ -160,14 +160,33 @@ describe('BlendWord', () => {
   });
 
   it('shows an unsupported character with a “?” and explains why the word cannot be read', () => {
-    const {container} = render(<BlendWord word="su’aal"/>);
+    const {container} = render(<BlendWord word="pasta"/>);
     const odd = container.querySelector('.blend-tile.unsupported')!;
-    expect(odd.textContent).toBe('’?');
-    expect(screen.getByRole('status').textContent).toMatch(/hamsa/);
+    expect(odd.textContent).toBe('p?');
+    expect(screen.getByRole('status').textContent).toMatch(/“p”/);
     expect(screen.queryByRole('button', {name: /Dhawaaq kasta/})).toBeNull();
     // The sounds that do exist can still be tapped one by one.
-    fireEvent.click(screen.getByRole('button', {name: 'Dhawaaqa aa'}));
-    expect(engine.playSomaliSound).toHaveBeenCalledWith('aa');
+    fireEvent.click(screen.getAllByRole('button', {name: 'Dhawaaqa a'})[0]);
+    expect(engine.playSomaliSound).toHaveBeenCalledWith('a');
+  });
+
+  it('gives the glottal stop its own tile; tapping it explains the stop instead of playing a sound', () => {
+    const {container} = render(<BlendWord word="su’aal"/>);
+    const stop = container.querySelector('.blend-tile.stop')!;
+    expect(stop.textContent).toBe('’');
+    expect(container.querySelector('.blend-tile.unsupported')).toBeNull();
+    expect(screen.getByRole('button', {name: /Dhawaaq kasta/})).toBeTruthy();
+    fireEvent.click(stop);
+    expect(engine.playSomaliSound).not.toHaveBeenCalled();
+    expect(screen.getByRole('status').textContent).toMatch(/hakad \(hamsa\)/);
+  });
+
+  it('says "this is a number" for digits, without asking for a teacher', () => {
+    render(<BlendWord word="1943"/>);
+    const note = screen.getByRole('status').textContent!;
+    expect(note).toMatch(/^Tani waa tiro: “1943”/);
+    expect(note).not.toMatch(/macallinka/);
+    expect(document.querySelector('.blend-tile')).toBeNull(); // no letter tiles, no “?”
   });
 
   it('plays each sound as a finger slides along the arrow, then the word at the end', () => {

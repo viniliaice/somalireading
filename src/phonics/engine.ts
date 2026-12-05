@@ -10,13 +10,17 @@
  * player in ../blend, so a new reading, a tapped sound or `stopReading()` always stops the previous
  * one — sounds never pile up. Nothing plays until the child taps a button (no autoplay).
  *
+ * The glottal stop (’ in su’aal, da’) has no recording: it is a stop of the voice. In Blend the sound
+ * before it ends sharply, the voice stays silent for a moment and the next sound starts fresh (no
+ * overlap); in Sound out its tile lights up during a short silent beat. It is never skipped.
+ *
  * Honest limitation: joining separately recorded sounds is not natural connected speech. Blend
  * mode helps children hear how sounds join; it does not replace a real recording of the word.
  */
 import { audioByPath, isApproved, stopAudio } from '../audio';
 import { playClipShaped, playTimeline, prefetchClip, type TimelineClip, type TimelineOutcome } from '../blend';
-import { SOMALI_SOUNDS, soundFile, type SomaliSound } from './inventory';
-import { parseSomaliWord, unsupportedMessage, wordStarts, type ParsedWord, type UnsupportedSegment } from './parser';
+import { SOMALI_SOUNDS, isRecordedSound, soundFile, type ReadUnit, type SomaliSound } from './inventory';
+import { parseSomaliWord, unsupportedSummary, wordStarts, type ParsedWord, type UnsupportedSegment } from './parser';
 import { soundTiming } from './timing';
 
 export type ReadMode = 'sound-out' | 'blend';
@@ -31,6 +35,12 @@ export const DEFAULT_BLEND_GAP = -0.03;
 /** Extra quiet between the words of a phrase ("Iska warran?"). */
 export const WORD_PAUSE = 0.35;
 
+/** Glottal stop: how long its tile stays lit in Sound out (silent), and how long the voice stops in Blend. */
+export const GLOTTAL_STOP_SOUND_OUT = 0.3;
+export const GLOTTAL_STOP_BLEND = 0.09;
+/** Blend: the sound before a glottal stop is cut off this sharply (seconds of fade). */
+export const GLOTTAL_CUT_FADE = 0.012;
+
 const SOUND_OUT_GAP_RANGE = [0.1, 2.5] as const;
 const BLEND_GAP_RANGE = [-0.06, 0.2] as const;
 const clamp = (x: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, x));
@@ -38,7 +48,7 @@ const clamp = (x: number, [lo, hi]: readonly [number, number]) => Math.min(hi, M
 export type ReadStatus = 'played' | 'stopped' | 'unsupported' | 'unapproved' | 'missing-audio' | 'playback-error' | 'empty';
 export type ReadResult = {
   status: ReadStatus;
-  sounds: SomaliSound[];
+  sounds: ReadUnit[];
   unsupported: UnsupportedSegment[];
   /** Sounds whose recording could not be found or is not approved. */
   missing: string[];
@@ -54,18 +64,23 @@ export type ReadOptions = {
   wordStarts?: readonly number[];
 };
 
-export type PlannedClip = TimelineClip & { sound: SomaliSound; index: number; offset: number; duration: number };
+export type PlannedClip = TimelineClip & { sound: ReadUnit; index: number; offset: number; duration: number };
 
 /**
  * Lay out a reading. `durations[i]` is the length in seconds of sound i's recording.
  *  - sound-out: each recording whole (only the silence before it is skipped), then `gap` seconds of quiet.
  *  - blend:     each sound from its onset to its end (or, for a recording with an added vowel, to the
  *               start of that vowel), starting just before the previous one ends.
+ *  - a glottal stop (’) is a silent clip (its duration entry is ignored): in blend the sound before it
+ *    fades out sharply and nothing overlaps it; in sound-out its tile is lit for a short silent beat.
  */
-export function planReading(sounds: readonly SomaliSound[], durations: readonly number[], mode: ReadMode, gap?: number,
+export function planReading(sounds: readonly ReadUnit[], durations: readonly number[], mode: ReadMode, gap?: number,
   starts: readonly number[] = []): { clips: PlannedClip[]; total: number } {
   const g = mode === 'sound-out' ? clamp(gap ?? DEFAULT_SOUND_OUT_GAP, SOUND_OUT_GAP_RANGE) : clamp(gap ?? DEFAULT_BLEND_GAP, BLEND_GAP_RANGE);
   const shaped = sounds.map((sound, i) => {
+    if (!isRecordedSound(sound)) {
+      return { sound, offset: 0, duration: mode === 'sound-out' ? GLOTTAL_STOP_SOUND_OUT : GLOTTAL_STOP_BLEND, level: 0, fadeOut: 0, silent: true };
+    }
     const t = soundTiming(sound);
     const length = durations[i];
     if (mode === 'sound-out') {
@@ -74,16 +89,19 @@ export function planReading(sounds: readonly SomaliSound[], durations: readonly 
     }
     const offset = Math.min(Math.max(0, t.lead - 0.005), Math.max(0, length - 0.06));
     const end = Math.min(length, t.blendEnd ?? t.soundEnd + 0.01);
-    return { sound, offset, duration: Math.max(0.06, end - offset), level: t.level, fadeOut: t.blendEnd != null ? 0.03 : 0.015 };
+    const beforeStop = i + 1 < sounds.length && !isRecordedSound(sounds[i + 1]);
+    return { sound, offset, duration: Math.max(0.06, end - offset), level: t.level, fadeOut: beforeStop ? GLOTTAL_CUT_FADE : t.blendEnd != null ? 0.03 : 0.015 };
   });
   const clips: PlannedClip[] = [];
   let at = 0;
   shaped.forEach((c, i) => {
-    clips.push({ ...c, index: i, path: soundFile(c.sound), at, tiles: [i] });
+    clips.push({ ...c, index: i, path: isRecordedSound(c.sound) ? soundFile(c.sound) : '', at, tiles: [i] });
     const next = shaped[i + 1];
     if (!next) return;
     // An overlap is never more than a quarter of either sound, so no sound is swallowed.
-    const step = g >= 0 ? g : Math.max(g, -0.25 * Math.min(c.duration, next.duration));
+    // Nothing overlaps a glottal stop: the voice really stops there.
+    const stop = !isRecordedSound(c.sound) || !isRecordedSound(next.sound);
+    const step = g >= 0 ? g : stop ? 0 : Math.max(g, -0.25 * Math.min(c.duration, next.duration));
     at += c.duration + (starts.includes(i + 1) ? Math.max(step, 0) + WORD_PAUSE : step);
   });
   const last = clips[clips.length - 1];
@@ -99,14 +117,14 @@ const MESSAGES = {
 };
 const missingMessage = (sound: string) => `Codka “${sound}” lama helin (${soundFile(sound as SomaliSound)}). Fadlan macallinka u sheeg.`;
 
-function result(status: ReadStatus, sounds: SomaliSound[], extra: Partial<ReadResult> = {}): ReadResult {
+function result(status: ReadStatus, sounds: ReadUnit[], extra: Partial<ReadResult> = {}): ReadResult {
   return { status, sounds, unsupported: [], missing: [], message: '', ...extra };
 }
 
-function fromOutcome(o: TimelineOutcome, sounds: SomaliSound[]): ReadResult {
+function fromOutcome(o: TimelineOutcome, sounds: ReadUnit[]): ReadResult {
   if (o.status === 'played' || o.status === 'stopped') return result(o.status, sounds);
   if (o.status === 'unapproved') return result('unapproved', sounds, { message: MESSAGES.unapproved });
-  const sound = sounds.find(s => soundFile(s) === o.path);
+  const sound = sounds.filter(isRecordedSound).find(s => soundFile(s) === o.path);
   if (o.status === 'missing' && sound) return result('missing-audio', sounds, { missing: [sound], message: missingMessage(sound) });
   return result('playback-error', sounds, { missing: sound ? [sound] : [], message: MESSAGES.playbackError });
 }
@@ -116,22 +134,23 @@ export function checkReadable(word: string | ParsedWord): ReadResult {
   const parsed = typeof word === 'string' ? parseSomaliWord(word) : word;
   const sounds = parsed.sounds.map(s => s.sound);
   if (parsed.unsupported.length) {
-    return result('unsupported', sounds, { unsupported: parsed.unsupported, message: parsed.unsupported.map(unsupportedMessage).join(' ') });
+    return result('unsupported', sounds, { unsupported: parsed.unsupported, message: unsupportedSummary(parsed) });
   }
-  if (!sounds.length) return result('empty', sounds, { message: MESSAGES.empty });
-  const notApproved = sounds.filter(s => !approved(s));
+  if (!sounds.some(isRecordedSound)) return result('empty', sounds, { message: MESSAGES.empty });
+  const notApproved = sounds.filter(isRecordedSound).filter(s => !approved(s));
   if (notApproved.length) return result('unapproved', sounds, { missing: [...new Set(notApproved)], message: MESSAGES.unapproved });
   return result('played', sounds);
 }
 
 /** Play a sequence of sounds (a whole word, or a small combination like c+aa). Call from a tap handler. */
-export async function readSounds(sounds: readonly SomaliSound[], mode: ReadMode, options: ReadOptions = {}): Promise<ReadResult> {
+export async function readSounds(sounds: readonly ReadUnit[], mode: ReadMode, options: ReadOptions = {}): Promise<ReadResult> {
   const list = [...sounds];
-  if (!list.length) return result('empty', list, { message: MESSAGES.empty });
-  const notApproved = list.filter(s => !approved(s));
+  const recorded = list.filter(isRecordedSound);
+  if (!recorded.length) return result('empty', list, { message: MESSAGES.empty });
+  const notApproved = recorded.filter(s => !approved(s));
   if (notApproved.length) return result('unapproved', list, { missing: [...new Set(notApproved)], message: MESSAGES.unapproved });
-  const outcome = await playTimeline(list.map(soundFile), buffer => {
-    const plan = planReading(list, list.map(s => buffer(soundFile(s)).duration), mode, options.gap, options.wordStarts);
+  const outcome = await playTimeline(recorded.map(soundFile), buffer => {
+    const plan = planReading(list, list.map(s => (isRecordedSound(s) ? buffer(soundFile(s)).duration : 0)), mode, options.gap, options.wordStarts);
     return { clips: plan.clips, total: plan.total };
   }, tiles => options.onHighlight?.(tiles.length ? tiles[0] : null));
   return fromOutcome(outcome, list);
@@ -163,7 +182,7 @@ export const stopReading = () => stopAudio();
 export function preloadWord(word: string | ParsedWord) {
   if (typeof fetch === 'undefined') return;
   const parsed = typeof word === 'string' ? parseSomaliWord(word) : word;
-  for (const s of new Set(parsed.sounds.map(x => x.sound))) if (approved(s)) prefetchClip(soundFile(s)).catch(() => undefined);
+  for (const s of new Set(parsed.sounds.map(x => x.sound).filter(isRecordedSound))) if (approved(s)) prefetchClip(soundFile(s)).catch(() => undefined);
 }
 
 /** Check that every one of the 31 sounds is approved and its file loads as audio. */

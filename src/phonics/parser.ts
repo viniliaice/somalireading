@@ -4,19 +4,22 @@
  *  - Longest match first: kh, sh, dh, aa, ee, ii, oo, uu are single sounds.
  *  - Case-insensitive lookup, but every segment keeps the text exactly as written ("Caano" -> C | aa | n | o).
  *  - Repeated consonants are never merged (haddii -> h a d d ii); only the eight two-letter sounds join.
- *  - Anything that is not one of the 31 recorded sounds is reported as unsupported — never skipped,
- *    never replaced by a "close" sound. That includes the apostrophe used for the glottal stop
- *    (su'aal), letters Somali does not use (p, v, z) and accented letters.
+ *  - The glottal stop (hakad / hamsa), written with an apostrophe right after a letter (su’aal, da’,
+ *    go'aan), is its own step: a `sound` segment whose sound is GLOTTAL_STOP. It has no recording;
+ *    the engine plays it as a short stop of the voice (see engine.ts). It is never skipped.
+ *  - Anything else that is not one of the 31 recorded sounds is reported as unsupported — never
+ *    skipped, never replaced by a "close" sound: letters Somali does not use (p, v, z), accented
+ *    letters, digits and symbols.
  *  - Spaces, hyphens and punctuation (. , ? ! … / quotes) separate the words of a phrase: they are
- *    not sounds, so they are shown as gaps (a short pause when read), not errors. The apostrophe is
- *    NOT punctuation in Somali — it writes the glottal stop — so it is always reported.
+ *    not sounds, so they are shown as gaps (a short pause when read), not errors. An apostrophe
+ *    that does not follow a letter (an opening quote) is punctuation too.
  */
-import { isSomaliSound, type SomaliSound } from './inventory';
+import { GLOTTAL_STOP, isRecordedSound, isSomaliSound, type ReadUnit } from './inventory';
 
 export type SoundSegment = {
   kind: 'sound';
-  /** Lower-case key into the 31-sound inventory. */
-  sound: SomaliSound;
+  /** Lower-case key into the 31-sound inventory, or GLOTTAL_STOP (’) for the glottal stop. */
+  sound: ReadUnit;
   /** The text as written (keeps capitals). */
   text: string;
   start: number;
@@ -35,7 +38,7 @@ export type ParsedWord = {
   segments: Segment[];
   sounds: SoundSegment[];
   unsupported: UnsupportedSegment[];
-  /** True when the word has at least one sound and nothing unsupported, so it can be read aloud. */
+  /** True when the word has at least one recorded sound and nothing unsupported, so it can be read aloud. */
   readable: boolean;
 };
 
@@ -70,11 +73,15 @@ export function parseSomaliWord(input: string): ParsedWord {
       continue;
     }
     const one = lower(ch);
-    if (one && isSomaliSound(one)) {
+    const prev = segments[segments.length - 1];
+    if (APOSTROPHES.has(ch) && (prev?.kind === 'sound' || (prev?.kind === 'unsupported' && prev.reason === 'letter'))) {
+      // The glottal stop: an apostrophe written right after a letter (su’aal, da’).
+      const seg: SoundSegment = { kind: 'sound', sound: GLOTTAL_STOP, text: ch, start: pos, end: pos + ch.length, index: sounds.length };
+      segments.push(seg); sounds.push(seg);
+    } else if (one && isSomaliSound(one)) {
       const seg: SoundSegment = { kind: 'sound', sound: one, text: ch, start: pos, end: pos + ch.length, index: sounds.length };
       segments.push(seg); sounds.push(seg);
-    } else if (isBreak(ch)) {
-      const prev = segments[segments.length - 1];
+    } else if (isBreak(ch) || APOSTROPHES.has(ch)) {
       if (prev?.kind === 'break') { prev.text += ch; prev.end += ch.length; } else segments.push({ kind: 'break', text: ch, start: pos, end: pos + ch.length });
     } else {
       const seg: UnsupportedSegment = { kind: 'unsupported', text: ch, start: pos, end: pos + ch.length, reason: unsupportedReason(ch) };
@@ -82,11 +89,11 @@ export function parseSomaliWord(input: string): ParsedWord {
     }
     pos += ch.length; i += 1;
   }
-  return { text, segments, sounds, unsupported, readable: sounds.length > 0 && unsupported.length === 0 };
+  return { text, segments, sounds, unsupported, readable: sounds.some(s => isRecordedSound(s.sound)) && unsupported.length === 0 };
 }
 
 /** Just the sound keys of a word, in order (unsupported characters are reported by `parseSomaliWord`). */
-export const soundsOf = (word: string): SomaliSound[] => parseSomaliWord(word).sounds.map(s => s.sound);
+export const soundsOf = (word: string): ReadUnit[] => parseSomaliWord(word).sounds.map(s => s.sound);
 
 /** Indices (in the sound list) of sounds that start a new word after a space or punctuation. */
 export function wordStarts(parsed: ParsedWord): number[] {
@@ -105,7 +112,7 @@ export function wordStarts(parsed: ParsedWord): number[] {
  * vowel sound (c+aa, n+o). Consonants left at the end of a word join the last chunk (bi | sad).
  * Returns indices into the word's sound segments.
  */
-export function soundChunks(sounds: readonly SomaliSound[]): number[][] {
+export function soundChunks(sounds: readonly ReadUnit[]): number[][] {
   const vowels = new Set(['a', 'e', 'i', 'o', 'u', 'aa', 'ee', 'ii', 'oo', 'uu']);
   const chunks: number[][] = [];
   let cur: number[] = [];
@@ -122,7 +129,33 @@ export function unsupportedMessage(seg: UnsupportedSegment): string {
   switch (seg.reason) {
     case 'glottal-stop': return `Calaamadda “${seg.text}” (hakad / hamsa) cod duuban uma hayno weli.`;
     case 'letter': return `Xarafka “${seg.text}” kuma jiro 31-ka dhawaaq ee duuban.`;
-    case 'digit': return `Tirada “${seg.text}” lama dhawaaqi karo halkan.`;
+    case 'digit': return `Tani waa tiro: “${seg.text}”. Tirooyinka si caadi ah ayaa loo akhriyaa — xarfo ma aha, lama dhawaaqo.`;
     default: return `Calaamadda “${seg.text}” dhawaaq ma leh.`;
   }
 }
+
+/** The numbers written in a word ("12-kii" -> ["12"], "3–5" -> ["3", "5"]). */
+export const numbersIn = (parsed: ParsedWord): string[] => parsed.text.match(/\p{N}+/gu) ?? [];
+
+/**
+ * One short Somali explanation for everything in a word that cannot be sounded out: a single
+ * "this is a number" note for digits (not one per digit), then one line per other character.
+ */
+export function unsupportedSummary(parsed: ParsedWord): string {
+  const parts: string[] = [];
+  const numbers = numbersIn(parsed);
+  if (parsed.unsupported.some(u => u.reason === 'digit')) {
+    parts.push(`Tani waa tiro: ${numbers.map(n => `“${n}”`).join(', ')}. Tirooyinka si caadi ah ayaa loo akhriyaa — xarfo ma aha, lama dhawaaqo.`);
+  }
+  const seen = new Set<string>();
+  for (const u of parsed.unsupported) {
+    if (u.reason === 'digit' || seen.has(u.text)) continue;
+    seen.add(u.text);
+    parts.push(unsupportedMessage(u));
+  }
+  return parts.join(' ');
+}
+
+/** True when the only things that cannot be sounded out are digits (a number such as 1943 or 12-kii). */
+export const isNumberWord = (parsed: ParsedWord) =>
+  parsed.unsupported.length > 0 && parsed.unsupported.every(u => u.reason === 'digit');

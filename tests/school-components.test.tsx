@@ -116,6 +116,32 @@ describe('lesson and stage views', () => {
     expect(screen.getByText('Erayada cusub')).toBeTruthy();
   });
 
+  it('LessonView: tapping any Somali word opens its sound-out card; English glosses stay plain', () => {
+    const lesson = lessonById('s0-m2-l1')!;
+    const { container } = render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Baro/ }));
+    const word = container.querySelector<HTMLButtonElement>('.sc-word-card strong .sc-tapword')!;
+    expect(word).toBeTruthy();
+    fireEvent.click(word);
+    const card = screen.getByRole('dialog', { name: 'Dhawaaq erayga' });
+    expect(card.querySelector('h4')!.textContent).toBe(word.textContent!.replace(/[.,!?]/g, '').toLowerCase());
+    expect(card.querySelectorAll('.blend-tile').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Xidh' }));
+    expect(screen.queryByRole('dialog', { name: 'Dhawaaq erayga' })).toBeNull();
+    // A new page closes an open card.
+    fireEvent.click(word.isConnected ? word : container.querySelector<HTMLButtonElement>('.sc-tapword')!);
+    expect(screen.getByRole('dialog', { name: 'Dhawaaq erayga' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /^Xiga/ }));
+    expect(screen.queryByRole('dialog', { name: 'Dhawaaq erayga' })).toBeNull();
+    // Review lines such as "Haa = yes" only make the Somali tappable.
+    fireEvent.click(screen.getByRole('button', { name: 'Dib u eeg' }));
+    const review = Array.from(container.querySelectorAll('.sc-done .sc-goals li'));
+    const english = review.flatMap(li => Array.from(li.querySelectorAll('[lang="en"]')).map(x => x.textContent));
+    const tappable = review.flatMap(li => Array.from(li.querySelectorAll('.sc-tapword')).map(x => x.textContent));
+    expect(tappable.length).toBeGreaterThan(0);
+    for (const e of english) expect(tappable).not.toContain(e);
+  });
+
   it('LessonView shows one page at a time with Next/Back and no inner scroll box', () => {
     const lesson = lessonById('s0-m1-l1')!;
     const { container } = render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);

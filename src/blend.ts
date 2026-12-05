@@ -167,8 +167,11 @@ export function unlock(): AudioContext | undefined {
   return ctx;
 }
 
-/** One clip on a timeline: when it starts (seconds from the start), how it is shaped, and which tiles light up. */
-export type TimelineClip = ClipShape & {path: string; at: number; tiles: number[]};
+/**
+ * One clip on a timeline: when it starts (seconds from the start), how it is shaped, and which tiles
+ * light up. A `silent` clip (the glottal stop) plays nothing; it only lights its tiles for its duration.
+ */
+export type TimelineClip = ClipShape & {path: string; at: number; tiles: number[]; silent?: boolean};
 export type TimelineOutcome = {status: BlendResult | 'missing'; path?: string};
 
 /**
@@ -203,7 +206,7 @@ export async function playTimeline(paths: string[], plan: (buffer: (path: string
     const timers: number[] = [];
     try {
       for (const clip of clips) {
-        sources.push(schedule(ctx, loaded.get(clip.path)!, start + clip.at, clip));
+        if (!clip.silent) sources.push(schedule(ctx, loaded.get(clip.path)!, start + clip.at, clip));
         timers.push(window.setTimeout(() => onHighlight(clip.tiles), (lead + clip.at) * 1000));
       }
     } catch {

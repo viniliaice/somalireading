@@ -266,3 +266,6 @@
 .sc-read-word { font: 900 clamp(40px, 12vw, 64px)/1.1 'Nunito', sans-serif; color: #2f5d3d; margin: 10px 0 16px; letter-spacing: .02em; }
 .sc-read-self { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
 .sc-read-self p { width: 100%; margin: 0; font-weight: 800; text-align: center; }
+/* Tap-a-word in lessons: the book word style, but lighter so pages stay calm. */
+.sc-tapword { padding: 0 1px; text-decoration-color: rgba(36, 86, 184, 0.35); text-align: inherit; }
+.sc-word-pop { bottom: 96px; }

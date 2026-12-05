@@ -2,8 +2,8 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {AudioLines, Gauge, Rabbit, Sparkles, Square, Turtle, Volume2} from 'lucide-react';
 import {audioByPath, isApproved, stopAudio} from './audio';
 import {playClip, wordPath} from './blend';
-import {parseSomaliWord, soundChunks, unsupportedMessage} from './phonics/parser';
-import {soundFile} from './phonics/inventory';
+import {isNumberWord, parseSomaliWord, soundChunks, unsupportedMessage} from './phonics/parser';
+import {isRecordedSound, soundFile} from './phonics/inventory';
 import {checkReadable, playSomaliSound, preloadWord, readSomaliWord, readSounds, SOUND_OUT_PACES, type ReadMode, type ReadResult, type SoundOutPace} from './phonics/engine';
 
 /** Which controls to show. 1 sounds · 2 combinations · 3 sounding out · 4 blending. Omit for everything. */
@@ -21,8 +21,11 @@ function loadPace(): SoundOutPace {
  * letter, a bar for kh/sh/dh and long vowels), tap a tile to hear its sound, "Dhawaaq kasta" to sound
  * the word out with a pause between sounds, "Isku dar" to run the same recorded sounds together, and
  * "Erayga" for the real recording of the word when there is one. The word keeps the capitals it was
- * written with. A character with no recorded sound is shown with a “?” and the word is not read.
+ * written with. The glottal stop (’ in su’aal) has its own tile: it has no sound of its own, the voice
+ * stops there. A character with no recorded sound is shown with a “?” and the word is not read; a
+ * number (1943, 12-kii) gets a short "this is a number" note instead.
  */
+const STOP_HINT = 'Calaamaddan ’ waa hakad (hamsa): codku halkan wuu istaagaa, kadibna dhawaaqa xiga ayaa si cusub u bilaabma. Riix “Isku dar” si aad u maqasho.';
 export default function BlendWord({word, compact = false, level}: {word: string; compact?: boolean; level?: ReadingLevel}) {
   const parsed = useMemo(() => parseSomaliWord(word), [word]);
   const readable = useMemo(() => checkReadable(parsed), [parsed]);
@@ -73,10 +76,20 @@ export default function BlendWord({word, compact = false, level}: {word: string;
   };
 
   const tapTile = (i: number) => {
+    const sound = parsed.sounds[i].sound;
+    if (!isRecordedSound(sound)) { // the glottal stop: nothing to play, explain it instead
+      stopAudio();
+      const id = begin();
+      setPlaying(null);
+      setLit([i]);
+      setMessage(STOP_HINT);
+      window.setTimeout(() => { if (mounted.current && id === run.current) setLit([]); }, 600);
+      return;
+    }
     const id = begin();
     setPlaying(null);
     setLit([i]);
-    void playSomaliSound(parsed.sounds[i].sound).then(r => finish(id, r));
+    void playSomaliSound(sound).then(r => finish(id, r));
   };
 
   const sayWord = () => {
@@ -111,12 +124,20 @@ export default function BlendWord({word, compact = false, level}: {word: string;
       s.last = idx;
       setLit([idx]);
       const at = idx;
+      const sound = parsed.sounds[at].sound;
       // Not stopped by the next one, so the sounds run together as the finger moves.
-      void playClip(soundFile(parsed.sounds[at].sound)).then(() => { if (mounted.current) setLit(cur => (cur.length === 1 && cur[0] === at ? [] : cur)); });
+      // The glottal stop has no sound: its tile just lights up as the finger passes.
+      if (isRecordedSound(sound)) void playClip(soundFile(sound)).then(() => { if (mounted.current) setLit(cur => (cur.length === 1 && cur[0] === at ? [] : cur)); });
     }
   };
 
   const tileFor = (soundIndex: number) => parsed.sounds[soundIndex];
+  if (isNumberWord(parsed)) { // a number (1943, 12-kii): no letter tiles, just a friendly note
+    return <div className={`blend${compact ? ' compact' : ''}`}>
+      <p className="blend-number" lang="so">{parsed.text}</p>
+      <p className="audio-message blend-number-note" role="status">{readable.message}</p>
+    </div>;
+  }
   return <div className={`blend${compact ? ' compact' : ''}`}>
     <div className="blend-stage">
       <div className="blend-word" role="group" aria-label={`${parsed.text}: ${parsed.segments.filter(s => s.kind !== 'break').map(s => s.text).join(' + ')}`}>
@@ -126,9 +147,10 @@ export default function BlendWord({word, compact = false, level}: {word: string;
             <span className="blend-letters">{seg.text}</span><span className="blend-mark" aria-hidden="true">?</span>
           </span>;
           const i = seg.index;
+          const stop = !isRecordedSound(seg.sound);
           return <button key={k} ref={el => { tileRefs.current[i] = el; }}
-            className={`blend-tile${seg.sound.length > 1 ? ' multi' : ''}${lit.includes(i) ? ' on' : ''}`}
-            onClick={() => tapTile(i)} aria-label={`Dhawaaqa ${tileFor(i).sound}`} aria-pressed={lit.includes(i)}>
+            className={`blend-tile${stop ? ' stop' : seg.sound.length > 1 ? ' multi' : ''}${lit.includes(i) ? ' on' : ''}`}
+            onClick={() => tapTile(i)} aria-label={stop ? 'Hakad (hamsa): codku wuu istaagaa' : `Dhawaaqa ${tileFor(i).sound}`} title={stop ? 'Hakad (hamsa)' : undefined} aria-pressed={lit.includes(i)}>
             <span className="blend-letters">{seg.text}</span><span className="blend-mark" aria-hidden="true"/>
           </button>;
         })}

@@ -42,3 +42,11 @@
 .blend-card .meaning{margin-top:4px}
 .story-answer .blend{margin-top:10px}
 @media(max-width:700px){.blend-tile{min-width:36px;font-size:25px;padding:8px 5px 7px;gap:7px}.blend-word{gap:4px}.blend.compact .blend-tile{min-width:32px;font-size:20px;padding:6px 4px 5px}.pair-grid{gap:10px;margin:20px 0}.pair-grid .pair-word{min-width:96px}}
+/* Glottal stop (hakad / hamsa) tile: no sound of its own, the voice stops there. */
+.blend-tile.stop{border:2px solid #b7c7d9;background:#f2f6fb;color:#3d5a80;min-width:34px}
+.blend-tile.stop .blend-mark{width:12px;height:12px;border-radius:2px;background:#3d5a80}
+.blend-tile.stop.on{background:#dbe7f5;border-color:#3d5a80}
+/* A number (1943, 12-kii): shown as written, with a friendly note instead of letter tiles. */
+.blend-number{margin:4px 0 2px;text-align:center;font-size:30px;font-weight:800;color:#3d5a80;letter-spacing:.02em}
+.blend.compact .blend-number{font-size:24px}
+.blend-number-note{text-align:center}

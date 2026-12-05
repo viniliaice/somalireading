@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import {parseSomaliWord, soundsOf, soundChunks, wordStarts} from '../src/phonics/parser';
+import {isNumberWord, numbersIn, parseSomaliWord, soundsOf, soundChunks, unsupportedSummary, wordStarts} from '../src/phonics/parser';
 import {SOMALI_SOUNDS, LONG_VOWELS} from '../src/phonics/inventory';
 import {stages} from '../src/curriculum/index';
 import {letters, pairs} from '../src/curriculum';
@@ -71,19 +71,44 @@ describe('Somali word parser', () => {
     expect(soundsOf('kha')).toEqual(['kh', 'a']);
   });
 
-  it('reports unsupported characters instead of skipping them or guessing a sound', () => {
+  it('reads the glottal stop (’ or \') after a letter as its own step, never skipping it', () => {
     const glottal = parseSomaliWord('su’aal');
-    expect(glottal.readable).toBe(false);
-    expect(glottal.unsupported).toEqual([expect.objectContaining({text: '’', reason: 'glottal-stop'})]);
-    expect(glottal.sounds.map(s => s.sound)).toEqual(['s', 'u', 'aa', 'l']);
+    expect(glottal.readable).toBe(true);
+    expect(glottal.unsupported).toEqual([]);
+    expect(glottal.sounds.map(s => s.sound)).toEqual(['s', 'u', '’', 'aa', 'l']);
+    expect(glottal.sounds[2]).toMatchObject({text: '’', index: 2});
     expect(glottal.segments.map(s => s.text).join('')).toBe('su’aal');
-    expect(parseSomaliWord("go'aan").unsupported[0]).toMatchObject({text: "'", reason: 'glottal-stop'});
+    expect(soundsOf("go'aan")).toEqual(['g', 'o', '’', 'aa', 'n']);
+    expect(soundsOf('da’')).toEqual(['d', 'a', '’']);          // word-final stop
+    expect(soundsOf('Su’aalaha')).toEqual(['s', 'u', '’', 'aa', 'l', 'a', 'h', 'a']);
+    // An apostrophe that does not follow a letter is a quote mark, not a sound.
+    const quoted = parseSomaliWord("'haa");
+    expect(quoted.sounds.map(s => s.sound)).toEqual(['h', 'aa']);
+    expect(quoted.segments[0]).toMatchObject({kind: 'break'});
+    // A stop on its own is not a word to read.
+    expect(parseSomaliWord('’').readable).toBe(false);
+    // The stop is a consonant-like step in practice chunks: su | ’aal.
+    expect(soundChunks(soundsOf('su’aal'))).toEqual([[0, 1], [2, 3, 4]]);
+  });
+
+  it('reports unsupported characters instead of skipping them or guessing a sound', () => {
     for (const [w, ch] of [['pasta', 'p'], ['vino', 'v'], ['zebra', 'z'], ['café', 'é'], ['abc1', '1'], ['ba😀', '😀']] as const) {
       const p = parseSomaliWord(w);
       expect(p.readable, w).toBe(false);
       expect(p.unsupported.map(u => u.text), w).toEqual([ch]);
     }
     expect(parseSomaliWord('').readable).toBe(false);
+  });
+
+  it('explains a number with one short note, not one message per digit', () => {
+    const year = parseSomaliWord('1943');
+    expect(isNumberWord(year)).toBe(true);
+    expect(numbersIn(year)).toEqual(['1943']);
+    expect(unsupportedSummary(year)).toMatch(/^Tani waa tiro: “1943”\./);
+    expect(unsupportedSummary(year).match(/Tani waa tiro/g)).toHaveLength(1);
+    expect(numbersIn(parseSomaliWord('12-kii'))).toEqual(['12']);
+    expect(isNumberWord(parseSomaliWord('12-kii'))).toBe(true);
+    expect(isNumberWord(parseSomaliWord('Prince'))).toBe(false);
   });
 
   it('treats spaces and punctuation as word breaks, not sounds or errors', () => {

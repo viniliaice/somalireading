@@ -109,6 +109,29 @@ In the app these words show their letters plus a Somali notice that ’ isn't su
 4. **Blend:** no overlap into or out of the ’. The previous vowel fades out quickly (~15 ms), there is a short, deliberate stop, then the next vowel starts cleanly. The stop is part of the sound, not a missing sound. Listen: `listening/audio/glottal-proposal/{su-aal,go-aan,da}-{sound-out,blend}.mp3`. These use a hard stop with a fast fade, because no hamza recording exists yet.
 5. **Tests to add with it:** all 7 words become readable, with the ’ tile present in both modes; the ’ is never a pause or break; the status stays "unsupported" while the recording is unapproved.
 
+## 7a. Glottal stop: built as a "hard stop" on 2026-12-05 (teacher check needed)
+
+The owner chose the hard stop **with no new recording** (option 4 above, without the hamza clip from option 1). What the app does now:
+
+- **Parser:** ’ or ' written right after a letter becomes its own step, e.g. su’aal → s · u · **’** · aa · l, and da’ → d · a · **’**. An apostrophe that does not follow a letter is treated as a quote mark.
+- **Tile:** the ’ has its own tile with a square mark and no dot. Tapping it plays nothing and shows: *"Calaamaddan ’ waa hakad (hamsa): codku halkan wuu istaagaa…"*
+- **Blend:** the sound before ’ ends with a sharp 12 ms fade. The voice then stops for 90 ms, nothing overlaps, and the next sound starts fresh.
+- **Sound out:** the ’ tile lights for a 0.3 s silent beat between the other sounds.
+- Every glottal-stop word on the site can now be read, e.g. Su’aal, su’aalaha, da’, go’aansadeen, la’aan, lo’.
+
+**Teacher:** listen to a few of these words in Blend (su’aal, go’aan, da’). Does the stop sound right for a child? Should it be longer or shorter? The two timings are `GLOTTAL_STOP_BLEND` and `GLOTTAL_STOP_SOUND_OUT` in `src/phonics/engine.ts`. Changing them is a one-number edit that touches no recording. A real hamza recording can still be added later.
+
+## 7b. Words that still can't be sounded out (2026-12-05)
+
+Every Somali word in the lessons and books can now be tapped and sounded out. The exceptions:
+
+- **Numbers** (1943, 12-kii, 3–5, …): tapping one shows *"Tani waa tiro"* and no letter tiles.
+- **English words written inside Somali text:** *people* (Stage 1 grammar example), *Prince* (Prince Claus, Hadraawi passage, Stage 6), *Plural / Plural-ku* (Stage 4 grammar). These contain "p", so they show the honest "can't be sounded out, ask the teacher" card. The lesson text has not been changed.
+- **English glosses** such as "Haa = yes", "(I go)" or “how much?” are detected and left as plain, untappable text. That way English is never sounded out with Somali letter sounds.
+  - Two glosses are not detected, so they stay tappable: the Stage 2 prompt "…erayga u dhisto: **cat**." (the tiles build *bisad*), and the Stage 4 review line "-kayga **my**, -kaaga **your**, -kiisa **his**, -keeda **her**."
+  - Suggested content fix for the owner: write the Stage 2 prompt as "…: bisad (cat)".
+- Assessments and listening quizzes have no tap-to-sound-out, because it would give away answers. The Hadraawi section is unchanged.
+
 ## 8. Long vowels in both modes
 
 Measured on clips rendered exactly as the app plays them. Voiced length in milliseconds; formants F1/F2 in Hz.
@@ -177,7 +200,7 @@ No page scrolling, no inner scroll boxes and no console errors on any page.
 4. Long/short pairs: can a child clearly hear bar/baar, bur/buur, bog/boog, dhig/dhiig?
 
 **From a Somali language reviewer:**
-1. The 7 glottal-stop words: answer the questions in `glottal-stop-review.csv`, choose ’ or ', and decide whether hamza gets its own sound card and recording.
+1. The glottal-stop words: answer the questions in `glottal-stop-review.csv`, choose ’ or ', and confirm the new hard-stop rendering (section 7a), or ask for a real hamza recording.
 
 ## Files added in this QA phase
 * `teacher-review/QA_FINAL_REPORT.md`: this report
