@@ -1,5 +1,5 @@
 sound,file,kind,duration_ms,sound_ms,level_change_db,blend_stops_at_ms,automatic_note,teacher_check,teacher_verdict (ok / re-record),teacher_comment
-a,/audio/sounds/a.mp3,vowel,910,820,0.9,,hardly any clear vowel sound detected — please listen and consider re-recording,Recording is quiet and broken into bursts. Is it a clean short 'a'? Re-record if not.,,
+a,/audio/sounds/a.mp3,vowel,320,270,-3.9,,"replaced 2026-12-05 (ElevenLabs ""Salma""); clear vowel detected (170 ms)","New file is an AI voice chosen by the owner, higher than the other recordings. Is it a good Somali short 'a'? Is the voice change in Blend acceptable?",,
 e,/audio/sounds/e.mp3,vowel,420,360,-1.0,,,Listen in Sound out and Blend (try a word with it).,,
 i,/audio/sounds/i.mp3,vowel,320,260,-4.7,,,Listen in Sound out and Blend (try a word with it).,,
 o,/audio/sounds/o.mp3,vowel,290,230,-0.7,,,Listen in Sound out and Blend (try a word with it).,,

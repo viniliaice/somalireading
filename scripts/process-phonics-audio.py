@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Convert Stage 1 phonics recordings into the MP3 files the app expects.
 
-Input:  audio-masters/*.m4a  (original phone recordings, kept untouched)
+Input:  audio-masters/*.m4a  (original phone recordings, kept untouched), except the sounds listed
+        in SOURCE_OVERRIDES (short "a" comes from an ElevenLabs file supplied on 2026-12-05)
 Output: public/audio/sounds/<grapheme>.mp3  and  public/audio/words/<word>.mp3
 
 Processing per clip (no noise reduction or other effects):
@@ -43,6 +44,14 @@ WORDS = ["af", "eray", "ilig", "orod", "ubax", "bisad", "tufaax", "jalaato", "xa
          "doon", "rooti", "subag", "shukumaan", "dhar", "caano", "geri", "faras", "qalin", "kabo",
          "libaax", "moos", "nal", "warqad", "hooyo", "yaxaas",
          "bur", "buur", "bar", "baar", "bog", "boog", "dhig", "dhiig"]
+
+# Sounds whose source is not audio-masters/<NAME>.m4a: (file in the repo root, start s, end s).
+# Short "a": the owner's A.m4a contains no voiced vowel (breath and clicks only, see
+# teacher-review/QA_FINAL_REPORT.md). On 2026-12-05 the owner supplied an ElevenLabs recording and
+# chose the 4th lone "a" in it (11.61-12.02 s). A.m4a itself is kept untouched.
+SOURCE_OVERRIDES = {
+    "a": ("ElevenLabs_2026-12-05T15_38_51_Salma - Calm_pvc_s50_sim75_v4.mp3", 11.61, 12.02),
+}
 
 TARGET_PEAK_DB = -1.5
 FRAME_S = 0.01            # analysis frame (10 ms)
@@ -129,9 +138,16 @@ def speech_bounds(levels: list[float], kind: str) -> tuple[float, float]:
     return t0, t1
 
 
-def process(src: Path, dest: Path, kind: str) -> tuple[float, float, float]:
-    t0, t1 = speech_bounds(frame_levels(src), kind)
+def process(src: Path, dest: Path, kind: str, window: tuple[float, float] | None = None) -> tuple[float, float, float]:
     with tempfile.TemporaryDirectory() as tmp:
+        if window:  # cut the chosen stretch out of a longer source first
+            part = Path(tmp) / "window.wav"
+            subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af",
+                            f"atrim=start={window[0]:.3f}:end={window[1]:.3f},asetpts=PTS-STARTPTS",
+                            "-ac", "1", "-c:a", "pcm_s16le", str(part)], check=True)
+            src = part
+        t0, t1 = speech_bounds(frame_levels(src), kind)
+        before = duration(src)
         trimmed = Path(tmp) / "trimmed.wav"
         subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src),
                         "-af", f"atrim=start={t0:.3f}:end={t1:.3f},asetpts=PTS-STARTPTS,highpass=f=80",
@@ -144,11 +160,16 @@ def process(src: Path, dest: Path, kind: str) -> tuple[float, float, float]:
         subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y", "-i", str(trimmed), "-af", chain,
                         "-ac", "1", "-c:a", "libmp3lame", "-q:a", "2", "-map_metadata", "-1", str(dest)],
                        check=True)
-    return duration(src), duration(dest), gain
+    return before, duration(dest), gain
 
 
 def main() -> None:
     masters = {p.stem.lower(): p for p in MASTERS.glob("*.m4a")}
+    windows: dict[str, tuple[float, float]] = {}
+    for name, (file, start, end) in SOURCE_OVERRIDES.items():
+        if not (ROOT / file).exists():
+            sys.exit(f"Missing source for {name}: {file}")
+        masters[name], windows[name] = ROOT / file, (start, end)
     missing = [n for n in SOUNDS + WORDS if n not in masters]
     if missing:
         sys.exit(f"Missing master recordings: {', '.join(missing)}")
@@ -158,7 +179,7 @@ def main() -> None:
     for name in SOUNDS + WORDS:
         kind = "sound" if name in SOUNDS else "word"
         dest = (SOUNDS_OUT if kind == "sound" else WORDS_OUT) / f"{name}.mp3"
-        before, after, gain = process(masters[name], dest, kind)
+        before, after, gain = process(masters[name], dest, kind, windows.get(name))
         print(f"{dest.relative_to(ROOT)!s:36} {before:5.2f}s -> {after:5.2f}s  gain {gain:+5.1f} dB")
     print(f"Done: {len(SOUNDS)} sounds, {len(WORDS)} words.")
 

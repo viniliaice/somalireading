@@ -1,7 +1,9 @@
 # Final QA report: Somali sound-out engine (PR #10)
 
 **Branch:** `arena/37b72799-somalireading` · **Engine commit tested:** `664f975` · **Date:** 2026-12-02
-**Status: NOT merged. Waiting for the owner's approval.** One blocking audio issue (the "a" recording) and several teacher decisions remain.
+**Status: NOT merged. Waiting for the owner's approval.** Several teacher decisions remain.
+
+> **Update 2026-12-05:** The blocking "a" issue is fixed. The owner supplied a new "a" (ElevenLabs AI voice "Salma") and chose to use it now. See section 4. The ElevenLabs recording from the same day, voice "Anas", was split into 107 review clips in `audio-candidates/`; the app doesn't use them.
 
 No original recording, Hadraawi, the 3D lamp, saved progress, unrelated lessons or the site design was changed in this QA phase. This phase only **adds** review documents and listening clips under `teacher-review/`.
 
@@ -14,7 +16,7 @@ No original recording, Hadraawi, the 3D lamp, saved progress, unrelated lessons 
 | 1 | Vercel preview from `664f975` | ✅ Built and **READY**, clean build log. ⚠️ Protected by Vercel login, so I couldn't open it. The same code was tested locally (see 9 and 10). |
 | 2 | Physical Android phone, Chrome | ⏳ **Needs a person.** No physical device is available to me. Headless Chromium at Android size passed. Script: `android-device-test.md`. |
 | 3 | Somali teacher review, 31 recordings | ⏳ **Pack ready:** `listening/listening-sheet.csv` plus 76 clips. 31/31 technically load; **0/31 approved for teaching yet**. |
-| 4 | Short "a" and long "aa" | ❌ **"a" is faulty: no vowel in the recording.** Re-record (needs approval). "aa" is clean. |
+| 4 | Short "a" and long "aa" | ✅ **Fixed 2026-12-05.** The old "a" had no vowel; it is replaced by a clean "a" the owner chose. ⚠️ It is a different, higher AI voice, so a teacher should listen. "aa" is clean. |
 | 5 | 12 Blend-shortened consonants | ✅ No consonant is cut off. ⚠️ Teacher should confirm **dh, c, q** (the least vowel is kept after these). |
 | 6 | 7 glottal-stop words, Somali reviewer | ⏳ **Sheet ready:** `glottal-stop-review.csv`, with proposal clips. |
 | 7 | Glottal-stop support proposal | ✅ Proposed below. Nothing is built until a teacher approves. Today the app **reports** it and never drops it silently. |
@@ -45,14 +47,23 @@ The automated walkthrough used Chromium at 360×740 with touch, an Android user 
 QA status per sound: **FAIL:** a · **CHECK:** u, dh, c, q · **OK:** the other 26.
 All clips are in `listening/audio/` (1.1 MB of MP3, rendered with the app's own timing). `listening/README.md` gives a 10-minute priority order.
 
-## 4. Short "a" and long "aa": blocking issue
+## 4. Short "a" and long "aa": fixed on 2026-12-05 (teacher check still advised)
 
-* **Finding:** `public/audio/sounds/a.mp3` **and the master `audio-masters/A.m4a`** contain no voiced vowel. There are only short broadband bursts (breath or clicks) at about 0.22, 0.33, 0.42 and 0.78 s, with no harmonics. The pitch tracker finds 0 voiced frames. The automatic analysis had already flagged it (`vowelLikeMs` 50).
-* **Why it matters:** short "a" is the most common vowel. **507 of the 744 readable words** contain it, including the unit 6 words *dhar* and *caano*. Wherever "a" appears, Sound out and Blend play a noise instead of a vowel. The recorded whole words (the "Erayga" button) are fine, because each has its own recording.
+* **Finding (2026-12-02):** the old `public/audio/sounds/a.mp3` **and the master `audio-masters/A.m4a`** contain no voiced vowel. There are only short broadband bursts (breath or clicks) at about 0.22, 0.33, 0.42 and 0.78 s, with no harmonics. The pitch tracker finds 0 voiced frames. The automatic analysis had already flagged it (`vowelLikeMs` 50).
+* **Why it matters:** short "a" is the most common vowel. **507 of the 744 readable words** contain it, including the unit 6 words *dhar* and *bisad*. (*caano* has "aa", so it was never affected.) Wherever "a" appeared, Sound out and Blend played a noise instead of a vowel. The recorded whole words (the "Erayga" button) are fine, because each has its own recording.
 * **"aa" is good:** a clean, steady vowel of about 470–550 ms (F1 ≈ 600 Hz, F2 ≈ 2250 Hz).
-* **Recommended correction (needs owner approval):** re-record "a". Instructions are in `listening/README.md`: same speaker and set-up, a voiced "a" of about 0.25–0.35 s, keep the old file, then re-run the two scripts.
-* The comparison clip `listening/audio/candidates/a-cut-from-word-af.mp3` is a short "a" cut from the recorded word *af*. It is **not used** and isn't a recommended replacement. It only shows what a voiced "a" from this speaker sounds like.
-* **Interim options for the owner:** (a) merge as is and accept the faulty "a" until it is re-recorded; or (b) re-record first, then merge. **I recommend (b).** I haven't marked "a" unapproved in code: you approved it, and changing that would block 507 words.
+* **What was done (2026-12-05, owner's choice "Use it now"):**
+  * New source: the 4th lone "a" (11.61–12.02 s) in the owner's upload `ElevenLabs_2026-12-05T15_38_51_Salma - Calm_pvc_s50_sim75_v4.mp3`. The rest of that file is the voice reading a table aloud ("Letter", "Sound (IPA)", "as English a", "maalin"…), which isn't needed.
+  * `scripts/process-phonics-audio.py` now takes "a" from that file (`SOURCE_OVERRIDES`), with the same trim, high-pass, fades and level as every other sound. Re-running it changes **only** `a.mp3`; the other 64 files come out byte-for-byte identical.
+  * `audio-masters/A.m4a` is untouched. The old `a.mp3` is kept in `audio-candidates/replaced/a-2026-12-02-owner-recording.mp3`.
+  * `src/audio.ts`: "a" (and the letter names A/a, which use the same file) now has **its own audit record**, which honestly says it's an ElevenLabs synthetic voice chosen by the owner on 2026-12-05. The other 64 recordings keep the owner's record.
+  * `sound-analysis.json` re-measured: "a" is 320 ms with 170 ms of clear vowel (it was 50), and has no warnings. The old warning "aa not clearly longer than a" is gone.
+  * A new test checks all of this. The tests now total **211**.
+* **New "a" measured:** open vowel F1 ≈ 680 Hz, F2 ≈ 1290 Hz; about 100 ms of clear voice, then a natural creaky fade. In the re-rendered listening clips, "a" lasts about 250 ms and "aa" about 550 ms, so *bar* / *baar* are clearly different again.
+* **Known trade-offs (owner accepted them; teacher to judge):**
+  1. **A different voice.** Your recordings are about 100 Hz (a male voice); "Salma" is about 150 Hz, roughly 7 semitones higher. In Blend, words like *dhar* switch voice at the "a". The clean long-term fix is "a" recorded by the same speaker as the other 30 sounds.
+  2. **A dip in Blend.** The creaky end of "a" makes a slight dip before the next sound (e.g. before the "r" in *dhar*).
+* The 13 listening clips that contain "a" were re-rendered with the new file: `vowels/a-then-aa`, and *dhar*, *bar*, *yaxaas*, *bisad*, *eray*, *ubax* in both modes. The renderer matches the app's scheduling with 0.99+ similarity. Old/new comparisons are in `audio-candidates/elevenlabs-salma-2026-12-05/compare/`.
 
 ## 5. The 12 consonants that Blend shortens
 
@@ -134,14 +145,14 @@ No page scrolling, no inner scroll boxes and no console errors on any page.
 
 **Observations for the owner:**
 * **"Weli" ("not yet")** is saved as a not-yet attempt. These reading steps are `objective: false`, so **they never count towards mastery** and an honest "not yet" can't lower a child's score. This is working as designed. If you'd rather "Weli" saved nothing at all, that's a small change; just say so.
-* At **level 1 *dhar*** and **level 2 *caano***, the "a" tile and the "caa" chunk carry the faulty "a" (see 4). The child hears a noise where the vowel should be. This is the most visible effect of the issue.
+* At **level 1 *dhar*** the "a" tile carried the faulty "a" (see 4). It now plays the new "a". *caano* (level 2) has "aa" and was never affected; an earlier version of this report wrongly said it was.
 * The "Erayga" button works for capitalised words too: the file name is lowercased.
 
 ## 10. Regression checks (after removing all temporary QA files)
 
 | Check | Result |
 |---|---|
-| `npm test` (vitest) | **210 / 210 passed** (20 files) |
+| `npm test` (vitest) | **211 / 211 passed** (20 files; 210 before, plus the new short-"a" test) |
 | `tsc -b` | 0 errors |
 | `npm run lint` (eslint) | clean |
 | `npm run build` | OK. Only the existing "chunk larger than 500 kB" size warning. |
@@ -155,12 +166,12 @@ No page scrolling, no inner scroll boxes and no console errors on any page.
 ## Decisions needed
 
 **From the owner:**
-1. Approve re-recording **"a"** (recommended before merge), or accept merging with the faulty "a" for now.
+1. ~~Approve re-recording "a"~~ **Done 2026-12-05:** you chose the ElevenLabs "a". Later, optionally, record "a" in the same voice as the other sounds.
 2. Run, or ask someone to run, the **Android phone test** on the PR preview.
 3. Approve the merge of PR #10 once you're satisfied. **I won't merge until you say so.**
 
 **From a Somali teacher:**
-1. Listen to all 31 sounds and fill in `approved_for_teaching`. Priority: **a, u, dh, c, q**.
+1. Listen to all 31 sounds and fill in `approved_for_teaching`. Priority: **a** (new AI voice: is it a good Somali "a", and is the voice change in Blend acceptable?), then **u, dh, c, q**.
 2. dh, c, q in Blend: keep the current cut, or use the "proposed" later cut?
 3. Short **u**: a good Somali short u, or re-record?
 4. Long/short pairs: can a child clearly hear bar/baar, bur/buur, bog/boog, dhig/dhiig?
@@ -172,6 +183,7 @@ No page scrolling, no inner scroll boxes and no console errors on any page.
 * `teacher-review/QA_FINAL_REPORT.md`: this report
 * `teacher-review/android-device-test.md`: physical phone checklist
 * `teacher-review/glottal-stop-review.csv`: glottal-stop reviewer sheet
-* `teacher-review/listening/README.md`: how to listen, plus "a" re-recording instructions
+* `teacher-review/listening/README.md`: how to listen, plus instructions for recording "a" in the same voice later
+* `audio-candidates/`: the ElevenLabs "Anas" split (107 clips), the "Salma" short-"a" candidates and comparisons, and the replaced old `a.mp3`
 * `teacher-review/listening/listening-sheet.csv`: 31-sound teacher sheet
 * `teacher-review/listening/audio/`: 76 MP3 listening clips (1.1 MB), rendered from the approved recordings. Review material only, not used by the app.

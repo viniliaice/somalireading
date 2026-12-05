@@ -32,7 +32,7 @@ Words that appear twice in the recording (buug, roob, miis, dal, soddon) are sav
 
 ## Notes for using these in the app
 
-* **There is no isolated short vowel** (a, e, i, o, u on their own). So this recording does **not** fix the faulty short "a" found in QA. A short "a" would have to be cut out of a syllable such as `ba`, which is a derived sound and needs a teacher's approval, or recorded separately.
+* **There is no isolated short vowel** (a, e, i, o, u on their own). So this recording didn't fix the faulty short "a" found in QA. That was fixed separately on 2026-12-05 with the owner's "Salma" upload (see `../elevenlabs-salma-2026-12-05/`).
 * The consonants are said as **syllables with "a"** (Ba, Ca, Dha…). The app's current consonant sounds also carry a small helper vowel, so these could be compared one-to-one by a teacher.
 * `hamza/` gives real audio for the glottal stop, which the QA glottal-stop proposal needs. The Somali reviewer should still answer `teacher-review/glottal-stop-review.csv` first.
 * `double-consonants/` is useful for teaching that a doubled letter (nn, ll, dd) is held longer, and is never merged into one.

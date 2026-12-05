@@ -29,11 +29,29 @@ export const phonicsRecording:Partial<AudioEntry> = {
  reviewedAt:'2026-12-02',
  reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s only remove silence, stray clicks and mic pops around the speech and adjust fades and level (scripts/process-phonics-audio.py); the speech itself is unchanged. An independent second reviewer is still recommended.'
 };
+// Short "a" replaced on 2026-12-05. The owner's A.m4a held no voiced vowel (breath and clicks only),
+// so the owner supplied an ElevenLabs recording and chose the 4th lone "a" in it
+// (SOURCE_OVERRIDES in scripts/process-phonics-audio.py). It is a synthetic voice, not the owner,
+// and it is about 7 semitones higher than the other recordings, so blended words change voice at
+// the "a". The owner accepted that for now. A Somali teacher's listen is still recommended.
+// The old file is kept in audio-candidates/replaced/.
+export const shortARecording:Partial<AudioEntry> = {
+ status:'APPROVED', reviewStatus:'APPROVED', pronunciationStatus:'APPROVED',
+ speaker:'ElevenLabs synthetic voice "Salma" (AI voice, not a human recording), supplied by the project owner',
+ dialect:'Not verified (synthetic voice); vowel measured as an open Somali short a',
+ license:'ElevenLabs output supplied by the project owner; use under the owner’s ElevenLabs plan terms',
+ consent:'No human speaker; the project owner chose this AI voice for short "a" on 2026-12-05',
+ recordedAt:'2026-12-05',
+ reviewer:'Project owner (GitHub: viniliaice)',
+ reviewedAt:'2026-12-05',
+ reviewEvidence:'In the Arena session the owner was told the old a.mp3 had no vowel, listened to the new candidate and old/new comparisons, was told the voice is higher than the other recordings, and chose "Use it now" on 2026-12-05. Processing only trims, high-passes, fades and sets the level (scripts/process-phonics-audio.py). A Somali teacher review is still recommended.'
+};
 const recordedSounds=[...letters.map(l=>l.grapheme),'aa','ee','ii','oo','uu'];
 const recordedWords=Array.from(new Set([...letters.map(l=>l.word),...pairs.flatMap(p=>[p.short,p.long])]));
+const soundRecording=(g:string)=>g==='a'?shortARecording:phonicsRecording;
 export const recordingAudit:Record<string,Partial<AudioEntry>> = Object.fromEntries([
- ...recordedSounds.map(g=>[`sound:${g}`,phonicsRecording]),
- ...letters.flatMap(l=>['upper','lower'].map(form=>[`name:${l.grapheme}:${form}`,phonicsRecording])),
+ ...recordedSounds.map(g=>[`sound:${g}`,soundRecording(g)]),
+ ...letters.flatMap(l=>['upper','lower'].map(form=>[`name:${l.grapheme}:${form}`,soundRecording(l.grapheme)])),
  ...recordedWords.map(w=>[`word:${w}`,phonicsRecording])
 ]);
 const entry=(id:string,contentId:string,text:string,path:string,kind:AudioEntry['kind']):AudioEntry=>({

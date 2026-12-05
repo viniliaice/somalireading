@@ -101,6 +101,21 @@ describe('the 31 recorded sounds', () => {
     }
   });
 
+  it('short "a" is a real vowel, clearly shorter than "aa", with its own honest audit record', () => {
+    const a = analysis.sounds.find(s => s.grapheme === 'a')!;
+    const aa = analysis.sounds.find(s => s.grapheme === 'aa')!;
+    expect(a.vowelLikeMs).toBeGreaterThanOrEqual(120); // the old breath-only file measured 50 ms
+    expect(a.notes).toEqual([]);
+    expect(aa.activeMs).toBeGreaterThanOrEqual(2 * a.activeMs);
+    const entry = audio.audioById('sound:a')!;
+    expect(audio.isApproved(entry)).toBe(true);
+    expect(entry.speaker).toMatch(/ElevenLabs|synthetic/i);
+    for (const form of ['upper', 'lower']) expect(audio.audioById(`name:a:${form}`)!.speaker).toBe(entry.speaker);
+    // every other recording keeps the owner's record
+    expect(audio.audioById('sound:aa')!.speaker).toMatch(/Project owner/);
+    expect(audio.audioById('word:af')!.speaker).toMatch(/Project owner/);
+  });
+
   it('checks that all 31 files load, and names any that do not', async () => {
     const ok = await engine.checkSoundInventory(fakeFetch as unknown as typeof fetch);
     expect(ok.filter(r => r.ok)).toHaveLength(31);

@@ -5,20 +5,18 @@
   {
    "grapheme": "a",
    "kind": "vowel",
-   "durationMs": 910,
-   "leadSilenceMs": 50,
-   "tailSilenceMs": 40,
-   "activeMs": 820,
-   "peakDb": -1.9,
-   "rmsDb": -27.1,
+   "durationMs": 320,
+   "leadSilenceMs": 20,
+   "tailSilenceMs": 30,
+   "activeMs": 270,
+   "peakDb": -1.5,
+   "rmsDb": -16.1,
    "clippedSamples": 0,
-   "vowelLikeMs": 50,
-   "gainDb": 0.9,
-   "vowelStartMs": 220,
+   "vowelLikeMs": 170,
+   "gainDb": -3.9,
+   "vowelStartMs": 40,
    "blendEndMs": null,
-   "notes": [
-    "hardly any clear vowel sound detected — please listen and consider re-recording"
-   ]
+   "notes": []
   },
   {
    "grapheme": "e",
@@ -458,9 +456,7 @@
    "gainDb": -5.0,
    "vowelStartMs": 60,
    "blendEndMs": null,
-   "notes": [
-    "not clearly longer than 'a' (670 ms vs 820 ms)"
-   ]
+   "notes": []
   },
   {
    "grapheme": "ee",
