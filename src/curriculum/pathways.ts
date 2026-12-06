@@ -14,6 +14,9 @@ export type Pathway = {
   descriptionSo: string;
   descriptionEn: string;
   startStage: string;
+  /** Child-friendly picture and one-line invitation for the paths page. */
+  emoji: string;
+  kidSo: string;
   /** Stage ids the path emphasises (the shared curriculum is never duplicated). */
   focusStages: string[];
 };
@@ -23,19 +26,19 @@ export const pathways: Pathway[] = [
     id: 'A', titleSo: 'Wax ka bilaabay eber', titleEn: 'Starting from zero',
     descriptionSo: 'Ma fahmi karto Af-Soomaali weli. Ka bilow Heerka 0 oo soco dhammaan toddobada heer.',
     descriptionEn: 'You do not understand Somali yet. Start at Stage 0 and move through all seven stages.',
-    startStage: 'stage-0', focusStages: ['stage-0', 'stage-1', 'stage-2', 'stage-3'],
+    startStage: 'stage-0', emoji: '🌱', kidSo: 'Af-Soomaali cusub? Halkan ka bilow.', focusStages: ['stage-0', 'stage-1', 'stage-2', 'stage-3'],
   },
   {
     id: 'B', titleSo: 'Ku hadla Af-Soomaali, akhriska baranaya', titleEn: 'Somali speaker learning to read',
     descriptionSo: 'Af-Soomaali ayaad ku hadashaa guriga, laakiin akhriska iyo qoraalku waa ku adag yihiin. Bilow tijaabada akhriska oo diiradda saar Heerka 1 iyo Heerka 2.',
     descriptionEn: 'You speak Somali at home but reading and writing are hard. Take the reading diagnostic and focus on Stages 1 and 2.',
-    startStage: 'stage-1', focusStages: ['stage-1', 'stage-2', 'stage-4'],
+    startStage: 'stage-1', emoji: '🔤', kidSo: 'Waad ku hadashaa? Xarfaha iyo dhawaaqyada ka bilow.', focusStages: ['stage-1', 'stage-2', 'stage-4'],
   },
   {
     id: 'C', titleSo: 'Horumarinaya Af-Soomaali', titleEn: 'Improving Somali',
     descriptionSo: 'Waxaad akhrisaa oo ku hadashaa Af-Soomaali qaar. Tijaabadu waxay muujin doontaa meelaha aad u baahan tahay.',
     descriptionEn: 'You already read and speak some Somali. The assessment will show where you need work.',
-    startStage: 'stage-2', focusStages: ['stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6'],
+    startStage: 'stage-2', emoji: '🚀', kidSo: 'Waad akhrisaa? Sheekooyin akhri oo kor u kac.', focusStages: ['stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6'],
   },
 ];
 

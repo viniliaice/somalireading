@@ -74,8 +74,9 @@
 .bk-popover h4 { margin: 0 0 2px; font-size: 21px; }
 .bk-popover .bk-en { margin: 8px 0 0; color: var(--bk-blue); font-weight: 700; }
 .bk-popover .bk-note { margin: 6px 0 0; font-size: 13px; color: #55503f; }
-.bk-graphemes { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
-.bk-graphemes span { border: 2px solid var(--bk-ink); border-radius: 7px; padding: 2px 8px; font-weight: 800; background: var(--bk-cream); font-size: 13px; }
+.bk-graphemes { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; justify-content: center; }
+.bk-graphemes .blend { margin: 2px 0; }
+.bk-graphemes > span { border: 2px solid var(--bk-ink); border-radius: 7px; padding: 2px 8px; font-weight: 800; background: var(--bk-cream); font-size: 13px; }
 .bk-popover-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .bk-btn.secondary[aria-pressed="true"] { background: var(--bk-blue); color: #fff; }
 

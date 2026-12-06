@@ -11,7 +11,9 @@ export type AudioEntry = {
 //
 // Stage 1 phonics recordings (65 files) were supplied on 2026-12-02 as phone recordings
 // (audio-masters/*.m4a) and processed into public/audio/{sounds,words}/*.mp3 by
-// scripts/process-phonics-audio.py (silence trim, click-free fades, peak level only).
+// scripts/process-phonics-audio.py (keeps only the spoken part, 80 Hz high-pass
+// against mic pops, click-free fades, peak level). Sound clips are also chained by src/blend.ts
+// to sound out and blend words, so they are trimmed tightly.
 // Letter names reuse the sound recordings (project decision), so name:* entries point at the
 // sound file and inherit its audit record.
 // Approved on 2026-12-02 by the speaker (project owner). If a recording is re-recorded or
@@ -25,13 +27,31 @@ export const phonicsRecording:Partial<AudioEntry> = {
  recordedAt:'2026-12-02',
  reviewer:'Project owner (GitHub: viniliaice) — self-review by the speaker',
  reviewedAt:'2026-12-02',
- reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s change only the silence, fades and level of those recordings (scripts/process-phonics-audio.py). An independent second reviewer is still recommended.'
+ reviewEvidence:'Speaker listened to all 65 recordings and approved the pronunciation on 2026-12-02 (confirmed in the Arena session). The processed MP3s only remove silence, stray clicks and mic pops around the speech and adjust fades and level (scripts/process-phonics-audio.py); the speech itself is unchanged. An independent second reviewer is still recommended.'
+};
+// Short "a" replaced on 2026-12-05. The owner's A.m4a held no voiced vowel (breath and clicks only),
+// so the owner supplied an ElevenLabs recording and chose the 4th lone "a" in it
+// (SOURCE_OVERRIDES in scripts/process-phonics-audio.py). It is a synthetic voice, not the owner,
+// and it is about 7 semitones higher than the other recordings, so blended words change voice at
+// the "a". The owner accepted that for now. A Somali teacher's listen is still recommended.
+// The old file is kept in audio-candidates/replaced/.
+export const shortARecording:Partial<AudioEntry> = {
+ status:'APPROVED', reviewStatus:'APPROVED', pronunciationStatus:'APPROVED',
+ speaker:'ElevenLabs synthetic voice "Salma" (AI voice, not a human recording), supplied by the project owner',
+ dialect:'Not verified (synthetic voice); vowel measured as an open Somali short a',
+ license:'ElevenLabs output supplied by the project owner; use under the owner’s ElevenLabs plan terms',
+ consent:'No human speaker; the project owner chose this AI voice for short "a" on 2026-12-05',
+ recordedAt:'2026-12-05',
+ reviewer:'Project owner (GitHub: viniliaice)',
+ reviewedAt:'2026-12-05',
+ reviewEvidence:'In the Arena session the owner was told the old a.mp3 had no vowel, listened to the new candidate and old/new comparisons, was told the voice is higher than the other recordings, and chose "Use it now" on 2026-12-05. Processing only trims, high-passes, fades and sets the level (scripts/process-phonics-audio.py). A Somali teacher review is still recommended.'
 };
 const recordedSounds=[...letters.map(l=>l.grapheme),'aa','ee','ii','oo','uu'];
 const recordedWords=Array.from(new Set([...letters.map(l=>l.word),...pairs.flatMap(p=>[p.short,p.long])]));
+const soundRecording=(g:string)=>g==='a'?shortARecording:phonicsRecording;
 export const recordingAudit:Record<string,Partial<AudioEntry>> = Object.fromEntries([
- ...recordedSounds.map(g=>[`sound:${g}`,phonicsRecording]),
- ...letters.flatMap(l=>['upper','lower'].map(form=>[`name:${l.grapheme}:${form}`,phonicsRecording])),
+ ...recordedSounds.map(g=>[`sound:${g}`,soundRecording(g)]),
+ ...letters.flatMap(l=>['upper','lower'].map(form=>[`name:${l.grapheme}:${form}`,soundRecording(l.grapheme)])),
  ...recordedWords.map(w=>[`word:${w}`,phonicsRecording])
 ]);
 const entry=(id:string,contentId:string,text:string,path:string,kind:AudioEntry['kind']):AudioEntry=>({
@@ -57,7 +77,10 @@ export async function audioFileAvailable(a:AudioEntry|undefined, fetcher:typeof 
 }
 export type AudioResult='played'|'unapproved'|'missing'|'playback-error';
 let activeAudio:HTMLAudioElement|undefined;
-export function stopAudio(){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=undefined;}}
+const stopListeners=new Set<()=>void>();
+/** Lets other players (e.g. word blending) stop whenever any audio is stopped or replaced. */
+export function onStopAudio(listener:()=>void):()=>void{stopListeners.add(listener);return()=>{stopListeners.delete(listener)}}
+export function stopAudio(){if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=undefined;}for(const listener of Array.from(stopListeners))listener();}
 export async function playVerifiedAudio(a:AudioEntry|undefined):Promise<AudioResult>{
  if(!isApproved(a))return 'unapproved';
  // Start immediately inside the user's gesture (important on mobile browsers).

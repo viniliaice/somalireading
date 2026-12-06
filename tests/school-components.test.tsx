@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { FillBlank, Flashcards, MatchPairs, OrderWords, Spelling, SchoolAudioButton } from '../src/school/activities';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { FillBlank, Flashcards, MatchPairs, OrderWords, ReadAnswer, Spelling, SchoolAudioButton } from '../src/school/activities';
 import { LessonView } from '../src/school/LessonView';
 import { StageView } from '../src/school/StageView';
 import { Dashboard } from '../src/school/Dashboard';
@@ -113,6 +113,71 @@ describe('lesson and stage views', () => {
     expect(screen.getByRole('button', { name: /^Dib u eeg/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^Baro/ }));
     expect(screen.getByText('Erayada cusub')).toBeTruthy();
+  });
+
+  it('LessonView: tapping any Somali word opens its sound-out card; English glosses stay plain', () => {
+    const lesson = lessonById('s0-m2-l1')!;
+    const { container } = render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Baro/ }));
+    const word = container.querySelector<HTMLButtonElement>('.sc-word-card strong .sc-tapword')!;
+    expect(word).toBeTruthy();
+    fireEvent.click(word);
+    const card = screen.getByRole('dialog', { name: 'Dhawaaq erayga' });
+    expect(card.querySelector('h4')!.textContent).toBe(word.textContent!.replace(/[.,!?]/g, '').toLowerCase());
+    expect(card.querySelectorAll('.blend-tile').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Xidh' }));
+    expect(screen.queryByRole('dialog', { name: 'Dhawaaq erayga' })).toBeNull();
+    // A new page closes an open card.
+    fireEvent.click(word.isConnected ? word : container.querySelector<HTMLButtonElement>('.sc-tapword')!);
+    expect(screen.getByRole('dialog', { name: 'Dhawaaq erayga' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /^Xiga/ }));
+    expect(screen.queryByRole('dialog', { name: 'Dhawaaq erayga' })).toBeNull();
+    // Review lines such as "Haa = yes" only make the Somali tappable.
+    fireEvent.click(screen.getByRole('button', { name: 'Dib u eeg' }));
+    const review = Array.from(container.querySelectorAll('.sc-done .sc-goals li'));
+    const english = review.flatMap(li => Array.from(li.querySelectorAll('[lang="en"]')).map(x => x.textContent));
+    const tappable = review.flatMap(li => Array.from(li.querySelectorAll('.sc-tapword')).map(x => x.textContent));
+    expect(tappable.length).toBeGreaterThan(0);
+    for (const e of english) expect(tappable).not.toContain(e);
+  });
+
+  it('LessonView shows one page at a time with Next/Back and no inner scroll box', () => {
+    const lesson = lessonById('s0-m1-l1')!;
+    const { container } = render(<LessonView lesson={lesson} onBack={() => {}} onGrade={grade} onVocab={vocab} onSpeak={speak} />);
+    expect(container.querySelector('.sc-lesson-scroll')).toBeNull();
+    // First page: the welcome page with the lesson goals.
+    expect(screen.getByText('Maanta waxaad baran doontaa:')).toBeTruthy();
+    const bar = screen.getByRole('progressbar');
+    expect(bar.getAttribute('aria-valuenow')).toBe('1');
+    fireEvent.click(screen.getByRole('button', { name: /Aan bilowno/ }));
+    expect(bar.getAttribute('aria-valuenow')).toBe('2');
+    expect(screen.queryByText('Maanta waxaad baran doontaa:')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Bogga hore' }));
+    expect(screen.getByText('Maanta waxaad baran doontaa:')).toBeTruthy();
+    // Jumping to the last step shows the celebration page.
+    fireEvent.click(screen.getByRole('button', { name: 'Dib u eeg' }));
+    expect(screen.getByText(/Hambalyo/)).toBeTruthy();
+  });
+
+  it('ReadAnswer asks one question per screen and grades once at the end', () => {
+    vi.useFakeTimers();
+    try {
+      const lesson = lessonById('s3-m10-l1')!;
+      const ex = lesson.exercises.find(e => e.type === 'read-answer')!;
+      const passage = lesson.passages.find(p => p.id === ex.passageId)!;
+      render(<ReadAnswer exercise={ex} lesson={lesson} onGrade={grade} />);
+      passage.questions.forEach((q, i) => {
+        expect(screen.getByText(`${passage.titleSo} · Su’aal ${i + 1}/${passage.questions.length}`)).toBeTruthy();
+        expect(screen.queryByText(passage.questions[(i + 1) % passage.questions.length].so)).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: q.answer }));
+        act(() => { vi.advanceTimersByTime(400); });
+      });
+      expect(grade).toHaveBeenCalledTimes(1);
+      expect(grade).toHaveBeenLastCalledWith(ex.id, true);
+      expect(screen.getByRole('status').textContent).toContain('Waa sax dhammaan');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('StageView runs the stage assessment and reports per-skill results', () => {

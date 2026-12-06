@@ -1,11 +1,12 @@
 /**
  * School shell — home, pathways, diagnostic, stages, lessons and dashboard.
- * Hash routing: the preserved Stage 1 phonics experience lives at `#/xaraf`.
+ * Hash routing (see `src/learn/routes.ts`); the preserved Stage 1 phonics app lives at `#/xaraf`.
+ * Lessons of migrated stages (Stage 1 today) play in the lesson shell; the rest in LessonView.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Award, BookOpen, Feather, GraduationCap, Home, LogIn, LogOut, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Award, Check, BookOpen, Feather, GraduationCap, Home, LogIn, LogOut, Menu, Sparkles, X } from 'lucide-react';
 import { schoolTotals, stages, lessonById } from '../curriculum/index';
-import { pathways, diagnosticItems, scoreDiagnostic } from '../curriculum/pathways';
+import { pathways, diagnosticItems, scoreDiagnostic, type PathId } from '../curriculum/pathways';
 import {
   addTimeSpent, awardCertificate, emptySchoolProgress, loadSchoolProgress, recordExerciseResult,
   recordSpeakingEvidence, recordVocabularyReview, saveSchoolProgress, SCHOOL_PROGRESS_KEY,
@@ -15,7 +16,7 @@ import type { Lesson } from '../curriculum/types';
 import { Dashboard } from './Dashboard';
 import { LessonView } from './LessonView';
 import { StageView } from './StageView';
-import { primeActivityCache } from './activities';
+import { Emoji, primeActivityCache } from './activities';
 import { books as libraryBooks, bookById } from '../books/index';
 import type { StoryBook } from '../books/types';
 import { loadBooksProgress, saveBooksProgress, type BooksProgress } from '../books/progress';
@@ -23,41 +24,22 @@ import { useAuth } from '../auth/AuthContext';
 import { Bookshelf } from '../books/Bookshelf';
 import { BookReader } from '../books/BookReader';
 import { BookImage } from '../books/BookImage';
+import { parseRoute, routeToPath, type Route } from '../learn/routes';
+import { stageIdOf, stageKey } from '../learn/stages';
+import { isMigratedStage, learnLessonById } from '../learn/content/index';
+import { LessonShell } from '../learn/shell/LessonShell';
 import './school.css';
 import '../books/books.css';
 
-type Route =
-  | { name: 'home' }
-  | { name: 'paths' }
-  | { name: 'diagnostic' }
-  | { name: 'stage'; stageId: string }
-  | { name: 'lesson'; lessonId: string }
-  | { name: 'dashboard' }
-  | { name: 'books' }
-  | { name: 'book'; bookId: string };
-
-function parseHash(): Route {
-  const h = window.location.hash.replace(/^#\/?/, '');
-  const [head, id] = h.split('/');
-  if (head === 'stage' && id) return { name: 'stage', stageId: id };
-  if (head === 'lesson' && id) return { name: 'lesson', lessonId: id };
-  if (head === 'book' && id) return { name: 'book', bookId: id };
-  if (head === 'dashboard') return { name: 'dashboard' };
-  if (head === 'paths') return { name: 'paths' };
-  if (head === 'diagnostic') return { name: 'diagnostic' };
-  if (head === 'books') return { name: 'books' };
-  return { name: 'home' };
-}
-
 export function SchoolApp() {
-  const [route, setRoute] = useState<Route>(parseHash);
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
   const [progress, setProgress] = useState<SchoolProgress>(loadSchoolProgress);
   const [bookProgress, setBookProgress] = useState<BooksProgress>(loadBooksProgress);
   const [navOpen, setNavOpen] = useState(false);
   const { user, loading: authLoading, signOut } = useAuth();
 
   useEffect(() => {
-    const handler = () => setRoute(parseHash());
+    const handler = () => setRoute(parseRoute(window.location.hash));
     window.addEventListener('hashchange', handler);
     return () => window.removeEventListener('hashchange', handler);
   }, []);
@@ -70,10 +52,12 @@ export function SchoolApp() {
   }, [bookProgress]);
   useEffect(() => {
     primeActivityCache(stages.flatMap(st => st.modules.flatMap(m => m.lessons)));
+    // Development only: print curriculum problems (errors also fail the test suite).
+    if (import.meta.env.DEV) void import('../learn/validate').then(m => m.reportCurriculumIssues());
   }, []);
 
   const navigate = useCallback((r: Route) => {
-    const hash = r.name === 'home' ? '#/dugsi' : r.name === 'stage' ? `#/stage/${r.stageId}` : r.name === 'lesson' ? `#/lesson/${r.lessonId}` : r.name === 'book' ? `#/book/${r.bookId}` : r.name === 'dashboard' ? '#/dashboard' : `#/${r.name}`;
+    const hash = routeToPath(r);
     if (window.location.hash !== hash) window.location.hash = hash;
     else setRoute(r);
     setNavOpen(false);
@@ -84,9 +68,15 @@ export function SchoolApp() {
     window.location.hash = route.startsWith('#') ? route : `#${route}`;
   }, []);
 
+  const openStage = useCallback((id: string) => {
+    const stage = stageIdOf(id);
+    navigate(stage === undefined ? { name: 'home' } : { name: 'stage', stage });
+  }, [navigate]);
+
   const update = useCallback((p: SchoolProgress) => setProgress(p), []);
   const lesson = route.name === 'lesson' ? lessonById(route.lessonId) : undefined;
-  const stage = route.name === 'stage' ? stages.find(s => s.id === route.stageId) : undefined;
+  const shellLesson = route.name === 'lesson' && isMigratedStage(route.stage) ? learnLessonById(route.lessonId) : undefined;
+  const stage = route.name === 'stage' ? stages.find(s => s.id === stageKey(route.stage)) : undefined;
   const totals = useMemo(() => schoolTotals(), []);
 
   const onGrade = useCallback((exerciseId: string, correct: boolean) => {
@@ -109,7 +99,10 @@ export function SchoolApp() {
     });
   }, [route]);
 
-  const openLesson = useCallback((l: Lesson) => navigate({ name: 'lesson', lessonId: l.id }), [navigate]);
+  const openLesson = useCallback((l: Lesson) => {
+    const stage = stageIdOf(l.stageId);
+    if (stage !== undefined) navigate({ name: 'lesson', stage, lessonId: l.id });
+  }, [navigate]);
   const activeBook = route.name === 'book' ? bookById(route.bookId) : undefined;
 
   // The book reader is distraction-free: it renders full-screen without the school chrome.
@@ -126,7 +119,7 @@ export function SchoolApp() {
   }
 
   return (
-    <div className={route.name === 'lesson' ? 'sc-app fit' : 'sc-app'}>
+    <div className={route.name === 'lesson' ? 'sc-app in-lesson' : 'sc-app'}>
       <div className="sc-shell">
         <aside className={`sc-side ${navOpen ? 'open' : ''}`}>
           <div className="sc-brand">
@@ -171,7 +164,7 @@ export function SchoolApp() {
               progress={progress}
               totals={totals}
               books={libraryBooks}
-              onOpenStage={id => navigate({ name: 'stage', stageId: id })}
+              onOpenStage={openStage}
               onOpenPaths={() => navigate({ name: 'paths' })}
               onOpenDashboard={() => navigate({ name: 'dashboard' })}
               onOpenBooks={() => navigate({ name: 'books' })}
@@ -188,18 +181,27 @@ export function SchoolApp() {
             />
           )}
           {route.name === 'paths' && (
-            <PathsPage progress={progress} onProgress={update} onOpenDiagnostic={() => navigate({ name: 'diagnostic' })} onOpenStage={id => navigate({ name: 'stage', stageId: id })} />
+            <PathsPage progress={progress} onProgress={update} onOpenDiagnostic={() => navigate({ name: 'diagnostic' })} onOpenStage={openStage} />
           )}
           {route.name === 'diagnostic' && (
-            <DiagnosticPage progress={progress} onProgress={update} onOpenStage={id => navigate({ name: 'stage', stageId: id })} />
+            <DiagnosticPage progress={progress} onProgress={update} onOpenStage={openStage} />
           )}
           {route.name === 'stage' && stage && (
             <StageView stage={stage} progress={progress} onBack={() => navigate({ name: 'home' })} onOpenLesson={openLesson} onProgress={update} />
           )}
-          {route.name === 'lesson' && lesson && (
+          {route.name === 'lesson' && shellLesson && (
+            <LessonShell
+              lesson={shellLesson}
+              onExit={() => navigate({ name: 'stage', stage: route.stage })}
+              onGrade={onGrade}
+              onVocab={onVocab}
+              onLegacyOpen={openLegacy}
+            />
+          )}
+          {route.name === 'lesson' && lesson && !shellLesson && (
             <LessonView
               lesson={lesson}
-              onBack={() => navigate({ name: 'stage', stageId: lesson.stageId })}
+              onBack={() => openStage(lesson.stageId)}
               onGrade={onGrade}
               onVocab={onVocab}
               onSpeak={onSpeak}
@@ -207,7 +209,7 @@ export function SchoolApp() {
             />
           )}
           {route.name === 'dashboard' && (
-            <Dashboard progress={progress} onOpenStage={id => navigate({ name: 'stage', stageId: id })} />
+            <Dashboard progress={progress} onOpenStage={openStage} />
           )}
           <footer className="sc-footer-note">
             Baro Af-Soomaali — Dhagaysi, Hadal, Akhris iyo Qoris · wax kasta waa dib-u-eegis macallin u baahan · horumarku wuxuu ku kaydsan yahay biraawsarkan ({SCHOOL_PROGRESS_KEY}).
@@ -303,31 +305,43 @@ function PathsPage({ progress, onProgress, onOpenDiagnostic, onOpenStage }: {
   onOpenDiagnostic: () => void;
   onOpenStage: (id: string) => void;
 }) {
+  const start = (id: PathId, stageId: string) => {
+    onProgress({ ...progress, path: id });
+    onOpenStage(stageId);
+  };
   return (
-    <div>
-      <p className="sc-eyebrow">JIDKA WAXBARASHADA</p>
-      <h1 className="sc-h1">Hal marxalad, saddex bilow</h1>
-      <p className="sc-lead">Ilmo guriga ku hadla Af-Soomaali laakiin aan akhrin karin ma bilaabo “hello” bilood. Waxaa jira wado koowaad oo loo qaado akhriska, iyo tijaabo kooban oo muujinaysa meesha aad ka bilaabayso.</p>
-      <div className="sc-grid-wide">
-        {pathways.map(p => (
-          <div key={p.id} className={`sc-stage-card`} style={{ cursor: 'default' }}>
-            <span className="sc-pill">{p.titleEn}</span>
-            <strong>Jidka {p.id} — {p.titleSo}</strong>
-            <span className="sc-note">{p.descriptionSo}</span>
-            <div className="sc-audio-row">
-              <button className={`sc-btn small ${progress.path === p.id ? '' : 'secondary'}`} onClick={() => onProgress({ ...progress, path: p.id })}>
-                {progress.path === p.id ? 'Waa la doortay ✓' : `Dooro jidka ${p.id}`}
-              </button>
-              <button className="sc-btn ghost small" onClick={() => onOpenStage(p.startStage)}>Ka bilow {p.startStage.replace('stage-', 'heerka ')}</button>
-            </div>
-          </div>
-        ))}
+    <div className="sc-paths">
+      <div className="sc-paths-hero">
+        <Emoji symbol="🧭" size={64} />
+        <h1 className="sc-kid-title">Xaggee ka bilaabaysaa?</h1>
+        <p className="sc-kid-meaning">Dooro midka kugu habboon. Waxaad beddeli kartaa mar kasta.</p>
       </div>
-      <div className="sc-card">
-        <h3 className="sc-h3">Tijaabada bilowga (diagnostic)</h3>
-        <p className="sc-note">10 su’aalood oo akhris iyo naxwe ah ayaa ku hagaya heerka saxda ah. {progress.diagnostic ? `Natiijadaada: ${progress.diagnostic.score}/${progress.diagnostic.total} → ${progress.diagnostic.recommendedStage}.` : ''}</p>
-        <button className="sc-btn" onClick={onOpenDiagnostic}>Qaad tijaabada <ArrowRight size={15} /></button>
+      <div className="sc-path-list">
+        {pathways.map((p, i) => {
+          const chosen = progress.path === p.id;
+          return (
+            <button key={p.id} type="button" className={`sc-path-card c${i} ${chosen ? 'chosen' : ''}`} onClick={() => start(p.id, p.startStage)}>
+              <span className="sc-path-pic"><Emoji symbol={p.emoji} size={52} /></span>
+              <span className="sc-path-text">
+                <strong>{p.titleSo}</strong>
+                <span>{p.kidSo}</span>
+                <span className="sc-path-en" lang="en">{p.titleEn}</span>
+              </span>
+              <span className="sc-path-go" aria-hidden="true">{chosen ? <Check size={24} /> : <ArrowRight size={24} />}</span>
+              {chosen && <span className="sc-path-chosen">Jidkaaga</span>}
+            </button>
+          );
+        })}
       </div>
+      <button type="button" className="sc-path-quiz" onClick={onOpenDiagnostic}>
+        <Emoji symbol="🤔" size={40} />
+        <span>
+          <strong>Ma hubtid?</strong>
+          <span>Ka jawaab 10 su’aalood oo yar, annagaa kuu sheegaynaa meesha aad ka bilaabayso.</span>
+          {progress.diagnostic && <span className="sc-path-en">Natiijadaada: {progress.diagnostic.score}/{progress.diagnostic.total} → {progress.diagnostic.recommendedStage.replace('stage-', 'Heerka ')}</span>}
+        </span>
+        <ArrowRight size={22} aria-hidden="true" />
+      </button>
     </div>
   );
 }

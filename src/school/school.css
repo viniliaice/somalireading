@@ -112,24 +112,160 @@
   .sc-lib-head .sc-btn { width: 100%; justify-content: center; }
 }
 
-/* ── Fit-to-viewport lesson shell — the body never scrolls; the step area
-   absorbs any overflow internally so every screen just fits. ─────────── */
-.sc-app.fit, .sc-app.fit .sc-shell { height: 100vh; height: 100dvh; overflow: hidden; }
-.sc-app.fit .sc-side { position: static; height: auto; max-height: 100%; overflow-y: auto; flex-shrink: 0; }
-.sc-app.fit .sc-main { display: flex; flex-direction: column; min-height: 0; height: 100%; overflow: hidden; padding: 0 26px; }
-.sc-app.fit .sc-footer-note { flex-shrink: 0; margin: 0; padding: 5px 0 max(5px, env(safe-area-inset-bottom)); font-size: 11px; text-align: center; }
-.sc-lesson { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; max-width: 1060px; margin: 0 auto; padding: 12px 4px 0; }
-.sc-lesson-head { flex-shrink: 0; }
-.sc-lesson-head .sc-h1 { margin: 2px 0 3px; font-size: clamp(20px, 2.2vw + 1vh, 30px); }
-.sc-lesson-head .sc-lead { margin: 4px 0 6px; font-size: clamp(12.5px, 1.2vw + 0.7vh, 15.5px); }
-.sc-lesson-head .sc-back { margin-bottom: 2px; }
-.sc-lesson-head .sc-stepbar { margin: 8px 0 6px; }
-.sc-lesson-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 4px 12px; }
-.sc-lesson-scroll .sc-h2 { margin: 8px 0 6px; font-size: clamp(17px, 1.8vw + 0.8vh, 22px); }
-.sc-lesson-scroll .sc-card { padding: 12px 15px; margin: 8px 0; border-radius: 14px; }
-.sc-lesson-scroll .sc-passage { font-size: clamp(14.5px, 1.2vw + 0.8vh, 16.5px); padding: 13px; }
-.sc-lesson-foot { flex-shrink: 0; display: flex; justify-content: flex-end; padding: 8px 4px 10px; border-top: 1.5px solid #f0e3cd; background: #fbfaf6; }
-@media (max-width: 700px) {
-  .sc-app.fit .sc-side { max-height: 38dvh; }
-  .sc-app.fit .sc-main { padding: 0 14px; }
+/* ── Lesson wizard — full screen, one small page at a time, nothing scrolls ──
+   The school header/menu are hidden during a lesson (the ✕ button exits). The lesson is
+   exactly one screen tall: top bar, page, Back/Next. Pages that would be too tall are
+   split in LessonView or shrunk to fit by useFitToArea. */
+.sc-app.in-lesson, .sc-app.in-lesson .sc-shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; overscroll-behavior: none; }
+.sc-app.in-lesson .sc-side { display: none; }
+.sc-app.in-lesson .sc-main { flex: 1; display: flex; flex-direction: column; min-height: 0; height: 100%; max-width: none; padding: 0 14px; }
+.sc-app.in-lesson .sc-main > .sc-footer-note { display: none; }
+.sc-wizard { flex: 1; min-height: 0; width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; }
+.sc-wizard-top { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: max(10px, env(safe-area-inset-top)) 0 4px; }
+.sc-close { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #ecdcc0; background: #fff; color: #6b5636; display: grid; place-items: center; cursor: pointer; }
+.sc-close:hover { border-color: #f6b93b; }
+.sc-wizard-bar { flex: 1; height: 16px; background: #f1e7d5; border-radius: 999px; overflow: hidden; }
+.sc-wizard-bar > div { height: 100%; background: linear-gradient(90deg, #7cc47f, #4fae63); border-radius: 999px; transition: width .35s ease; }
+.sc-wizard-count { font-weight: 800; font-size: 14px; color: #6b5636; min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+.sc-wizard-title { flex-shrink: 0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px; line-height: 1.2; margin: 4px 0 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-stepmap { flex-shrink: 0; display: flex; justify-content: center; flex-wrap: nowrap; gap: 5px; margin: 4px 0 8px; }
+.sc-stepmap button { flex-shrink: 0; height: 34px; min-width: 34px; border-radius: 999px; border: 2px solid #ecdcc0; background: #fff; color: #8a6d45; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+.sc-stepmap button.done { background: #e2f0e4; border-color: #b9d8b4; color: #2f6b3c; }
+.sc-stepmap button.active { background: #f6b93b; border-color: #f6b93b; color: #283d37; padding: 0 12px; }
+@media (max-width: 380px) { .sc-stepmap button.active span { display: none; } .sc-stepmap button.active { padding: 0 10px; } }
+.sc-page-area { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.sc-page { margin: auto 0; padding: 2px 0 4px; animation: sc-page-in .28s ease; }
+@keyframes sc-page-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-page, .sc-kid-option.right, .sc-kid-option.wrong { animation: none !important; } }
+.sc-page .sc-card { border-radius: 22px; border-width: 3px; padding: 16px; margin: 0; }
+.sc-page .sc-card .sc-h3:first-child, .sc-page .sc-card > .sc-eyebrow:first-child { margin-top: 0; }
+.sc-page .sc-passage { font-size: 17px; line-height: 1.7; padding: 14px; }
+.sc-wizard-nav { flex-shrink: 0; display: flex; gap: 12px; align-items: center; padding: 8px 0 max(12px, env(safe-area-inset-bottom)); }
+.sc-nav-back { flex-shrink: 0; width: 58px; height: 58px; border-radius: 20px; border: 3px solid #ecdcc0; background: #fff; color: #6b5636; display: grid; place-items: center; cursor: pointer; }
+.sc-nav-next { flex: 1; height: 58px; border: 0; border-radius: 20px; background: #4fae63; color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 21px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 5px 0 #3a8a4b; transition: transform .08s ease, box-shadow .08s ease; }
+.sc-nav-next:active { transform: translateY(4px); box-shadow: 0 1px 0 #3a8a4b; }
+.sc-nav-back:active { transform: translateY(2px); }
+.sc-btn.big { padding: 15px 26px; font-size: 17px; }
+@media (max-height: 700px) {
+  .sc-wizard-title { font-size: 17px; margin: 2px 0 0; }
+  .sc-stepmap { margin: 3px 0 6px; }
+  .sc-stepmap button { height: 32px; min-width: 32px; }
+  .sc-nav-back, .sc-nav-next { height: 52px; }
+  .sc-nav-next { font-size: 19px; }
 }
+
+/* Kid cards: intro, letters, games, celebration */
+.sc-kid-card { background: #fff; border: 3px solid #efe3cf; border-radius: 26px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 4px 0 rgba(176,121,60,.10); }
+.sc-kid-ask { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 20px; margin: 0; line-height: 1.3; }
+.sc-kid-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; margin: 0; }
+.sc-kid-word { font-family: 'Nunito', sans-serif; font-size: 34px; font-weight: 800; margin: 0; letter-spacing: .5px; }
+.sc-kid-word strong { color: #e0731b; }
+.sc-kid-meaning { color: #6d7d75; font-size: 15px; margin: 0; }
+.sc-intro-pic, .sc-done-pic { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6dc, #ffe2a6); display: grid; place-items: center; }
+.sc-done-pic { animation: sc-pop .6s ease; }
+@keyframes sc-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.sc-goals { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; text-align: left; }
+.sc-goals li { background: #fff9ec; border-radius: 14px; padding: 11px 14px; font-size: 16.5px; line-height: 1.4; }
+.sc-done-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: 100%; max-width: 360px; }
+.sc-done-actions .sc-btn { justify-content: center; }
+.sc-done .sc-footer-note { font-size: 11.5px; }
+.sc-big-letter { border: 0; border-radius: 28px; background: linear-gradient(160deg, #ffd36b, #f6a93b); color: #283d37; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 92px; line-height: 1; padding: 16px 30px; display: inline-flex; gap: 14px; align-items: baseline; cursor: pointer; box-shadow: 0 6px 0 #d48a24; }
+.sc-big-letter .lower { font-size: 64px; opacity: .75; }
+.sc-big-letter:active { transform: translateY(4px); box-shadow: 0 2px 0 #d48a24; }
+.sc-letter-word { display: flex; align-items: center; gap: 16px; justify-content: center; }
+.sc-letter-word > div { text-align: left; }
+.sc-picture { border: 3px solid #f0e3cd; background: #fffaf0; border-radius: 24px; padding: 10px; cursor: pointer; display: grid; place-items: center; }
+.sc-picture:hover { border-color: #f6b93b; }
+.sc-kid-picture { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sc-hear { border: 2px solid #cfe3d2; background: #eef7ef; color: #2f6b3c; border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.sc-hear.small { padding: 0; width: 46px; height: 46px; justify-content: center; flex-shrink: 0; }
+.sc-kid-options { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+.sc-kid-options.letters { flex-direction: row; justify-content: center; }
+.sc-kid-option-wrap { display: flex; gap: 8px; align-items: center; flex: 1; }
+.sc-kid-option { flex: 1; min-height: 62px; border: 3px solid #e6d5b8; background: #fff; border-radius: 20px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 24px; color: #283d37; cursor: pointer; box-shadow: 0 4px 0 #e6d5b8; padding: 8px 12px; }
+.sc-kid-options.letters .sc-kid-option { font-size: 32px; min-height: 84px; }
+.sc-kid-option:hover:not(:disabled) { border-color: #f6b93b; }
+.sc-kid-option:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #e6d5b8; }
+.sc-kid-option.right { background: #dff3e1; border-color: #4fae63; box-shadow: 0 4px 0 #4fae63; color: #1f5a2e; animation: sc-pop .4s ease; }
+.sc-kid-option.wrong { background: #fdecea; border-color: #f1b3a8; box-shadow: none; color: #a4503d; opacity: .7; animation: sc-shake .35s ease; }
+.sc-kid-option:disabled { cursor: default; }
+@keyframes sc-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+.sc-kid-feedback { min-height: 30px; margin: 0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px; }
+.sc-kid-feedback.right { color: #2f7d43; }
+.sc-kid-feedback.wrong { color: #c0602f; }
+.sc-build-slots, .sc-build-bank { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.sc-build-slot { min-width: 54px; height: 64px; border: 3px dashed #e0c99f; border-radius: 16px; background: #fffaf0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 28px; color: #283d37; padding: 0 8px; }
+.sc-build-slot.filled { border-style: solid; background: #fff3d6; cursor: pointer; }
+.sc-build-slot.right { background: #dff3e1; border-color: #4fae63; }
+.sc-build-slot.wrong { background: #fdecea; border-color: #f1b3a8; }
+.sc-build-tile { min-width: 58px; height: 64px; border: 0; border-radius: 16px; background: #7cc0e8; color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 28px; padding: 0 10px; box-shadow: 0 5px 0 #4f97c2; cursor: pointer; }
+.sc-build-tile:disabled { opacity: .25; box-shadow: none; cursor: default; }
+.sc-vowel-pair { display: flex; align-items: center; gap: 14px; font-size: 28px; color: #b0793c; }
+.sc-vowel { min-width: 76px; height: 76px; border: 0; border-radius: 22px; background: #ffd36b; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 40px; color: #283d37; cursor: pointer; box-shadow: 0 5px 0 #d48a24; padding: 0 12px; }
+.sc-vowel.long { background: #9fd8a8; box-shadow: 0 5px 0 #4fae63; }
+.sc-pair-words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.sc-pair-word { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fffaf0; border-radius: 18px; padding: 10px 4px; min-width: 0; }
+.sc-word-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sc-word-card { border: 3px solid #f0e3cd; border-radius: 20px; padding: 18px 8px 14px; background: #fffdf8; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.sc-word-card strong { font-family: 'Nunito', sans-serif; font-size: 28px; line-height: 1.15; margin-top: 4px; }
+.sc-word-en { color: #8a5c22; font-size: 16px; }
+@media (max-width: 420px) {
+  .sc-big-letter { font-size: 76px; padding: 14px 24px; }
+  .sc-big-letter .lower { font-size: 52px; }
+  .sc-kid-word { font-size: 28px; }
+  .sc-kid-card { padding: 18px 12px; }
+  .sc-pair-words { grid-template-columns: 1fr; }
+  .sc-kid-options.letters .sc-kid-option { font-size: 28px; min-height: 76px; }
+}
+
+/* ── Paths page — big friendly choices ── */
+.sc-paths { max-width: 720px; margin: 0 auto; }
+.sc-paths-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 6px 0 18px; }
+.sc-path-list { display: flex; flex-direction: column; gap: 14px; }
+.sc-path-card { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font: inherit; color: #283d37; border: 3px solid transparent; border-radius: 26px; padding: 16px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.08); transition: transform .1s ease; }
+.sc-path-card:active { transform: translateY(3px); }
+.sc-path-card.c0 { background: #e6f4e2; }
+.sc-path-card.c1 { background: #fff1cf; }
+.sc-path-card.c2 { background: #e3eefa; }
+.sc-path-card.chosen { border-color: #4fae63; }
+.sc-path-card:hover, .sc-path-card:focus-visible { border-color: #f6b93b; }
+.sc-path-pic { flex-shrink: 0; width: 76px; height: 76px; border-radius: 22px; background: #fff; display: grid; place-items: center; }
+.sc-path-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sc-path-text strong { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 19px; line-height: 1.2; }
+.sc-path-text > span { font-size: 15.5px; line-height: 1.4; color: #3f524a; }
+.sc-path-en { font-size: 12.5px !important; color: #7b8a83 !important; }
+.sc-path-go { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: #2f6b3c; }
+.sc-path-chosen { position: absolute; top: -11px; right: 18px; background: #4fae63; color: #fff; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 3px 11px; }
+.sc-path-quiz { margin-top: 18px; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: #283d37; background: #fff; border: 3px dashed #e0c99f; border-radius: 24px; padding: 16px; cursor: pointer; }
+.sc-path-quiz:hover { border-color: #f6b93b; }
+.sc-path-quiz > span { flex: 1; display: flex; flex-direction: column; gap: 3px; font-size: 15px; line-height: 1.4; }
+.sc-path-quiz strong { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; }
+
+/* ── Stage lesson cards — picture, number and one big start cue ── */
+.sc-lesson-card { flex-direction: row !important; align-items: center; gap: 14px !important; }
+.sc-lesson-card .sc-lesson-pic { flex-shrink: 0; width: 64px; height: 64px; border-radius: 20px; background: #fff6dc; display: grid; place-items: center; position: relative; }
+.sc-lesson-card .sc-lesson-num { position: absolute; top: -6px; left: -6px; width: 24px; height: 24px; border-radius: 50%; background: #283d37; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.sc-lesson-card .sc-lesson-body { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sc-lesson-card .sc-lesson-body strong { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; }
+.sc-lesson-card .sc-lesson-play { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: #4fae63; color: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 #3a8a4b; }
+.sc-lesson-card.done .sc-lesson-play { background: #f6b93b; box-shadow: 0 3px 0 #d48a24; color: #283d37; }
+@media (max-width: 420px) {
+  .sc-build-slots, .sc-build-bank { gap: 6px; }
+  .sc-build-slot { min-width: 42px; height: 56px; font-size: 24px; padding: 0 5px; border-radius: 13px; }
+  .sc-build-tile { min-width: 46px; height: 56px; font-size: 24px; padding: 0 7px; border-radius: 13px; }
+}
+.sc-question-text { font-size: 17px; line-height: 1.45; margin: 4px 0 10px; }
+.sc-answer-options { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+.sc-answer-options .sc-chip { justify-content: center; min-height: 50px; font-size: 16.5px; font-weight: 700; border-radius: 16px; }
+.sc-answer-list { list-style: none; padding: 0; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+.sc-answer-list li { background: #f4f8f2; border-radius: 12px; padding: 8px 10px; }
+.sc-answer-list li.no { background: #fdf1dc; }
+
+/* Reading ladder (phonics-read) */
+.sc-read-card .sc-pill { align-self: center; }
+.sc-read-word { font: 900 clamp(40px, 12vw, 64px)/1.1 'Nunito', sans-serif; color: #2f5d3d; margin: 10px 0 16px; letter-spacing: .02em; }
+.sc-read-self { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.sc-read-self p { width: 100%; margin: 0; font-weight: 800; text-align: center; }
+/* Tap-a-word in lessons: the book word style, but lighter so pages stay calm. */
+.sc-tapword { padding: 0 1px; text-decoration-color: rgba(36, 86, 184, 0.35); text-align: inherit; }
+.sc-word-pop { bottom: 96px; }
