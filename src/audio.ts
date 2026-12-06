@@ -1,4 +1,5 @@
 import {letters, pairs} from './curriculum';
+import {ttsWordAudit} from './recordings/tts-words';
 
 export type RecordingStatus = 'NOT_RECORDED' | 'RECORDED' | 'AWAITING_REVIEW' | 'APPROVED' | 'REJECTED';
 export type AudioEntry = {
@@ -55,7 +56,7 @@ export const recordingAudit:Record<string,Partial<AudioEntry>> = Object.fromEntr
  ...recordedWords.map(w=>[`word:${w}`,phonicsRecording])
 ]);
 const entry=(id:string,contentId:string,text:string,path:string,kind:AudioEntry['kind']):AudioEntry=>({
- id,contentId,text,path,kind,status:'NOT_RECORDED',reviewStatus:'NOT_RECORDED',pronunciationStatus:'NOT_RECORDED',speaker:'',dialect:'',license:'',consent:'',recordedAt:'',reviewer:'',reviewedAt:'',reviewEvidence:'',...recordingAudit[id]
+ id,contentId,text,path,kind,status:'NOT_RECORDED',reviewStatus:'NOT_RECORDED',pronunciationStatus:'NOT_RECORDED',speaker:'',dialect:'',license:'',consent:'',recordedAt:'',reviewer:'',reviewedAt:'',reviewEvidence:'',...(recordingAudit[id]??ttsWordAudit(id))
 });
 const longVowels=['aa','ee','ii','oo','uu'];
 const comparisonWords=Array.from(new Set(pairs.flatMap(p=>[p.short,p.long])));
@@ -64,7 +65,9 @@ export const audioManifest:AudioEntry[]=[
  ...longVowels.map(v=>entry(`sound:${v}`,v,v,`/audio/sounds/${v}.mp3`,'sound')),
  ...letters.flatMap(l=>['upper','lower'].map(form=>entry(`name:${l.grapheme}:${form}`,l.grapheme,form==='upper'?l.upper:l.lower,l.soundAudio,'letter-name'))),
  ...letters.map(l=>entry(`word:${l.word}`,l.word,l.word,l.wordAudio,'word')),
- ...comparisonWords.filter(w=>!letters.some(l=>l.word===w)).map(w=>entry(`word:${w}`,w,w,`/audio/words/${w}.mp3`,'word'))
+ ...comparisonWords.filter(w=>!letters.some(l=>l.word===w)).map(w=>entry(`word:${w}`,w,w,`/audio/words/${w}.mp3`,'word')),
+ // Whole-word clip for sounding out "haddii" (Stage 1), cut from the AI-voice word file; locked until reviewed.
+ entry('word:haddii','haddii','haddii','/audio/words/haddii.mp3','word')
 ];
 export const audioById=(id:string)=>audioManifest.find(a=>a.id===id);
 export const audioByPath=(path:string)=>audioManifest.find(a=>a.path===path);

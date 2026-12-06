@@ -1,0 +1,5170 @@
+[
+{
+"n": 1,
+"group": 1,
+"text": "haddii",
+"used": "Heerka 1 (phonics)",
+"ids": [
+"phonics:haddii",
+"word:s1-haddii",
+"word:s4-haddii-2"
+],
+"src": "/audio/words/haddii.mp3",
+"start": 137.37,
+"end": 137.755,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 2,
+"group": 1,
+"text": "Dhagayso",
+"used": "Heerka 0",
+"ids": [
+"word:s0-dhagayso"
+],
+"src": "/audio/school/words/s0-dhagayso.mp3",
+"start": 138.48,
+"end": 138.96,
+"dur": 0.48,
+"flags": []
+},
+{
+"n": 3,
+"group": 1,
+"text": "Cod",
+"used": "Heerka 0",
+"ids": [
+"word:s0-cod"
+],
+"src": "/audio/school/words/s0-cod.mp3",
+"start": 139.86,
+"end": 140.045,
+"dur": 0.18,
+"flags": []
+},
+{
+"n": 4,
+"group": 1,
+"text": "Dhawaaq",
+"used": "Heerka 0",
+"ids": [
+"word:s0-dhawaaq"
+],
+"src": "/audio/school/words/s0-dhawaaq.mp3",
+"start": 140.805,
+"end": 141.29,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 5,
+"group": 1,
+"text": "Qoraal",
+"used": "Heerka 0",
+"ids": [
+"word:s0-qoraal"
+],
+"src": "/audio/school/words/s0-qoraal.mp3",
+"start": 142.15,
+"end": 142.5,
+"dur": 0.35,
+"flags": []
+},
+{
+"n": 6,
+"group": 1,
+"text": "Hadal",
+"used": "Heerka 0",
+"ids": [
+"word:s0-hadal"
+],
+"src": "/audio/school/words/s0-hadal.mp3",
+"start": 143.29,
+"end": 143.655,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 7,
+"group": 1,
+"text": "Su’aal",
+"used": "Heerka 0",
+"ids": [
+"word:s0-su-aal"
+],
+"src": "/audio/school/words/s0-su-aal.mp3",
+"start": 144.47,
+"end": 144.925,
+"dur": 0.45,
+"flags": []
+},
+{
+"n": 8,
+"group": 1,
+"text": "Jawaab",
+"used": "Heerka 0",
+"ids": [
+"word:s0-jawaab"
+],
+"src": "/audio/school/words/s0-jawaab.mp3",
+"start": 145.82,
+"end": 146.28,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 9,
+"group": 1,
+"text": "As-salaamu calaykum",
+"used": "Heerka 0",
+"ids": [
+"word:s0-salaam"
+],
+"src": "/audio/school/words/s0-salaam.mp3",
+"start": 147.27,
+"end": 148.315,
+"dur": 1.04,
+"flags": []
+},
+{
+"n": 10,
+"group": 1,
+"text": "Wa calaykumu salaam",
+"used": "Heerka 0",
+"ids": [
+"word:s0-wa-calaykum"
+],
+"src": "/audio/school/words/s0-wa-calaykum.mp3",
+"start": 148.96,
+"end": 150.045,
+"dur": 1.08,
+"flags": []
+},
+{
+"n": 11,
+"group": 2,
+"text": "Subax wanaagsan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-subax"
+],
+"src": "/audio/school/words/s0-subax.mp3",
+"start": 156.245,
+"end": 157.32,
+"dur": 1.08,
+"flags": []
+},
+{
+"n": 12,
+"group": 2,
+"text": "Galab wanaagsan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-galab"
+],
+"src": "/audio/school/words/s0-galab.mp3",
+"start": 158.685,
+"end": 159.77,
+"dur": 1.09,
+"flags": []
+},
+{
+"n": 13,
+"group": 2,
+"text": "Habeen wanaagsan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-habeen"
+],
+"src": "/audio/school/words/s0-habeen.mp3",
+"start": 161.24,
+"end": 162.375,
+"dur": 1.13,
+"flags": []
+},
+{
+"n": 14,
+"group": 2,
+"text": "Iska warran?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-iskawarran"
+],
+"src": "/audio/school/words/s0-iskawarran.mp3",
+"start": 163.665,
+"end": 164.35,
+"dur": 0.69,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 15,
+"group": 2,
+"text": "Waan fiicanahay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-fiicanahay"
+],
+"src": "/audio/school/words/s0-fiicanahay.mp3",
+"start": 166.13,
+"end": 167.095,
+"dur": 0.96,
+"flags": []
+},
+{
+"n": 16,
+"group": 2,
+"text": "Mahadsanid",
+"used": "Heerka 0",
+"ids": [
+"word:s0-mahadsanid",
+"book:b01:word:b01-mahadsanid"
+],
+"src": "/audio/school/words/s0-mahadsanid.mp3",
+"start": 168.485,
+"end": 169.14,
+"dur": 0.65,
+"flags": []
+},
+{
+"n": 17,
+"group": 2,
+"text": "Fadlan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-fadlan"
+],
+"src": "/audio/school/words/s0-fadlan.mp3",
+"start": 170.58,
+"end": 171.005,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 18,
+"group": 2,
+"text": "Magacaa?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-magacaa"
+],
+"src": "/audio/school/words/s0-magacaa.mp3",
+"start": 172.53,
+"end": 173.055,
+"dur": 0.52,
+"flags": [
+"similar-word",
+"has-pause"
+]
+},
+{
+"n": 19,
+"group": 2,
+"text": "Magacaygu waa …",
+"used": "Heerka 0",
+"ids": [
+"word:s0-magacaygu"
+],
+"src": "/audio/school/words/s0-magacaygu.mp3",
+"start": 174.825,
+"end": 175.87,
+"dur": 1.05,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 20,
+"group": 2,
+"text": "Magacaaga?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-magacaaga"
+],
+"src": "/audio/school/words/s0-magacaaga.mp3",
+"start": 177.17,
+"end": 177.81,
+"dur": 0.64,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 21,
+"group": 3,
+"text": "Waan ku faraxsanahay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ku-farahay"
+],
+"src": "/audio/school/words/s0-ku-farahay.mp3",
+"start": 184.15,
+"end": 185.35,
+"dur": 1.2,
+"flags": []
+},
+{
+"n": 22,
+"group": 3,
+"text": "Halkee ayaad ka timid?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ka-yimid"
+],
+"src": "/audio/school/words/s0-ka-yimid.mp3",
+"start": 186.865,
+"end": 188.055,
+"dur": 1.19,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 23,
+"group": 3,
+"text": "Waxaan ka imid …",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waxaan-ka-yimid"
+],
+"src": "/audio/school/words/s0-waxaan-ka-yimid.mp3",
+"start": 190.055,
+"end": 191.0,
+"dur": 0.95,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 24,
+"group": 3,
+"text": "Haa",
+"used": "Heerka 0",
+"ids": [
+"word:s0-haa",
+"book:b01:word:b01-haa"
+],
+"src": "/audio/school/words/s0-haa.mp3",
+"start": 192.745,
+"end": 192.975,
+"dur": 0.23,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 25,
+"group": 3,
+"text": "Maya",
+"used": "Heerka 0",
+"ids": [
+"word:s0-maya",
+"book:b01:word:b01-maya"
+],
+"src": "/audio/school/words/s0-maya.mp3",
+"start": 194.45,
+"end": 194.94,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 26,
+"group": 3,
+"text": "Halkan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-halkan"
+],
+"src": "/audio/school/words/s0-halkan.mp3",
+"start": 196.695,
+"end": 197.18,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 27,
+"group": 3,
+"text": "Halkaas",
+"used": "Heerka 0",
+"ids": [
+"word:s0-halkaas"
+],
+"src": "/audio/school/words/s0-halkaas.mp3",
+"start": 199.12,
+"end": 199.615,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 28,
+"group": 3,
+"text": "Waan fahmay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waan-fahmay"
+],
+"src": "/audio/school/words/s0-waan-fahmay.mp3",
+"start": 201.42,
+"end": 201.95,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 29,
+"group": 3,
+"text": "Ma fahmin",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ma-fahmin"
+],
+"src": "/audio/school/words/s0-ma-fahmin.mp3",
+"start": 203.905,
+"end": 204.425,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 30,
+"group": 3,
+"text": "Mar kale, fadlan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-mar-kale"
+],
+"src": "/audio/school/words/s0-mar-kale.mp3",
+"start": 205.48,
+"end": 207.03,
+"dur": 1.55,
+"flags": [
+"ran-into-heading",
+"has-pause"
+]
+},
+{
+"n": 31,
+"group": 4,
+"text": "Waan ka xumahay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waan-ka-xumahay"
+],
+"src": "/audio/school/words/s0-waan-ka-xumahay.mp3",
+"start": 210.795,
+"end": 211.695,
+"dur": 0.9,
+"flags": []
+},
+{
+"n": 32,
+"group": 4,
+"text": "Fadhiiso",
+"used": "Heerka 0",
+"ids": [
+"word:s0-fadhiiso"
+],
+"src": "/audio/school/words/s0-fadhiiso.mp3",
+"start": 213.38,
+"end": 214.085,
+"dur": 0.7,
+"flags": []
+},
+{
+"n": 33,
+"group": 4,
+"text": "Istaag",
+"used": "Heerka 0",
+"ids": [
+"word:s0-istaag"
+],
+"src": "/audio/school/words/s0-istaag.mp3",
+"start": 215.925,
+"end": 216.55,
+"dur": 0.63,
+"flags": []
+},
+{
+"n": 34,
+"group": 4,
+"text": "Akhri",
+"used": "Heerka 0",
+"ids": [
+"word:s0-akhri"
+],
+"src": "/audio/school/words/s0-akhri.mp3",
+"start": 218.295,
+"end": 218.87,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 35,
+"group": 4,
+"text": "Qor",
+"used": "Heerka 0",
+"ids": [
+"word:s0-qor"
+],
+"src": "/audio/school/words/s0-qor.mp3",
+"start": 220.61,
+"end": 220.945,
+"dur": 0.33,
+"flags": []
+},
+{
+"n": 36,
+"group": 4,
+"text": "Dhegayso",
+"used": "Heerka 0",
+"ids": [
+"word:s0-dhegayso"
+],
+"src": "/audio/school/words/s0-dhegayso.mp3",
+"start": 222.65,
+"end": 223.31,
+"dur": 0.66,
+"flags": []
+},
+{
+"n": 37,
+"group": 4,
+"text": "Ku celi",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ku-celi",
+"word:s4-ku-celi-2"
+],
+"src": "/audio/school/words/s0-ku-celi.mp3",
+"start": 225.13,
+"end": 225.635,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 38,
+"group": 4,
+"text": "Fiiri",
+"used": "Heerka 0",
+"ids": [
+"word:s0-fiiri"
+],
+"src": "/audio/school/words/s0-fiiri.mp3",
+"start": 227.43,
+"end": 228.01,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 39,
+"group": 4,
+"text": "Fur buugga",
+"used": "Heerka 0",
+"ids": [
+"word:s0-fur-buugga"
+],
+"src": "/audio/school/words/s0-fur-buugga.mp3",
+"start": 229.735,
+"end": 230.57,
+"dur": 0.84,
+"flags": []
+},
+{
+"n": 40,
+"group": 4,
+"text": "Xir buugga",
+"used": "Heerka 0",
+"ids": [
+"word:s0-xir-buugga"
+],
+"src": "/audio/school/words/s0-xir-buugga.mp3",
+"start": 231.61,
+"end": 232.495,
+"dur": 0.88,
+"flags": [
+"similar-word",
+"ran-into-heading"
+]
+},
+{
+"n": 41,
+"group": 5,
+"text": "Gacanta taag",
+"used": "Heerka 0",
+"ids": [
+"word:s0-gacanta-taag"
+],
+"src": "/audio/school/words/s0-gacanta-taag.mp3",
+"start": 236.165,
+"end": 236.99,
+"dur": 0.83,
+"flags": []
+},
+{
+"n": 42,
+"group": 5,
+"text": "Aabbe",
+"used": "Heerka 0",
+"ids": [
+"word:s0-aabbe",
+"book:b02:word:b02-aabbe"
+],
+"src": "/audio/school/words/s0-aabbe.mp3",
+"start": 238.68,
+"end": 239.305,
+"dur": 0.62,
+"flags": []
+},
+{
+"n": 43,
+"group": 5,
+"text": "Walaal",
+"used": "Heerka 0",
+"ids": [
+"word:s0-walaal",
+"book:b02:word:b02-walaal"
+],
+"src": "/audio/school/words/s0-walaal.mp3",
+"start": 241.13,
+"end": 241.705,
+"dur": 0.57,
+"flags": []
+},
+{
+"n": 44,
+"group": 5,
+"text": "Adeer",
+"used": "Heerka 0",
+"ids": [
+"word:s0-adeer"
+],
+"src": "/audio/school/words/s0-adeer.mp3",
+"start": 243.475,
+"end": 244.105,
+"dur": 0.63,
+"flags": []
+},
+{
+"n": 45,
+"group": 5,
+"text": "Eeddo",
+"used": "Heerka 0",
+"ids": [
+"word:s0-eeddo"
+],
+"src": "/audio/school/words/s0-eeddo.mp3",
+"start": 245.815,
+"end": 246.415,
+"dur": 0.6,
+"flags": []
+},
+{
+"n": 46,
+"group": 5,
+"text": "Awoowe",
+"used": "Heerka 0",
+"ids": [
+"word:s0-awoowe",
+"book:b02:word:b02-awoowe"
+],
+"src": "/audio/school/words/s0-awoowe.mp3",
+"start": 248.09,
+"end": 248.77,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 47,
+"group": 5,
+"text": "Ayeeyo",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ayeeyo",
+"book:b02:word:b02-ayeeyo"
+],
+"src": "/audio/school/words/s0-ayeeyo.mp3",
+"start": 250.645,
+"end": 251.35,
+"dur": 0.71,
+"flags": []
+},
+{
+"n": 48,
+"group": 5,
+"text": "Qoys",
+"used": "Heerka 0",
+"ids": [
+"word:s0-qoys",
+"book:b02:word:b02-qoys",
+"book:b09:word:b09-qoys",
+"book:b10:word:b10-qoys"
+],
+"src": "/audio/school/words/s0-qoys.mp3",
+"start": 253.17,
+"end": 253.615,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 49,
+"group": 5,
+"text": "Ilmo",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ilmo",
+"book:b02:word:b02-ilmo"
+],
+"src": "/audio/school/words/s0-ilmo.mp3",
+"start": 255.49,
+"end": 255.945,
+"dur": 0.45,
+"flags": []
+},
+{
+"n": 50,
+"group": 5,
+"text": "Saaxiib",
+"used": "Heerka 0",
+"ids": [
+"word:s0-saaxiib",
+"word:s4-saaxiib-2",
+"book:b01:word:b01-saaxiib"
+],
+"src": "/audio/school/words/s0-saaxiib.mp3",
+"start": 256.955,
+"end": 257.53,
+"dur": 0.57,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 51,
+"group": 6,
+"text": "Waxaan leeyahay …",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waxaan-leeyahay"
+],
+"src": "/audio/school/words/s0-waxaan-leeyahay.mp3",
+"start": 261.12,
+"end": 262.1,
+"dur": 0.98,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 52,
+"group": 6,
+"text": "Waxaan ku noolahay …",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ku-nool"
+],
+"src": "/audio/school/words/s0-ku-nool.mp3",
+"start": 264.08,
+"end": 265.145,
+"dur": 1.06,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 53,
+"group": 6,
+"text": "Dhammaan",
+"used": "Heerka 0",
+"ids": [
+"word:s0-dhammaan"
+],
+"src": "/audio/school/words/s0-dhammaan.mp3",
+"start": 267.25,
+"end": 267.83,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 54,
+"group": 6,
+"text": "Weyn",
+"used": "Heerka 0",
+"ids": [
+"word:s0-weyn"
+],
+"src": "/audio/school/words/s0-weyn.mp3",
+"start": 269.46,
+"end": 269.975,
+"dur": 0.51,
+"flags": []
+},
+{
+"n": 55,
+"group": 6,
+"text": "Yar",
+"used": "Heerka 0",
+"ids": [
+"word:s0-yar"
+],
+"src": "/audio/school/words/s0-yar.mp3",
+"start": 271.565,
+"end": 272.04,
+"dur": 0.48,
+"flags": []
+},
+{
+"n": 56,
+"group": 6,
+"text": "Biyo ayaan rabaa",
+"used": "Heerka 0",
+"ids": [
+"word:s0-biyo-rabaa"
+],
+"src": "/audio/school/words/s0-biyo-rabaa.mp3",
+"start": 273.6,
+"end": 274.85,
+"dur": 1.25,
+"flags": []
+},
+{
+"n": 57,
+"group": 6,
+"text": "Cunto ayaan rabaa",
+"used": "Heerka 0",
+"ids": [
+"word:s0-cunto-rabaa"
+],
+"src": "/audio/school/words/s0-cunto-rabaa.mp3",
+"start": 276.545,
+"end": 277.845,
+"dur": 1.3,
+"flags": []
+},
+{
+"n": 58,
+"group": 6,
+"text": "Waan daalay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-daalay"
+],
+"src": "/audio/school/words/s0-daalay.mp3",
+"start": 279.57,
+"end": 280.29,
+"dur": 0.72,
+"flags": []
+},
+{
+"n": 59,
+"group": 6,
+"text": "Waan faraxsanahay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-faraxsanahay"
+],
+"src": "/audio/school/words/s0-faraxsanahay.mp3",
+"start": 282.11,
+"end": 283.065,
+"dur": 0.95,
+"flags": []
+},
+{
+"n": 60,
+"group": 6,
+"text": "Waan gaajaysanahay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-gaajaysanahay"
+],
+"src": "/audio/school/words/s0-gaajaysanahay.mp3",
+"start": 284.01,
+"end": 285.215,
+"dur": 1.2,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 61,
+"group": 7,
+"text": "Waan harraadsanahay",
+"used": "Heerka 0",
+"ids": [
+"word:s0-harraadsanahay"
+],
+"src": "/audio/school/words/s0-harraadsanahay.mp3",
+"start": 288.98,
+"end": 290.095,
+"dur": 1.11,
+"flags": []
+},
+{
+"n": 62,
+"group": 7,
+"text": "Waxaan rabaa inaan tago",
+"used": "Heerka 0",
+"ids": [
+"word:s0-rabaa-ino-tag"
+],
+"src": "/audio/school/words/s0-rabaa-ino-tag.mp3",
+"start": 291.695,
+"end": 293.23,
+"dur": 1.54,
+"flags": []
+},
+{
+"n": 63,
+"group": 7,
+"text": "Fadlan i caawi",
+"used": "Heerka 0",
+"ids": [
+"word:s0-i-caawi"
+],
+"src": "/audio/school/words/s0-i-caawi.mp3",
+"start": 294.86,
+"end": 296.05,
+"dur": 1.19,
+"flags": []
+},
+{
+"n": 64,
+"group": 7,
+"text": "Waa maxay?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waa-maxay"
+],
+"src": "/audio/school/words/s0-waa-maxay.mp3",
+"start": 297.66,
+"end": 298.3,
+"dur": 0.64,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 65,
+"group": 7,
+"text": "Waa kuma?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waa-kuma"
+],
+"src": "/audio/school/words/s0-waa-kuma.mp3",
+"start": 300.245,
+"end": 300.85,
+"dur": 0.61,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 66,
+"group": 7,
+"text": "Xaggee?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-xaggee"
+],
+"src": "/audio/school/words/s0-xaggee.mp3",
+"start": 302.765,
+"end": 303.375,
+"dur": 0.61,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 67,
+"group": 7,
+"text": "Goorma?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-goorma"
+],
+"src": "/audio/school/words/s0-goorma.mp3",
+"start": 305.4,
+"end": 306.005,
+"dur": 0.61,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 68,
+"group": 7,
+"text": "Immisa?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-immisa"
+],
+"src": "/audio/school/words/s0-immisa.mp3",
+"start": 308.12,
+"end": 308.685,
+"dur": 0.56,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 69,
+"group": 7,
+"text": "Sidee?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-sidee"
+],
+"src": "/audio/school/words/s0-sidee.mp3",
+"start": 310.68,
+"end": 311.28,
+"dur": 0.6,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 70,
+"group": 7,
+"text": "Maxaa?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-maxaa"
+],
+"src": "/audio/school/words/s0-maxaa.mp3",
+"start": 312.765,
+"end": 313.27,
+"dur": 0.51,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 71,
+"group": 8,
+"text": "Yaa?",
+"used": "Heerka 0",
+"ids": [
+"word:s0-yaa"
+],
+"src": "/audio/school/words/s0-yaa.mp3",
+"start": 318.555,
+"end": 318.97,
+"dur": 0.42,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 72,
+"group": 8,
+"text": "Soo dhawoow",
+"used": "Heerka 0",
+"ids": [
+"word:s0-soo-dhawoow"
+],
+"src": "/audio/school/words/s0-soo-dhawoow.mp3",
+"start": 321.055,
+"end": 321.94,
+"dur": 0.89,
+"flags": []
+},
+{
+"n": 73,
+"group": 8,
+"text": "Maalin fiican",
+"used": "Heerka 0",
+"ids": [
+"word:s0-iska-warran-maal"
+],
+"src": "/audio/school/words/s0-iska-warran-maal.mp3",
+"start": 323.88,
+"end": 324.865,
+"dur": 0.98,
+"flags": []
+},
+{
+"n": 74,
+"group": 8,
+"text": "Ii sheeg",
+"used": "Heerka 0",
+"ids": [
+"word:s0-ii-sheeg"
+],
+"src": "/audio/school/words/s0-ii-sheeg.mp3",
+"start": 326.685,
+"end": 327.21,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 75,
+"group": 8,
+"text": "Caawimaad",
+"used": "Heerka 0",
+"ids": [
+"word:s0-caawimaad"
+],
+"src": "/audio/school/words/s0-caawimaad.mp3",
+"start": 329.185,
+"end": 329.99,
+"dur": 0.81,
+"flags": []
+},
+{
+"n": 76,
+"group": 8,
+"text": "Waqtiga",
+"used": "Heerka 0",
+"ids": [
+"word:s0-waqtiga"
+],
+"src": "/audio/school/words/s0-waqtiga.mp3",
+"start": 331.74,
+"end": 332.425,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 77,
+"group": 8,
+"text": "dabcan",
+"used": "Heerka 1",
+"ids": [
+"word:s1-dabcan"
+],
+"src": "/audio/school/words/s1-dabcan.mp3",
+"start": 334.365,
+"end": 334.95,
+"dur": 0.59,
+"flags": []
+},
+{
+"n": 78,
+"group": 8,
+"text": "ammaan",
+"used": "Heerka 1",
+"ids": [
+"word:s1-ammaan"
+],
+"src": "/audio/school/words/s1-ammaan.mp3",
+"start": 336.885,
+"end": 337.51,
+"dur": 0.63,
+"flags": []
+},
+{
+"n": 79,
+"group": 8,
+"text": "ummadda",
+"used": "Heerka 1",
+"ids": [
+"word:s1-ummadda"
+],
+"src": "/audio/school/words/s1-ummadda.mp3",
+"start": 339.415,
+"end": 339.785,
+"dur": 0.37,
+"flags": []
+},
+{
+"n": 80,
+"group": 8,
+"text": "waddada",
+"used": "Heerka 1",
+"ids": [
+"word:s1-waddada"
+],
+"src": "/audio/school/words/s1-waddada.mp3",
+"start": 341.005,
+"end": 341.495,
+"dur": 0.49,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 81,
+"group": 9,
+"text": "habboon",
+"used": "Heerka 1",
+"ids": [
+"word:s1-habboon"
+],
+"src": "/audio/school/words/s1-habboon.mp3",
+"start": 346.205,
+"end": 346.825,
+"dur": 0.62,
+"flags": []
+},
+{
+"n": 82,
+"group": 9,
+"text": "arrimaha",
+"used": "Heerka 1",
+"ids": [
+"word:s1-arrimaha"
+],
+"src": "/audio/school/words/s1-arrimaha.mp3",
+"start": 348.55,
+"end": 349.075,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 83,
+"group": 9,
+"text": "dammaanad",
+"used": "Heerka 1",
+"ids": [
+"word:s1-dammaanad"
+],
+"src": "/audio/school/words/s1-dammaanad.mp3",
+"start": 351.0,
+"end": 351.67,
+"dur": 0.67,
+"flags": []
+},
+{
+"n": 84,
+"group": 9,
+"text": "baro",
+"used": "Heerka 2",
+"ids": [
+"word:s2-baro"
+],
+"src": "/audio/school/words/s2-baro.mp3",
+"start": 353.52,
+"end": 353.95,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 85,
+"group": 9,
+"text": "guri",
+"used": "Heerka 2",
+"ids": [
+"word:s2-guri",
+"word:s2-guri-2",
+"word:s4-guri-3",
+"book:b03:word:b03-guri"
+],
+"src": "/audio/school/words/s2-guri.mp3",
+"start": 355.75,
+"end": 356.185,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 86,
+"group": 9,
+"text": "buug",
+"used": "Heerka 2",
+"ids": [
+"word:s2-buug",
+"word:s2-buug-2",
+"word:s4-buug",
+"book:b04:word:b04-buug"
+],
+"src": "/audio/school/words/s2-buug.mp3",
+"start": 357.92,
+"end": 358.285,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 87,
+"group": 9,
+"text": "biyo",
+"used": "Heerka 2",
+"ids": [
+"word:s2-biyo",
+"word:s2-biyo-2",
+"book:b07:word:b07-biyo"
+],
+"src": "/audio/school/words/s2-biyo.mp3",
+"start": 360.23,
+"end": 360.675,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 88,
+"group": 9,
+"text": "albaab",
+"used": "Heerka 2",
+"ids": [
+"word:s2-albaab",
+"word:s2-albaab-2",
+"book:b03:word:b03-albaab"
+],
+"src": "/audio/school/words/s2-albaab.mp3",
+"start": 362.64,
+"end": 363.145,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 89,
+"group": 9,
+"text": "weedho",
+"used": "Heerka 2",
+"ids": [
+"word:s2-weedho"
+],
+"src": "/audio/school/words/s2-weedho.mp3",
+"start": 365.095,
+"end": 365.535,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 90,
+"group": 9,
+"text": "erayo",
+"used": "Heerka 2",
+"ids": [
+"word:s2-erayo"
+],
+"src": "/audio/school/words/s2-erayo.mp3",
+"start": 366.725,
+"end": 367.205,
+"dur": 0.48,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 91,
+"group": 10,
+"text": "miis",
+"used": "Heerka 2",
+"ids": [
+"word:s2-miis",
+"word:s2-miis-2",
+"book:b03:word:b03-miis"
+],
+"src": "/audio/school/words/s2-miis.mp3",
+"start": 370.945,
+"end": 371.405,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 92,
+"group": 10,
+"text": "kursi",
+"used": "Heerka 2",
+"ids": [
+"word:s2-kursi",
+"word:s2-kursi-2",
+"book:b03:word:b03-kursi"
+],
+"src": "/audio/school/words/s2-kursi.mp3",
+"start": 373.175,
+"end": 373.525,
+"dur": 0.35,
+"flags": []
+},
+{
+"n": 93,
+"group": 10,
+"text": "daaqad",
+"used": "Heerka 2",
+"ids": [
+"word:s2-daaqad",
+"word:s2-daaqad-2",
+"book:b03:word:b03-daaqad"
+],
+"src": "/audio/school/words/s2-daaqad.mp3",
+"start": 375.405,
+"end": 375.85,
+"dur": 0.45,
+"flags": []
+},
+{
+"n": 94,
+"group": 10,
+"text": "dugsi",
+"used": "Heerka 2",
+"ids": [
+"word:s2-dugsi",
+"book:b04:word:b04-dugsi"
+],
+"src": "/audio/school/words/s2-dugsi.mp3",
+"start": 377.64,
+"end": 377.995,
+"dur": 0.35,
+"flags": []
+},
+{
+"n": 95,
+"group": 10,
+"text": "cunto",
+"used": "Heerka 2",
+"ids": [
+"word:s2-cunto"
+],
+"src": "/audio/school/words/s2-cunto.mp3",
+"start": 379.745,
+"end": 380.205,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 96,
+"group": 10,
+"text": "arday",
+"used": "Heerka 2",
+"ids": [
+"word:s2-arday",
+"book:b04:word:b04-arday"
+],
+"src": "/audio/school/words/s2-arday.mp3",
+"start": 381.955,
+"end": 382.35,
+"dur": 0.4,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 97,
+"group": 10,
+"text": "macallimad",
+"used": "Heerka 2",
+"ids": [
+"word:s2-macallimad"
+],
+"src": "/audio/school/words/s2-macallimad.mp3",
+"start": 383.95,
+"end": 384.52,
+"dur": 0.57,
+"flags": []
+},
+{
+"n": 98,
+"group": 10,
+"text": "macallin",
+"used": "Heerka 2",
+"ids": [
+"word:s2-macallin",
+"book:b04:word:b04-macallin"
+],
+"src": "/audio/school/words/s2-macallin.mp3",
+"start": 386.44,
+"end": 386.905,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 99,
+"group": 10,
+"text": "akhriyaa",
+"used": "Heerka 2",
+"ids": [
+"word:s2-akhriyaa"
+],
+"src": "/audio/school/words/s2-akhriyaa.mp3",
+"start": 388.935,
+"end": 389.445,
+"dur": 0.51,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 100,
+"group": 10,
+"text": "cunaya",
+"used": "Heerka 2",
+"ids": [
+"word:s2-cunaya"
+],
+"src": "/audio/school/words/s2-cunaya.mp3",
+"start": 390.19,
+"end": 390.665,
+"dur": 0.47,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 101,
+"group": 11,
+"text": "cabaya",
+"used": "Heerka 2",
+"ids": [
+"word:s2-cabaya"
+],
+"src": "/audio/school/words/s2-cabaya.mp3",
+"start": 394.745,
+"end": 395.305,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 102,
+"group": 11,
+"text": "ciyaaraya",
+"used": "Heerka 2",
+"ids": [
+"word:s2-ciyaaraya"
+],
+"src": "/audio/school/words/s2-ciyaaraya.mp3",
+"start": 396.79,
+"end": 397.47,
+"dur": 0.68,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 103,
+"group": 11,
+"text": "akhriyaya",
+"used": "Heerka 2",
+"ids": [
+"word:s2-akhriyaya"
+],
+"src": "/audio/school/words/s2-akhriyaya.mp3",
+"start": 399.14,
+"end": 399.815,
+"dur": 0.67,
+"flags": []
+},
+{
+"n": 104,
+"group": 11,
+"text": "qoraya",
+"used": "Heerka 2",
+"ids": [
+"word:s2-qoraya"
+],
+"src": "/audio/school/words/s2-qoraya.mp3",
+"start": 401.335,
+"end": 401.82,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 105,
+"group": 11,
+"text": "buugga",
+"used": "Heerka 2",
+"ids": [
+"word:s2-buugga"
+],
+"src": "/audio/school/words/s2-buugga.mp3",
+"start": 403.275,
+"end": 403.775,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 106,
+"group": 11,
+"text": "keen",
+"used": "Heerka 2",
+"ids": [
+"word:s2-keen"
+],
+"src": "/audio/school/words/s2-keen.mp3",
+"start": 405.22,
+"end": 405.605,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 107,
+"group": 11,
+"text": "waan",
+"used": "Heerka 2",
+"ids": [
+"word:s2-waan"
+],
+"src": "/audio/school/words/s2-waan.mp3",
+"start": 407.21,
+"end": 407.595,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 108,
+"group": 11,
+"text": "bisadda",
+"used": "Heerka 2",
+"ids": [
+"word:s2-bisadda"
+],
+"src": "/audio/school/words/s2-bisadda.mp3",
+"start": 409.24,
+"end": 409.8,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 109,
+"group": 11,
+"text": "huruddaa",
+"used": "Heerka 2",
+"ids": [
+"word:s2-huruddaa"
+],
+"src": "/audio/school/words/s2-huruddaa.mp3",
+"start": 411.41,
+"end": 412.01,
+"dur": 0.6,
+"flags": []
+},
+{
+"n": 110,
+"group": 11,
+"text": "weyn yahay",
+"used": "Heerka 2",
+"ids": [
+"word:s2-weyn-yahay"
+],
+"src": "/audio/school/words/s2-weyn-yahay.mp3",
+"start": 413.55,
+"end": 414.2,
+"dur": 0.65,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 111,
+"group": 12,
+"text": "subax",
+"used": "Heerka 2",
+"ids": [
+"word:s2-subax"
+],
+"src": "/audio/school/words/s2-subax.mp3",
+"start": 420.12,
+"end": 420.555,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 112,
+"group": 12,
+"text": "galab",
+"used": "Heerka 2",
+"ids": [
+"word:s2-galab"
+],
+"src": "/audio/school/words/s2-galab.mp3",
+"start": 422.77,
+"end": 423.23,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 113,
+"group": 12,
+"text": "habeen",
+"used": "Heerka 2",
+"ids": [
+"word:s2-habeen"
+],
+"src": "/audio/school/words/s2-habeen.mp3",
+"start": 425.47,
+"end": 425.98,
+"dur": 0.51,
+"flags": []
+},
+{
+"n": 114,
+"group": 12,
+"text": "su’aalaha",
+"used": "Heerka 2",
+"ids": [
+"word:s2-su-aalaha"
+],
+"src": "/audio/school/words/s2-su-aalaha.mp3",
+"start": 428.135,
+"end": 428.835,
+"dur": 0.7,
+"flags": []
+},
+{
+"n": 115,
+"group": 12,
+"text": "jawaabaha",
+"used": "Heerka 2",
+"ids": [
+"word:s2-jawaabaha"
+],
+"src": "/audio/school/words/s2-jawaabaha.mp3",
+"start": 430.945,
+"end": 431.65,
+"dur": 0.71,
+"flags": []
+},
+{
+"n": 116,
+"group": 12,
+"text": "da’",
+"used": "Heerka 3",
+"ids": [
+"word:s3-da"
+],
+"src": "/audio/school/words/s3-da.mp3",
+"start": 433.755,
+"end": 434.06,
+"dur": 0.31,
+"flags": []
+},
+{
+"n": 117,
+"group": 12,
+"text": "jir",
+"used": "Heerka 3",
+"ids": [
+"word:s3-jir"
+],
+"src": "/audio/school/words/s3-jir.mp3",
+"start": 436.46,
+"end": 436.84,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 118,
+"group": 12,
+"text": "degan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-degan"
+],
+"src": "/audio/school/words/s3-degan.mp3",
+"start": 439.095,
+"end": 439.585,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 119,
+"group": 12,
+"text": "ku hadlaa",
+"used": "Heerka 3",
+"ids": [
+"word:s3-ku-hadlaa"
+],
+"src": "/audio/school/words/s3-ku-hadlaa.mp3",
+"start": 441.81,
+"end": 442.42,
+"dur": 0.61,
+"flags": []
+},
+{
+"n": 120,
+"group": 12,
+"text": "xiiso",
+"used": "Heerka 3",
+"ids": [
+"word:s3-xiiso"
+],
+"src": "/audio/school/words/s3-xiiso.mp3",
+"start": 444.065,
+"end": 444.56,
+"dur": 0.5,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 121,
+"group": 13,
+"text": "maalinle",
+"used": "Heerka 3",
+"ids": [
+"word:s3-maalinle"
+],
+"src": "/audio/school/words/s3-maalinle.mp3",
+"start": 449.725,
+"end": 450.36,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 122,
+"group": 13,
+"text": "waxaan jecelahay",
+"used": "Heerka 3",
+"ids": [
+"word:s3-waxaan-jecelahay"
+],
+"src": "/audio/school/words/s3-waxaan-jecelahay.mp3",
+"start": 452.65,
+"end": 453.67,
+"dur": 1.02,
+"flags": []
+},
+{
+"n": 123,
+"group": 13,
+"text": "kacaa",
+"used": "Heerka 3",
+"ids": [
+"word:s3-kacaa"
+],
+"src": "/audio/school/words/s3-kacaa.mp3",
+"start": 456.005,
+"end": 456.445,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 124,
+"group": 13,
+"text": "shqeeyaa",
+"used": "Heerka 3",
+"ids": [
+"word:s3-shaqeeyaa"
+],
+"src": "/audio/school/words/s3-shaqeeyaa.mp3",
+"start": 458.755,
+"end": 459.405,
+"dur": 0.65,
+"flags": []
+},
+{
+"n": 125,
+"group": 13,
+"text": "tagaa",
+"used": "Heerka 3",
+"ids": [
+"word:s3-tagaa"
+],
+"src": "/audio/school/words/s3-tagaa.mp3",
+"start": 461.655,
+"end": 462.08,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 126,
+"group": 13,
+"text": "soo laabtaa",
+"used": "Heerka 3",
+"ids": [
+"word:s3-soo-laabtaa"
+],
+"src": "/audio/school/words/s3-soo-laabtaa.mp3",
+"start": 464.29,
+"end": 465.13,
+"dur": 0.84,
+"flags": []
+},
+{
+"n": 127,
+"group": 13,
+"text": "hurdaa",
+"used": "Heerka 3",
+"ids": [
+"word:s3-hurdaa"
+],
+"src": "/audio/school/words/s3-hurdaa.mp3",
+"start": 467.545,
+"end": 468.075,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 128,
+"group": 13,
+"text": "abti",
+"used": "Heerka 3",
+"ids": [
+"word:s3-abti"
+],
+"src": "/audio/school/words/s3-abti.mp3",
+"start": 470.45,
+"end": 470.73,
+"dur": 0.28,
+"flags": []
+},
+{
+"n": 129,
+"group": 13,
+"text": "hooyadeed",
+"used": "Heerka 3",
+"ids": [
+"word:s3-hooyadeed"
+],
+"src": "/audio/school/words/s3-hooyadeed.mp3",
+"start": 473.24,
+"end": 473.91,
+"dur": 0.67,
+"flags": []
+},
+{
+"n": 130,
+"group": 13,
+"text": "naxariis badan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-naxariis"
+],
+"src": "/audio/school/words/s3-naxariis.mp3",
+"start": 475.485,
+"end": 476.335,
+"dur": 0.85,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 131,
+"group": 14,
+"text": "caqli badan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-caqli"
+],
+"src": "/audio/school/words/s3-caqli.mp3",
+"start": 481.305,
+"end": 482.07,
+"dur": 0.77,
+"flags": []
+},
+{
+"n": 132,
+"group": 14,
+"text": "shqeeya",
+"used": "Heerka 3",
+"ids": [
+"word:s3-shaqeeya"
+],
+"src": "/audio/school/words/s3-shaqeeya.mp3",
+"start": 484.235,
+"end": 484.815,
+"dur": 0.58,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 133,
+"group": 14,
+"text": "dhakhtarad",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dhakhtarad"
+],
+"src": "/audio/school/words/s3-dhakhtarad.mp3",
+"start": 487.08,
+"end": 487.715,
+"dur": 0.63,
+"flags": []
+},
+{
+"n": 134,
+"group": 14,
+"text": "ganacsade",
+"used": "Heerka 3",
+"ids": [
+"word:s3-ganacsade"
+],
+"src": "/audio/school/words/s3-ganacsade.mp3",
+"start": 489.92,
+"end": 490.61,
+"dur": 0.69,
+"flags": []
+},
+{
+"n": 135,
+"group": 14,
+"text": "xisaab",
+"used": "Heerka 3",
+"ids": [
+"word:s3-xisaab"
+],
+"src": "/audio/school/words/s3-xisaab.mp3",
+"start": 492.77,
+"end": 493.3,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 136,
+"group": 14,
+"text": "cilmi",
+"used": "Heerka 3",
+"ids": [
+"word:s3-cilmi"
+],
+"src": "/audio/school/words/s3-cilmi.mp3",
+"start": 495.425,
+"end": 495.885,
+"dur": 0.46,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 137,
+"group": 14,
+"text": "taariikh",
+"used": "Heerka 3",
+"ids": [
+"word:s3-taariikh"
+],
+"src": "/audio/school/words/s3-taariikh.mp3",
+"start": 498.215,
+"end": 498.725,
+"dur": 0.51,
+"flags": []
+},
+{
+"n": 138,
+"group": 14,
+"text": "suugaan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-suugaan"
+],
+"src": "/audio/school/words/s3-suugaan.mp3",
+"start": 501.08,
+"end": 501.73,
+"dur": 0.65,
+"flags": []
+},
+{
+"n": 139,
+"group": 14,
+"text": "maaddo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-maaddo"
+],
+"src": "/audio/school/words/s3-maaddo.mp3",
+"start": 504.035,
+"end": 504.55,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 140,
+"group": 14,
+"text": "fasalka",
+"used": "Heerka 3",
+"ids": [
+"word:s3-fasalka"
+],
+"src": "/audio/school/words/s3-fasalka.mp3",
+"start": 506.215,
+"end": 506.785,
+"dur": 0.57,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 141,
+"group": 15,
+"text": "buugaag",
+"used": "Heerka 3",
+"ids": [
+"word:s3-buugaag",
+"word:s4-buugaag-2"
+],
+"src": "/audio/school/words/s3-buugaag.mp3",
+"start": 512.055,
+"end": 512.615,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 142,
+"group": 15,
+"text": "su’aal weydii",
+"used": "Heerka 3",
+"ids": [
+"word:s3-su-aal-weydii"
+],
+"src": "/audio/school/words/s3-su-aal-weydii.mp3",
+"start": 514.97,
+"end": 515.915,
+"dur": 0.94,
+"flags": []
+},
+{
+"n": 143,
+"group": 15,
+"text": "bariis",
+"used": "Heerka 3",
+"ids": [
+"word:s3-bariis"
+],
+"src": "/audio/school/words/s3-bariis.mp3",
+"start": 518.225,
+"end": 518.71,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 144,
+"group": 15,
+"text": "hilib",
+"used": "Heerka 3",
+"ids": [
+"word:s3-hilib"
+],
+"src": "/audio/school/words/s3-hilib.mp3",
+"start": 521.05,
+"end": 521.48,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 145,
+"group": 15,
+"text": "midho",
+"used": "Heerka 3",
+"ids": [
+"word:s3-midho"
+],
+"src": "/audio/school/words/s3-midho.mp3",
+"start": 523.72,
+"end": 523.95,
+"dur": 0.23,
+"flags": []
+},
+{
+"n": 146,
+"group": 15,
+"text": "shaah",
+"used": "Heerka 3",
+"ids": [
+"word:s3-shaah"
+],
+"src": "/audio/school/words/s3-shaah.mp3",
+"start": 526.355,
+"end": 526.765,
+"dur": 0.41,
+"flags": []
+},
+{
+"n": 147,
+"group": 15,
+"text": "dalbo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dalbo"
+],
+"src": "/audio/school/words/s3-dalbo.mp3",
+"start": 529.245,
+"end": 529.73,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 148,
+"group": 15,
+"text": "macan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-macan"
+],
+"src": "/audio/school/words/s3-macan.mp3",
+"start": 532.14,
+"end": 532.585,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 149,
+"group": 15,
+"text": "jeclahay",
+"used": "Heerka 3",
+"ids": [
+"word:s3-jeclahay"
+],
+"src": "/audio/school/words/s3-jeclahay.mp3",
+"start": 534.99,
+"end": 535.68,
+"dur": 0.69,
+"flags": []
+},
+{
+"n": 150,
+"group": 15,
+"text": "maqaaxi",
+"used": "Heerka 3",
+"ids": [
+"word:s3-maqaaxi"
+],
+"src": "/audio/school/words/s3-maqaaxi.mp3",
+"start": 537.275,
+"end": 537.86,
+"dur": 0.59,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 151,
+"group": 16,
+"text": "quraac",
+"used": "Heerka 3",
+"ids": [
+"word:s3-quraac"
+],
+"src": "/audio/school/words/s3-quraac.mp3",
+"start": 543.03,
+"end": 543.375,
+"dur": 0.34,
+"flags": []
+},
+{
+"n": 152,
+"group": 16,
+"text": "qado",
+"used": "Heerka 3",
+"ids": [
+"word:s3-qado"
+],
+"src": "/audio/school/words/s3-qado.mp3",
+"start": 545.685,
+"end": 545.98,
+"dur": 0.3,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 153,
+"group": 16,
+"text": "casho",
+"used": "Heerka 3",
+"ids": [
+"word:s3-casho"
+],
+"src": "/audio/school/words/s3-casho.mp3",
+"start": 548.29,
+"end": 548.755,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 154,
+"group": 16,
+"text": "wada cun",
+"used": "Heerka 3",
+"ids": [
+"word:s3-wada-cun"
+],
+"src": "/audio/school/words/s3-wada-cun.mp3",
+"start": 551.005,
+"end": 551.585,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 155,
+"group": 16,
+"text": "jiko",
+"used": "Heerka 3",
+"ids": [
+"word:s3-jiko"
+],
+"src": "/audio/school/words/s3-jiko.mp3",
+"start": 553.755,
+"end": 554.265,
+"dur": 0.51,
+"flags": []
+},
+{
+"n": 156,
+"group": 16,
+"text": "qolka hurdada",
+"used": "Heerka 3",
+"ids": [
+"word:s3-qol-hurdo"
+],
+"src": "/audio/school/words/s3-qol-hurdo.mp3",
+"start": 556.375,
+"end": 557.23,
+"dur": 0.86,
+"flags": []
+},
+{
+"n": 157,
+"group": 16,
+"text": "musqul",
+"used": "Heerka 3",
+"ids": [
+"word:s3-musqul"
+],
+"src": "/audio/school/words/s3-musqul.mp3",
+"start": 559.565,
+"end": 560.09,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 158,
+"group": 16,
+"text": "fariis",
+"used": "Heerka 3",
+"ids": [
+"word:s3-fariis"
+],
+"src": "/audio/school/words/s3-fariis.mp3",
+"start": 562.09,
+"end": 562.745,
+"dur": 0.65,
+"flags": []
+},
+{
+"n": 159,
+"group": 16,
+"text": "sariir",
+"used": "Heerka 3",
+"ids": [
+"word:s3-sariir",
+"book:b03:word:b03-sariir"
+],
+"src": "/audio/school/words/s3-sariir.mp3",
+"start": 565.54,
+"end": 566.045,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 160,
+"group": 16,
+"text": "karinta",
+"used": "Heerka 3",
+"ids": [
+"word:s3-karinta"
+],
+"src": "/audio/school/words/s3-karinta.mp3",
+"start": 567.75,
+"end": 568.265,
+"dur": 0.51,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 161,
+"group": 17,
+"text": "nadiif",
+"used": "Heerka 3",
+"ids": [
+"word:s3-nadiif"
+],
+"src": "/audio/school/words/s3-nadiif.mp3",
+"start": 573.695,
+"end": 574.19,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 162,
+"group": 17,
+"text": "kow / mid",
+"used": "Heerka 3",
+"ids": [
+"word:s3-kow"
+],
+"src": "/audio/school/words/s3-kow.mp3",
+"start": 576.68,
+"end": 578.37,
+"dur": 1.18,
+"flags": [
+"slash-removed"
+]
+},
+{
+"n": 163,
+"group": 17,
+"text": "laba",
+"used": "Heerka 3",
+"ids": [
+"word:s3-laba"
+],
+"src": "/audio/school/words/s3-laba.mp3",
+"start": 581.44,
+"end": 581.83,
+"dur": 0.39,
+"flags": []
+},
+{
+"n": 164,
+"group": 17,
+"text": "saddex",
+"used": "Heerka 3",
+"ids": [
+"word:s3-saddex"
+],
+"src": "/audio/school/words/s3-saddex.mp3",
+"start": 584.215,
+"end": 584.71,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 165,
+"group": 17,
+"text": "afar",
+"used": "Heerka 3",
+"ids": [
+"word:s3-afar"
+],
+"src": "/audio/school/words/s3-afar.mp3",
+"start": 587.11,
+"end": 587.51,
+"dur": 0.4,
+"flags": []
+},
+{
+"n": 166,
+"group": 17,
+"text": "shan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-shan"
+],
+"src": "/audio/school/words/s3-shan.mp3",
+"start": 589.81,
+"end": 590.195,
+"dur": 0.39,
+"flags": []
+},
+{
+"n": 167,
+"group": 17,
+"text": "toban",
+"used": "Heerka 3",
+"ids": [
+"word:s3-toban"
+],
+"src": "/audio/school/words/s3-toban.mp3",
+"start": 592.785,
+"end": 593.185,
+"dur": 0.4,
+"flags": []
+},
+{
+"n": 168,
+"group": 17,
+"text": "kun",
+"used": "Heerka 3",
+"ids": [
+"word:s3-kun"
+],
+"src": "/audio/school/words/s3-kun.mp3",
+"start": 595.75,
+"end": 596.045,
+"dur": 0.29,
+"flags": []
+},
+{
+"n": 169,
+"group": 17,
+"text": "saacad",
+"used": "Heerka 3",
+"ids": [
+"word:s3-saacad"
+],
+"src": "/audio/school/words/s3-saacad.mp3",
+"start": 598.5,
+"end": 599.03,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 170,
+"group": 17,
+"text": "daqiiqo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-daqiiqo"
+],
+"src": "/audio/school/words/s3-daqiiqo.mp3",
+"start": 601.035,
+"end": 601.61,
+"dur": 0.58,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 171,
+"group": 18,
+"text": "taariikhda",
+"used": "Heerka 3",
+"ids": [
+"word:s3-taariikhda"
+],
+"src": "/audio/school/words/s3-taariikhda.mp3",
+"start": 607.3,
+"end": 607.82,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 172,
+"group": 18,
+"text": "bil",
+"used": "Heerka 3",
+"ids": [
+"word:s3-bil"
+],
+"src": "/audio/school/words/s3-bil.mp3",
+"start": 610.615,
+"end": 610.995,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 173,
+"group": 18,
+"text": "sannad",
+"used": "Heerka 3",
+"ids": [
+"word:s3-sannad"
+],
+"src": "/audio/school/words/s3-sannad.mp3",
+"start": 613.735,
+"end": 614.28,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 174,
+"group": 18,
+"text": "dhalasho",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dhalasho"
+],
+"src": "/audio/school/words/s3-dhalasho.mp3",
+"start": 616.94,
+"end": 617.36,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 175,
+"group": 18,
+"text": "suuq",
+"used": "Heerka 3",
+"ids": [
+"word:s3-suuq",
+"book:b05:word:b05-suuq"
+],
+"src": "/audio/school/words/s3-suuq.mp3",
+"start": 620.085,
+"end": 620.46,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 176,
+"group": 18,
+"text": "isbitaal",
+"used": "Heerka 3",
+"ids": [
+"word:s3-isbitaal",
+"book:b08:word:b08-isbitaal"
+],
+"src": "/audio/school/words/s3-isbitaal.mp3",
+"start": 623.115,
+"end": 623.79,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 177,
+"group": 18,
+"text": "masjid",
+"used": "Heerka 3",
+"ids": [
+"word:s3-masjid"
+],
+"src": "/audio/school/words/s3-masjid.mp3",
+"start": 626.62,
+"end": 627.16,
+"dur": 0.54,
+"flags": []
+},
+{
+"n": 178,
+"group": 18,
+"text": "waddo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-waddo",
+"book:b08:word:b08-waddo"
+],
+"src": "/audio/school/words/s3-waddo.mp3",
+"start": 629.96,
+"end": 630.42,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 179,
+"group": 18,
+"text": "gaadiid",
+"used": "Heerka 3",
+"ids": [
+"word:s3-gaadiid"
+],
+"src": "/audio/school/words/s3-gaadiid.mp3",
+"start": 633.165,
+"end": 633.72,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 180,
+"group": 18,
+"text": "baas / bas",
+"used": "Heerka 3",
+"ids": [
+"word:s3-baas"
+],
+"src": "/audio/school/words/s3-baas.mp3",
+"start": 635.66,
+"end": 637.495,
+"dur": 1.38,
+"flags": [
+"slash-removed"
+]
+},
+{
+"n": 181,
+"group": 19,
+"text": "tagid",
+"used": "Heerka 3",
+"ids": [
+"word:s3-tagid"
+],
+"src": "/audio/school/words/s3-tagid.mp3",
+"start": 644.04,
+"end": 644.465,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 182,
+"group": 19,
+"text": "toos",
+"used": "Heerka 3",
+"ids": [
+"word:s3-toos"
+],
+"src": "/audio/school/words/s3-toos.mp3",
+"start": 646.995,
+"end": 647.35,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 183,
+"group": 19,
+"text": "bidix",
+"used": "Heerka 3",
+"ids": [
+"word:s3-bidix"
+],
+"src": "/audio/school/words/s3-bidix.mp3",
+"start": 650.005,
+"end": 650.44,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 184,
+"group": 19,
+"text": "midig",
+"used": "Heerka 3",
+"ids": [
+"word:s3-midig"
+],
+"src": "/audio/school/words/s3-midig.mp3",
+"start": 653.045,
+"end": 653.515,
+"dur": 0.47,
+"flags": []
+},
+{
+"n": 185,
+"group": 19,
+"text": "madax",
+"used": "Heerka 3",
+"ids": [
+"word:s3-madax"
+],
+"src": "/audio/school/words/s3-madax.mp3",
+"start": 656.04,
+"end": 656.455,
+"dur": 0.41,
+"flags": []
+},
+{
+"n": 186,
+"group": 19,
+"text": "gacan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-gacan"
+],
+"src": "/audio/school/words/s3-gacan.mp3",
+"start": 658.96,
+"end": 659.42,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 187,
+"group": 19,
+"text": "lug",
+"used": "Heerka 3",
+"ids": [
+"word:s3-lug"
+],
+"src": "/audio/school/words/s3-lug.mp3",
+"start": 662.165,
+"end": 662.6,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 188,
+"group": 19,
+"text": "indho",
+"used": "Heerka 3",
+"ids": [
+"word:s3-indho"
+],
+"src": "/audio/school/words/s3-indho.mp3",
+"start": 665.285,
+"end": 665.675,
+"dur": 0.39,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 189,
+"group": 19,
+"text": "caloos",
+"used": "Heerka 3",
+"ids": [
+"word:s3-caloos"
+],
+"src": "/audio/school/words/s3-caloos.mp3",
+"start": 668.34,
+"end": 668.825,
+"dur": 0.48,
+"flags": []
+},
+{
+"n": 190,
+"group": 19,
+"text": "xanuun",
+"used": "Heerka 3",
+"ids": [
+"word:s3-xanuun"
+],
+"src": "/audio/school/words/s3-xanuun.mp3",
+"start": 670.7,
+"end": 671.22,
+"dur": 0.52,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 191,
+"group": 20,
+"text": "xanuunsan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-xanuunsan"
+],
+"src": "/audio/school/words/s3-xanuunsan.mp3",
+"start": 676.05,
+"end": 676.775,
+"dur": 0.73,
+"flags": []
+},
+{
+"n": 192,
+"group": 20,
+"text": "dhakhtar",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dhakhtar"
+],
+"src": "/audio/school/words/s3-dhakhtar.mp3",
+"start": 679.245,
+"end": 679.81,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 193,
+"group": 20,
+"text": "dawo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dawo"
+],
+"src": "/audio/school/words/s3-dawo.mp3",
+"start": 682.385,
+"end": 682.885,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 194,
+"group": 20,
+"text": "roob",
+"used": "Heerka 3",
+"ids": [
+"word:s3-roob",
+"book:b07:word:b07-roob"
+],
+"src": "/audio/school/words/s3-roob.mp3",
+"start": 685.44,
+"end": 685.865,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 195,
+"group": 20,
+"text": "qorrax",
+"used": "Heerka 3",
+"ids": [
+"word:s3-qorrax",
+"book:b07:word:b07-qorrax"
+],
+"src": "/audio/school/words/s3-qorrax.mp3",
+"start": 688.325,
+"end": 688.74,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 196,
+"group": 20,
+"text": "dabayl",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dabayl",
+"book:b07:word:b07-dabayl"
+],
+"src": "/audio/school/words/s3-dabayl.mp3",
+"start": 691.21,
+"end": 691.76,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 197,
+"group": 20,
+"text": "qabow",
+"used": "Heerka 3",
+"ids": [
+"word:s3-qabow"
+],
+"src": "/audio/school/words/s3-qabow.mp3",
+"start": 694.455,
+"end": 694.875,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 198,
+"group": 20,
+"text": "kulul",
+"used": "Heerka 3",
+"ids": [
+"word:s3-kulul"
+],
+"src": "/audio/school/words/s3-kulul.mp3",
+"start": 697.525,
+"end": 697.945,
+"dur": 0.42,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 199,
+"group": 20,
+"text": "xilli",
+"used": "Heerka 3",
+"ids": [
+"word:s3-xilli"
+],
+"src": "/audio/school/words/s3-xilli.mp3",
+"start": 700.525,
+"end": 700.85,
+"dur": 0.33,
+"flags": []
+},
+{
+"n": 200,
+"group": 20,
+"text": "xayawaan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-xayawaan"
+],
+"src": "/audio/school/words/s3-xayawaan.mp3",
+"start": 702.135,
+"end": 702.76,
+"dur": 0.63,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 201,
+"group": 21,
+"text": "geed",
+"used": "Heerka 3",
+"ids": [
+"word:s3-geed"
+],
+"src": "/audio/school/words/s3-geed.mp3",
+"start": 707.65,
+"end": 708.06,
+"dur": 0.41,
+"flags": []
+},
+{
+"n": 202,
+"group": 21,
+"text": "biyaha",
+"used": "Heerka 3",
+"ids": [
+"word:s3-biyaha"
+],
+"src": "/audio/school/words/s3-biyaha.mp3",
+"start": 709.94,
+"end": 710.51,
+"dur": 0.57,
+"flags": []
+},
+{
+"n": 203,
+"group": 21,
+"text": "qiimo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-qiimo"
+],
+"src": "/audio/school/words/s3-qiimo.mp3",
+"start": 712.565,
+"end": 712.985,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 204,
+"group": 21,
+"text": "iibin",
+"used": "Heerka 3",
+"ids": [
+"word:s3-iibin"
+],
+"src": "/audio/school/words/s3-iibin.mp3",
+"start": 714.81,
+"end": 715.145,
+"dur": 0.34,
+"flags": []
+},
+{
+"n": 205,
+"group": 21,
+"text": "gadan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-gadan"
+],
+"src": "/audio/school/words/s3-gadan.mp3",
+"start": 717.08,
+"end": 717.56,
+"dur": 0.48,
+"flags": []
+},
+{
+"n": 206,
+"group": 21,
+"text": "lacag",
+"used": "Heerka 3",
+"ids": [
+"word:s3-lacag",
+"book:b05:word:b05-lacag"
+],
+"src": "/audio/school/words/s3-lacag.mp3",
+"start": 719.36,
+"end": 719.75,
+"dur": 0.39,
+"flags": []
+},
+{
+"n": 207,
+"group": 21,
+"text": "rasiidh",
+"used": "Heerka 3",
+"ids": [
+"word:s3-rasiidh"
+],
+"src": "/audio/school/words/s3-rasiidh.mp3",
+"start": 721.81,
+"end": 722.295,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 208,
+"group": 21,
+"text": "dhow",
+"used": "Heerka 3",
+"ids": [
+"word:s3-dhow"
+],
+"src": "/audio/school/words/s3-dhow.mp3",
+"start": 724.4,
+"end": 724.76,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 209,
+"group": 21,
+"text": "badan",
+"used": "Heerka 3",
+"ids": [
+"word:s3-badan"
+],
+"src": "/audio/school/words/s3-badan.mp3",
+"start": 726.775,
+"end": 727.14,
+"dur": 0.37,
+"flags": []
+},
+{
+"n": 210,
+"group": 21,
+"text": "gabagabo",
+"used": "Heerka 3",
+"ids": [
+"word:s3-gabagabo"
+],
+"src": "/audio/school/words/s3-gabagabo.mp3",
+"start": 729.12,
+"end": 729.715,
+"dur": 0.59,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 211,
+"group": 22,
+"text": "wiil",
+"used": "Heerka 4",
+"ids": [
+"word:s4-wiil"
+],
+"src": "/audio/school/words/s4-wiil.mp3",
+"start": 735.19,
+"end": 735.65,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 212,
+"group": 22,
+"text": "gabar",
+"used": "Heerka 4",
+"ids": [
+"word:s4-gabar"
+],
+"src": "/audio/school/words/s4-gabar.mp3",
+"start": 737.96,
+"end": 738.25,
+"dur": 0.29,
+"flags": []
+},
+{
+"n": 213,
+"group": 22,
+"text": "naag",
+"used": "Heerka 4",
+"ids": [
+"word:s4-naag"
+],
+"src": "/audio/school/words/s4-naag.mp3",
+"start": 740.92,
+"end": 741.25,
+"dur": 0.33,
+"flags": []
+},
+{
+"n": 214,
+"group": 22,
+"text": "guryo",
+"used": "Heerka 4",
+"ids": [
+"word:s4-guryo"
+],
+"src": "/audio/school/words/s4-guryo.mp3",
+"start": 743.8,
+"end": 744.2,
+"dur": 0.4,
+"flags": []
+},
+{
+"n": 215,
+"group": 22,
+"text": "aniga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-aniga"
+],
+"src": "/audio/school/words/s4-aniga.mp3",
+"start": 746.675,
+"end": 747.06,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 216,
+"group": 22,
+"text": "adiga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-adiga"
+],
+"src": "/audio/school/words/s4-adiga.mp3",
+"start": 749.48,
+"end": 749.86,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 217,
+"group": 22,
+"text": "isaga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-isaga"
+],
+"src": "/audio/school/words/s4-isaga.mp3",
+"start": 752.535,
+"end": 752.865,
+"dur": 0.33,
+"flags": []
+},
+{
+"n": 218,
+"group": 22,
+"text": "iyada",
+"used": "Heerka 4",
+"ids": [
+"word:s4-iyada"
+],
+"src": "/audio/school/words/s4-iyada.mp3",
+"start": 755.605,
+"end": 755.9,
+"dur": 0.3,
+"flags": []
+},
+{
+"n": 219,
+"group": 22,
+"text": "annaga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-annaga"
+],
+"src": "/audio/school/words/s4-annaga.mp3",
+"start": 758.595,
+"end": 758.925,
+"dur": 0.33,
+"flags": []
+},
+{
+"n": 220,
+"group": 22,
+"text": "innaga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-innaga"
+],
+"src": "/audio/school/words/s4-innaga.mp3",
+"start": 761.0,
+"end": 761.51,
+"dur": 0.51,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 221,
+"group": 23,
+"text": "idinka",
+"used": "Heerka 4",
+"ids": [
+"word:s4-idinka"
+],
+"src": "/audio/school/words/s4-idinka.mp3",
+"start": 767.28,
+"end": 767.655,
+"dur": 0.37,
+"flags": []
+},
+{
+"n": 222,
+"group": 23,
+"text": "iyaga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-iyaga"
+],
+"src": "/audio/school/words/s4-iyaga.mp3",
+"start": 770.39,
+"end": 770.685,
+"dur": 0.29,
+"flags": []
+},
+{
+"n": 223,
+"group": 23,
+"text": "buuggayga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-buuggayga"
+],
+"src": "/audio/school/words/s4-buuggayga.mp3",
+"start": 773.535,
+"end": 774.085,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 224,
+"group": 23,
+"text": "gurigaaga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-gurigaaga"
+],
+"src": "/audio/school/words/s4-gurigaaga.mp3",
+"start": 776.84,
+"end": 777.39,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 225,
+"group": 23,
+"text": "qoyskiisa",
+"used": "Heerka 4",
+"ids": [
+"word:s4-qoyskiisa"
+],
+"src": "/audio/school/words/s4-qoyskiisa.mp3",
+"start": 780.07,
+"end": 780.655,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 226,
+"group": 23,
+"text": "dugsigeeda",
+"used": "Heerka 4",
+"ids": [
+"word:s4-dugsigeeda"
+],
+"src": "/audio/school/words/s4-dugsigeeda.mp3",
+"start": 783.28,
+"end": 783.92,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 227,
+"group": 23,
+"text": "afkeenna",
+"used": "Heerka 4",
+"ids": [
+"word:s4-afkeenna"
+],
+"src": "/audio/school/words/s4-afkeenna.mp3",
+"start": 786.83,
+"end": 787.265,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 228,
+"group": 23,
+"text": "magacooda",
+"used": "Heerka 4",
+"ids": [
+"word:s4-magacooda"
+],
+"src": "/audio/school/words/s4-magacooda.mp3",
+"start": 790.2,
+"end": 790.735,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 229,
+"group": 23,
+"text": "tagay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-tagay"
+],
+"src": "/audio/school/words/s4-tagay.mp3",
+"start": 793.575,
+"end": 793.96,
+"dur": 0.39,
+"flags": []
+},
+{
+"n": 230,
+"group": 23,
+"text": "imanaya",
+"used": "Heerka 4",
+"ids": [
+"word:s4-imanaya"
+],
+"src": "/audio/school/words/s4-imanaya.mp3",
+"start": 795.86,
+"end": 796.44,
+"dur": 0.58,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 231,
+"group": 24,
+"text": "doonaa",
+"used": "Heerka 4",
+"ids": [
+"word:s4-doonaa"
+],
+"src": "/audio/school/words/s4-doonaa.mp3",
+"start": 801.92,
+"end": 802.445,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 232,
+"group": 24,
+"text": "qorshe",
+"used": "Heerka 4",
+"ids": [
+"word:s4-qorshe"
+],
+"src": "/audio/school/words/s4-qorshe.mp3",
+"start": 804.965,
+"end": 805.26,
+"dur": 0.3,
+"flags": []
+},
+{
+"n": 233,
+"group": 24,
+"text": "codsi",
+"used": "Heerka 4",
+"ids": [
+"word:s4-codsi"
+],
+"src": "/audio/school/words/s4-codsi.mp3",
+"start": 807.955,
+"end": 808.265,
+"dur": 0.31,
+"flags": []
+},
+{
+"n": 234,
+"group": 24,
+"text": "akhriyay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-akhriyay"
+],
+"src": "/audio/school/words/s4-akhriyay.mp3",
+"start": 810.885,
+"end": 811.415,
+"dur": 0.53,
+"flags": []
+},
+{
+"n": 235,
+"group": 24,
+"text": "qoray",
+"used": "Heerka 4",
+"ids": [
+"word:s4-qoray"
+],
+"src": "/audio/school/words/s4-qoray.mp3",
+"start": 813.91,
+"end": 814.235,
+"dur": 0.32,
+"flags": []
+},
+{
+"n": 236,
+"group": 24,
+"text": "cunay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-cunay"
+],
+"src": "/audio/school/words/s4-cunay.mp3",
+"start": 816.71,
+"end": 817.11,
+"dur": 0.4,
+"flags": []
+},
+{
+"n": 237,
+"group": 24,
+"text": "cabay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-cabay"
+],
+"src": "/audio/school/words/s4-cabay.mp3",
+"start": 819.815,
+"end": 820.19,
+"dur": 0.38,
+"flags": []
+},
+{
+"n": 238,
+"group": 24,
+"text": "arkay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-arkay"
+],
+"src": "/audio/school/words/s4-arkay.mp3",
+"start": 822.885,
+"end": 823.305,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 239,
+"group": 24,
+"text": "hadlay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-hadlay"
+],
+"src": "/audio/school/words/s4-hadlay.mp3",
+"start": 825.925,
+"end": 826.39,
+"dur": 0.47,
+"flags": []
+},
+{
+"n": 240,
+"group": 24,
+"text": "diirad",
+"used": "Heerka 4",
+"ids": [
+"word:s4-diirad"
+],
+"src": "/audio/school/words/s4-diirad.mp3",
+"start": 828.36,
+"end": 828.86,
+"dur": 0.5,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 241,
+"group": 25,
+"text": "sheeko",
+"used": "Heerka 4",
+"ids": [
+"word:s4-sheeko",
+"book:b09:word:b09-sheeko",
+"book:b10:word:b10-sheeko"
+],
+"src": "/audio/school/words/s4-sheeko.mp3",
+"start": 834.495,
+"end": 834.91,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 242,
+"group": 25,
+"text": "ma tagin",
+"used": "Heerka 4",
+"ids": [
+"word:s4-ma-tagin"
+],
+"src": "/audio/school/words/s4-ma-tagin.mp3",
+"start": 837.6,
+"end": 838.045,
+"dur": 0.44,
+"flags": []
+},
+{
+"n": 243,
+"group": 25,
+"text": "ma rabo",
+"used": "Heerka 4",
+"ids": [
+"word:s4-ma-rabo"
+],
+"src": "/audio/school/words/s4-ma-rabo.mp3",
+"start": 840.855,
+"end": 841.26,
+"dur": 0.41,
+"flags": []
+},
+{
+"n": 244,
+"group": 25,
+"text": "ma aha",
+"used": "Heerka 4",
+"ids": [
+"word:s4-ma-aha"
+],
+"src": "/audio/school/words/s4-ma-aha.mp3",
+"start": 844.01,
+"end": 844.505,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 245,
+"group": 25,
+"text": "haa, sidaas",
+"used": "Heerka 4",
+"ids": [
+"word:s4-haa-2"
+],
+"src": "/audio/school/words/s4-haa-2.mp3",
+"start": 847.1,
+"end": 848.18,
+"dur": 1.08,
+"flags": [
+"has-pause"
+]
+},
+{
+"n": 246,
+"group": 25,
+"text": "kan",
+"used": "Heerka 4",
+"ids": [
+"word:s4-kan"
+],
+"src": "/audio/school/words/s4-kan.mp3",
+"start": 850.74,
+"end": 850.945,
+"dur": 0.2,
+"flags": []
+},
+{
+"n": 247,
+"group": 25,
+"text": "tani",
+"used": "Heerka 4",
+"ids": [
+"word:s4-tani"
+],
+"src": "/audio/school/words/s4-tani.mp3",
+"start": 853.785,
+"end": 854.1,
+"dur": 0.32,
+"flags": []
+},
+{
+"n": 248,
+"group": 25,
+"text": "kaas",
+"used": "Heerka 4",
+"ids": [
+"word:s4-kaas"
+],
+"src": "/audio/school/words/s4-kaas.mp3",
+"start": 856.95,
+"end": 857.315,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 249,
+"group": 25,
+"text": "taas",
+"used": "Heerka 4",
+"ids": [
+"word:s4-taas"
+],
+"src": "/audio/school/words/s4-taas.mp3",
+"start": 860.055,
+"end": 860.39,
+"dur": 0.34,
+"flags": []
+},
+{
+"n": 250,
+"group": 25,
+"text": "kor",
+"used": "Heerka 4",
+"ids": [
+"word:s4-kor"
+],
+"src": "/audio/school/words/s4-kor.mp3",
+"start": 862.31,
+"end": 862.57,
+"dur": 0.26,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 251,
+"group": 26,
+"text": "hoos",
+"used": "Heerka 4",
+"ids": [
+"word:s4-hoos"
+],
+"src": "/audio/school/words/s4-hoos.mp3",
+"start": 868.055,
+"end": 868.425,
+"dur": 0.37,
+"flags": []
+},
+{
+"n": 252,
+"group": 26,
+"text": "gudaha",
+"used": "Heerka 4",
+"ids": [
+"word:s4-gudaha-2"
+],
+"src": "/audio/school/words/s4-gudaha-2.mp3",
+"start": 870.875,
+"end": 871.265,
+"dur": 0.39,
+"flags": []
+},
+{
+"n": 253,
+"group": 26,
+"text": "dibadda",
+"used": "Heerka 4",
+"ids": [
+"word:s4-dibadda"
+],
+"src": "/audio/school/words/s4-dibadda.mp3",
+"start": 873.93,
+"end": 874.365,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 254,
+"group": 26,
+"text": "iyo",
+"used": "Heerka 4",
+"ids": [
+"word:s4-iyo"
+],
+"src": "/audio/school/words/s4-iyo.mp3",
+"start": 876.96,
+"end": 877.325,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 255,
+"group": 26,
+"text": "laakiin / laakiinse",
+"used": "Heerka 4",
+"ids": [
+"word:s4-laakiin"
+],
+"src": "/audio/school/words/s4-laakiin.mp3",
+"start": 879.68,
+"end": 881.905,
+"dur": 1.83,
+"flags": [
+"slash-removed"
+]
+},
+{
+"n": 256,
+"group": 26,
+"text": "maxaa yeelay",
+"used": "Heerka 4",
+"ids": [
+"word:s4-maxaa-yeelay"
+],
+"src": "/audio/school/words/s4-maxaa-yeelay.mp3",
+"start": 884.875,
+"end": 885.65,
+"dur": 0.78,
+"flags": []
+},
+{
+"n": 257,
+"group": 26,
+"text": "marka",
+"used": "Heerka 4",
+"ids": [
+"word:s4-marka"
+],
+"src": "/audio/school/words/s4-marka.mp3",
+"start": 888.29,
+"end": 888.61,
+"dur": 0.32,
+"flags": []
+},
+{
+"n": 258,
+"group": 26,
+"text": "ka hor",
+"used": "Heerka 4",
+"ids": [
+"word:s4-ka-hor"
+],
+"src": "/audio/school/words/s4-ka-hor.mp3",
+"start": 891.345,
+"end": 891.735,
+"dur": 0.39,
+"flags": []
+},
+{
+"n": 259,
+"group": 26,
+"text": "ka dib",
+"used": "Heerka 4",
+"ids": [
+"word:s4-ka-dib",
+"word:s5-ka-dib-2"
+],
+"src": "/audio/school/words/s4-ka-dib.mp3",
+"start": 894.355,
+"end": 894.685,
+"dur": 0.33,
+"flags": []
+},
+{
+"n": 260,
+"group": 26,
+"text": "nolol",
+"used": "Heerka 4",
+"ids": [
+"word:s4-nolol"
+],
+"src": "/audio/school/words/s4-nolol.mp3",
+"start": 896.56,
+"end": 897.02,
+"dur": 0.46,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 261,
+"group": 27,
+"text": "dugsiga",
+"used": "Heerka 4",
+"ids": [
+"word:s4-dugsiga-2"
+],
+"src": "/audio/school/words/s4-dugsiga-2.mp3",
+"start": 903.575,
+"end": 904.03,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 262,
+"group": 27,
+"text": "fikrad",
+"used": "Heerka 4",
+"ids": [
+"word:s4-fikrad",
+"word:s5-fikrad"
+],
+"src": "/audio/school/words/s4-fikrad.mp3",
+"start": 906.595,
+"end": 907.055,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 263,
+"group": 27,
+"text": "faahfaahin",
+"used": "Heerka 4",
+"ids": [
+"word:s4-faahfaahin"
+],
+"src": "/audio/school/words/s4-faahfaahin.mp3",
+"start": 909.57,
+"end": 910.185,
+"dur": 0.61,
+"flags": []
+},
+{
+"n": 264,
+"group": 27,
+"text": "gunaanad",
+"used": "Heerka 4",
+"ids": [
+"word:s4-gunaanad"
+],
+"src": "/audio/school/words/s4-gunaanad.mp3",
+"start": 912.76,
+"end": 913.455,
+"dur": 0.69,
+"flags": []
+},
+{
+"n": 265,
+"group": 27,
+"text": "sabab",
+"used": "Heerka 4",
+"ids": [
+"word:s4-sabab",
+"word:s5-sabab"
+],
+"src": "/audio/school/words/s4-sabab.mp3",
+"start": 916.025,
+"end": 916.575,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 266,
+"group": 27,
+"text": "natiijo",
+"used": "Heerka 4",
+"ids": [
+"word:s4-natiijo"
+],
+"src": "/audio/school/words/s4-natiijo.mp3",
+"start": 919.12,
+"end": 919.95,
+"dur": 0.83,
+"flags": []
+},
+{
+"n": 267,
+"group": 27,
+"text": "marka hore",
+"used": "Heerka 5",
+"ids": [
+"word:s5-marka-hore"
+],
+"src": "/audio/school/words/s5-marka-hore.mp3",
+"start": 922.61,
+"end": 923.445,
+"dur": 0.83,
+"flags": []
+},
+{
+"n": 268,
+"group": 27,
+"text": "ugu dambeyntii",
+"used": "Heerka 5",
+"ids": [
+"word:s5-ugu-dambeyntii"
+],
+"src": "/audio/school/words/s5-ugu-dambeyntii.mp3",
+"start": 926.2,
+"end": 927.265,
+"dur": 1.06,
+"flags": []
+},
+{
+"n": 269,
+"group": 27,
+"text": "dhacdo",
+"used": "Heerka 5",
+"ids": [
+"word:s5-dhacdo",
+"book:b09:word:b09-dhacdo"
+],
+"src": "/audio/school/words/s5-dhacdo.mp3",
+"start": 929.92,
+"end": 930.52,
+"dur": 0.6,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 270,
+"group": 27,
+"text": "xusuus",
+"used": "Heerka 5",
+"ids": [
+"word:s5-xusuus",
+"book:b09:word:b09-xusuus"
+],
+"src": "/audio/school/words/s5-xusuus.mp3",
+"start": 932.56,
+"end": 933.255,
+"dur": 0.69,
+"flags": []
+},
+{
+"n": 271,
+"group": 28,
+"text": "safar",
+"used": "Heerka 5",
+"ids": [
+"word:s5-safar",
+"book:b09:word:b09-safar"
+],
+"src": "/audio/school/words/s5-safar.mp3",
+"start": 940.21,
+"end": 940.855,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 272,
+"group": 28,
+"text": "tallaabo",
+"used": "Heerka 5",
+"ids": [
+"word:s5-tallaabo"
+],
+"src": "/audio/school/words/s5-tallaabo.mp3",
+"start": 943.64,
+"end": 944.285,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 273,
+"group": 28,
+"text": "markaas",
+"used": "Heerka 5",
+"ids": [
+"word:s5-markaas"
+],
+"src": "/audio/school/words/s5-markaas.mp3",
+"start": 947.095,
+"end": 947.815,
+"dur": 0.72,
+"flags": []
+},
+{
+"n": 274,
+"group": 28,
+"text": "ugu dambeyn",
+"used": "Heerka 5",
+"ids": [
+"word:s5-ugu-dambeyn"
+],
+"src": "/audio/school/words/s5-ugu-dambeyn.mp3",
+"start": 950.545,
+"end": 951.415,
+"dur": 0.87,
+"flags": []
+},
+{
+"n": 275,
+"group": 28,
+"text": "sharax",
+"used": "Heerka 5",
+"ids": [
+"word:s5-sharax"
+],
+"src": "/audio/school/words/s5-sharax.mp3",
+"start": 954.15,
+"end": 954.755,
+"dur": 0.6,
+"flags": []
+},
+{
+"n": 276,
+"group": 28,
+"text": "sababta",
+"used": "Heerka 5",
+"ids": [
+"word:s5-sababta"
+],
+"src": "/audio/school/words/s5-sababta.mp3",
+"start": 957.335,
+"end": 958.085,
+"dur": 0.75,
+"flags": []
+},
+{
+"n": 277,
+"group": 28,
+"text": "aragti",
+"used": "Heerka 5",
+"ids": [
+"word:s5-aragti"
+],
+"src": "/audio/school/words/s5-aragti.mp3",
+"start": 961.0,
+"end": 961.625,
+"dur": 0.62,
+"flags": []
+},
+{
+"n": 278,
+"group": 28,
+"text": "waxaan rumaysanahay",
+"used": "Heerka 5",
+"ids": [
+"word:s5-waxaan-rumaysanahay"
+],
+"src": "/audio/school/words/s5-waxaan-rumaysanahay.mp3",
+"start": 964.54,
+"end": 965.7,
+"dur": 1.16,
+"flags": []
+},
+{
+"n": 279,
+"group": 28,
+"text": "waxaan u malaynayaa",
+"used": "Heerka 5",
+"ids": [
+"word:s5-waxaan-malaynayaa"
+],
+"src": "/audio/school/words/s5-waxaan-malaynayaa.mp3",
+"start": 968.54,
+"end": 969.725,
+"dur": 1.18,
+"flags": []
+},
+{
+"n": 280,
+"group": 28,
+"text": "waan ku raacsanahay",
+"used": "Heerka 5",
+"ids": [
+"word:s5-waan-ku-raacsanahay"
+],
+"src": "/audio/school/words/s5-waan-ku-raacsanahay.mp3",
+"start": 971.765,
+"end": 972.92,
+"dur": 1.16,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 281,
+"group": 29,
+"text": "ma ku raacsana",
+"used": "Heerka 5",
+"ids": [
+"word:s5-ma-ku-raacsana"
+],
+"src": "/audio/school/words/s5-ma-ku-raacsana.mp3",
+"start": 978.885,
+"end": 979.88,
+"dur": 1.0,
+"flags": []
+},
+{
+"n": 282,
+"group": 29,
+"text": "su’aal xigta",
+"used": "Heerka 5",
+"ids": [
+"word:s5-su-aal-xigta"
+],
+"src": "/audio/school/words/s5-su-aal-xigta.mp3",
+"start": 982.51,
+"end": 983.51,
+"dur": 1.0,
+"flags": []
+},
+{
+"n": 283,
+"group": 29,
+"text": "dood",
+"used": "Heerka 5",
+"ids": [
+"word:s5-dood"
+],
+"src": "/audio/school/words/s5-dood.mp3",
+"start": 986.31,
+"end": 986.895,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 284,
+"group": 29,
+"text": "hoggaamin",
+"used": "Heerka 5",
+"ids": [
+"word:s5-hoggaamin"
+],
+"src": "/audio/school/words/s5-hoggaamin.mp3",
+"start": 989.56,
+"end": 990.355,
+"dur": 0.79,
+"flags": []
+},
+{
+"n": 285,
+"group": 29,
+"text": "ixtiraam",
+"used": "Heerka 5",
+"ids": [
+"word:s5-ixtiraam",
+"book:b10:word:b10-ixtiraam"
+],
+"src": "/audio/school/words/s5-ixtiraam.mp3",
+"start": 992.995,
+"end": 993.795,
+"dur": 0.8,
+"flags": []
+},
+{
+"n": 286,
+"group": 29,
+"text": "jile",
+"used": "Heerka 5",
+"ids": [
+"word:s5-jile"
+],
+"src": "/audio/school/words/s5-jile.mp3",
+"start": 996.4,
+"end": 997.005,
+"dur": 0.6,
+"flags": []
+},
+{
+"n": 287,
+"group": 29,
+"text": "goob",
+"used": "Heerka 5",
+"ids": [
+"word:s5-goob"
+],
+"src": "/audio/school/words/s5-goob.mp3",
+"start": 999.72,
+"end": 1000.33,
+"dur": 0.61,
+"flags": []
+},
+{
+"n": 288,
+"group": 29,
+"text": "khilaaf",
+"used": "Heerka 5",
+"ids": [
+"word:s5-khilaaf"
+],
+"src": "/audio/school/words/s5-khilaaf.mp3",
+"start": 1003.19,
+"end": 1003.875,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 289,
+"group": 29,
+"text": "xal",
+"used": "Heerka 5",
+"ids": [
+"word:s5-xal"
+],
+"src": "/audio/school/words/s5-xal.mp3",
+"start": 1006.59,
+"end": 1007.08,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 290,
+"group": 29,
+"text": "cawo",
+"used": "Heerka 5",
+"ids": [
+"word:s5-cawo"
+],
+"src": "/audio/school/words/s5-cawo.mp3",
+"start": 1009.045,
+"end": 1009.43,
+"dur": 0.39,
+"flags": [
+"similar-word",
+"ran-into-heading"
+]
+},
+{
+"n": 291,
+"group": 30,
+"text": "warbixin",
+"used": "Heerka 5",
+"ids": [
+"word:s5-warbixin"
+],
+"src": "/audio/school/words/s5-warbixin.mp3",
+"start": 1014.335,
+"end": 1015.035,
+"dur": 0.7,
+"flags": []
+},
+{
+"n": 292,
+"group": 30,
+"text": "xog",
+"used": "Heerka 5",
+"ids": [
+"word:s5-xog"
+],
+"src": "/audio/school/words/s5-xog.mp3",
+"start": 1017.575,
+"end": 1018.05,
+"dur": 0.48,
+"flags": []
+},
+{
+"n": 293,
+"group": 30,
+"text": "cabir",
+"used": "Heerka 5",
+"ids": [
+"word:s5-cabir"
+],
+"src": "/audio/school/words/s5-cabir.mp3",
+"start": 1020.755,
+"end": 1021.33,
+"dur": 0.58,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 294,
+"group": 30,
+"text": "barbar dhig",
+"used": "Heerka 5",
+"ids": [
+"word:s5-barbar-dhig"
+],
+"src": "/audio/school/words/s5-barbar-dhig.mp3",
+"start": 1023.875,
+"end": 1024.685,
+"dur": 0.81,
+"flags": []
+},
+{
+"n": 295,
+"group": 30,
+"text": "ujeeddo",
+"used": "Heerka 5",
+"ids": [
+"word:s5-ujeeddo"
+],
+"src": "/audio/school/words/s5-ujeeddo.mp3",
+"start": 1027.245,
+"end": 1027.96,
+"dur": 0.72,
+"flags": []
+},
+{
+"n": 296,
+"group": 30,
+"text": "soo koob",
+"used": "Heerka 5",
+"ids": [
+"word:s5-soo-koob"
+],
+"src": "/audio/school/words/s5-soo-koob.mp3",
+"start": 1030.455,
+"end": 1031.27,
+"dur": 0.82,
+"flags": []
+},
+{
+"n": 297,
+"group": 30,
+"text": "hadal dadweyne",
+"used": "Heerka 5",
+"ids": [
+"word:s5-hadal-dadweyne"
+],
+"src": "/audio/school/words/s5-hadal-dadweyne.mp3",
+"start": 1033.95,
+"end": 1035.195,
+"dur": 1.24,
+"flags": []
+},
+{
+"n": 298,
+"group": 30,
+"text": "bilow",
+"used": "Heerka 5",
+"ids": [
+"word:s5-bilow"
+],
+"src": "/audio/school/words/s5-bilow.mp3",
+"start": 1037.95,
+"end": 1038.53,
+"dur": 0.58,
+"flags": []
+},
+{
+"n": 299,
+"group": 30,
+"text": "jidh",
+"used": "Heerka 5",
+"ids": [
+"word:s5-jidh",
+"word:s6-jidh-2"
+],
+"src": "/audio/school/words/s5-jidh.mp3",
+"start": 1041.17,
+"end": 1041.53,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 300,
+"group": 30,
+"text": "dhamaad",
+"used": "Heerka 5",
+"ids": [
+"word:s5-dhamaad"
+],
+"src": "/audio/school/words/s5-dhamaad.mp3",
+"start": 1042.72,
+"end": 1043.395,
+"dur": 0.67,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 301,
+"group": 31,
+"text": "gabay",
+"used": "Heerka 6",
+"ids": [
+"word:s6-gabay"
+],
+"src": "/audio/school/words/s6-gabay.mp3",
+"start": 1048.28,
+"end": 1048.845,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 302,
+"group": 31,
+"text": "geeraar",
+"used": "Heerka 6",
+"ids": [
+"word:s6-geeraar"
+],
+"src": "/audio/school/words/s6-geeraar.mp3",
+"start": 1050.57,
+"end": 1051.29,
+"dur": 0.72,
+"flags": []
+},
+{
+"n": 303,
+"group": 31,
+"text": "buraanbur",
+"used": "Heerka 6",
+"ids": [
+"word:s6-buraanbur"
+],
+"src": "/audio/school/words/s6-buraanbur.mp3",
+"start": 1053.14,
+"end": 1053.93,
+"dur": 0.79,
+"flags": []
+},
+{
+"n": 304,
+"group": 31,
+"text": "hees",
+"used": "Heerka 6",
+"ids": [
+"word:s6-hees"
+],
+"src": "/audio/school/words/s6-hees.mp3",
+"start": 1055.685,
+"end": 1056.2,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 305,
+"group": 31,
+"text": "sheeko-xariir",
+"used": "Heerka 6",
+"ids": [
+"word:s6-sheeko-xariir"
+],
+"src": "/audio/school/words/s6-sheeko-xariir.mp3",
+"start": 1057.945,
+"end": 1058.795,
+"dur": 0.85,
+"flags": []
+},
+{
+"n": 306,
+"group": 31,
+"text": "maahmaah",
+"used": "Heerka 6",
+"ids": [
+"word:s6-maahmaah"
+],
+"src": "/audio/school/words/s6-maahmaah.mp3",
+"start": 1060.6,
+"end": 1061.325,
+"dur": 0.73,
+"flags": []
+},
+{
+"n": 307,
+"group": 31,
+"text": "hal-xidhaale",
+"used": "Heerka 6",
+"ids": [
+"word:s6-hal-xidhaale"
+],
+"src": "/audio/school/words/s6-hal-xidhaale.mp3",
+"start": 1063.215,
+"end": 1064.07,
+"dur": 0.86,
+"flags": []
+},
+{
+"n": 308,
+"group": 31,
+"text": "riwaayad",
+"used": "Heerka 6",
+"ids": [
+"word:s6-riwaayad"
+],
+"src": "/audio/school/words/s6-riwaayad.mp3",
+"start": 1066.02,
+"end": 1066.645,
+"dur": 0.62,
+"flags": []
+},
+{
+"n": 309,
+"group": 31,
+"text": "tix",
+"used": "Heerka 6",
+"ids": [
+"word:s6-tix"
+],
+"src": "/audio/school/words/s6-tix.mp3",
+"start": 1068.63,
+"end": 1068.99,
+"dur": 0.36,
+"flags": []
+},
+{
+"n": 310,
+"group": 31,
+"text": "tiraab",
+"used": "Heerka 6",
+"ids": [
+"word:s6-tiraab"
+],
+"src": "/audio/school/words/s6-tiraab.mp3",
+"start": 1070.855,
+"end": 1071.475,
+"dur": 0.62,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 311,
+"group": 32,
+"text": "abwaan",
+"used": "Heerka 6",
+"ids": [
+"word:s6-abwaan"
+],
+"src": "/audio/school/words/s6-abwaan.mp3",
+"start": 1076.945,
+"end": 1077.58,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 312,
+"group": 32,
+"text": "dhaxal",
+"used": "Heerka 6",
+"ids": [
+"word:s6-dhaxal"
+],
+"src": "/audio/school/words/s6-dhaxal.mp3",
+"start": 1080.03,
+"end": 1080.585,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 313,
+"group": 32,
+"text": "abaalmarin",
+"used": "Heerka 6",
+"ids": [
+"word:s6-abaalmarin"
+],
+"src": "/audio/school/words/s6-abaalmarin.mp3",
+"start": 1083.095,
+"end": 1083.88,
+"dur": 0.79,
+"flags": []
+},
+{
+"n": 314,
+"group": 32,
+"text": "nabad",
+"used": "Heerka 6",
+"ids": [
+"word:s6-nabad-2",
+"book:b10:word:b10-nabad"
+],
+"src": "/audio/school/words/s6-nabad-2.mp3",
+"start": 1086.28,
+"end": 1086.62,
+"dur": 0.34,
+"flags": []
+},
+{
+"n": 315,
+"group": 32,
+"text": "xikmad",
+"used": "Heerka 6",
+"ids": [
+"word:s6-xikmad"
+],
+"src": "/audio/school/words/s6-xikmad.mp3",
+"start": 1089.37,
+"end": 1089.815,
+"dur": 0.45,
+"flags": []
+},
+{
+"n": 316,
+"group": 32,
+"text": "isticmaal",
+"used": "Heerka 6",
+"ids": [
+"word:s6-isticmaal"
+],
+"src": "/audio/school/words/s6-isticmaal.mp3",
+"start": 1092.505,
+"end": 1093.385,
+"dur": 0.88,
+"flags": []
+},
+{
+"n": 317,
+"group": 32,
+"text": "sawir maskaxeed",
+"used": "Heerka 6",
+"ids": [
+"word:s6-sawir-maskaxeed"
+],
+"src": "/audio/school/words/s6-sawir-maskaxeed.mp3",
+"start": 1096.23,
+"end": 1097.26,
+"dur": 1.03,
+"flags": []
+},
+{
+"n": 318,
+"group": 32,
+"text": "celcelis",
+"used": "Heerka 6",
+"ids": [
+"word:s6-celcelis"
+],
+"src": "/audio/school/words/s6-celcelis.mp3",
+"start": 1100.26,
+"end": 1100.995,
+"dur": 0.73,
+"flags": []
+},
+{
+"n": 319,
+"group": 32,
+"text": "laxan",
+"used": "Heerka 6",
+"ids": [
+"word:s6-laxan"
+],
+"src": "/audio/school/words/s6-laxan.mp3",
+"start": 1103.845,
+"end": 1104.505,
+"dur": 0.66,
+"flags": []
+},
+{
+"n": 320,
+"group": 32,
+"text": "mawduuc",
+"used": "Heerka 6",
+"ids": [
+"word:s6-mawduuc"
+],
+"src": "/audio/school/words/s6-mawduuc.mp3",
+"start": 1106.64,
+"end": 1107.345,
+"dur": 0.7,
+"flags": []
+},
+{
+"n": 321,
+"group": 33,
+"text": "dareen",
+"used": "Heerka 6",
+"ids": [
+"word:s6-dareen"
+],
+"src": "/audio/school/words/s6-dareen.mp3",
+"start": 1113.28,
+"end": 1113.87,
+"dur": 0.59,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 322,
+"group": 33,
+"text": "caddayn",
+"used": "Heerka 6",
+"ids": [
+"word:s6-caddayn"
+],
+"src": "/audio/school/words/s6-caddayn.mp3",
+"start": 1116.83,
+"end": 1117.575,
+"dur": 0.74,
+"flags": []
+},
+{
+"n": 323,
+"group": 33,
+"text": "qiimayn",
+"used": "Heerka 6",
+"ids": [
+"word:s6-qiimayn"
+],
+"src": "/audio/school/words/s6-qiimayn.mp3",
+"start": 1120.45,
+"end": 1121.005,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 324,
+"group": 33,
+"text": "dhaqan",
+"used": "Heerka 6",
+"ids": [
+"word:s6-dhaqan"
+],
+"src": "/audio/school/words/s6-dhaqan.mp3",
+"start": 1123.92,
+"end": 1124.585,
+"dur": 0.66,
+"flags": []
+},
+{
+"n": 325,
+"group": 33,
+"text": "xuquuq",
+"used": "Heerka 6",
+"ids": [
+"word:s6-xuquuq"
+],
+"src": "/audio/school/words/s6-xuquuq.mp3",
+"start": 1127.38,
+"end": 1127.88,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 326,
+"group": 33,
+"text": "maqaal",
+"used": "Heerka 6",
+"ids": [
+"word:s6-maqaal"
+],
+"src": "/audio/school/words/s6-maqaal.mp3",
+"start": 1130.89,
+"end": 1131.575,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 327,
+"group": 33,
+"text": "cinwaan",
+"used": "Heerka 6",
+"ids": [
+"word:s6-cinwaan"
+],
+"src": "/audio/school/words/s6-cinwaan.mp3",
+"start": 1134.545,
+"end": 1135.13,
+"dur": 0.59,
+"flags": []
+},
+{
+"n": 328,
+"group": 33,
+"text": "rasmi",
+"used": "Heerka 6",
+"ids": [
+"word:s6-rasmi"
+],
+"src": "/audio/school/words/s6-rasmi.mp3",
+"start": 1138.2,
+"end": 1138.635,
+"dur": 0.43,
+"flags": []
+},
+{
+"n": 329,
+"group": 33,
+"text": "mashruuc",
+"used": "Heerka 6",
+"ids": [
+"word:s6-mashruuc"
+],
+"src": "/audio/school/words/s6-mashruuc.mp3",
+"start": 1141.73,
+"end": 1142.285,
+"dur": 0.55,
+"flags": []
+},
+{
+"n": 330,
+"group": 33,
+"text": "bandhig",
+"used": "Heerka 6",
+"ids": [
+"word:s6-bandhig"
+],
+"src": "/audio/school/words/s6-bandhig.mp3",
+"start": 1144.615,
+"end": 1145.08,
+"dur": 0.47,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 331,
+"group": 34,
+"text": "hal-abuur",
+"used": "Heerka 6",
+"ids": [
+"word:s6-hal-abuur"
+],
+"src": "/audio/school/words/s6-hal-abuur.mp3",
+"start": 1162.27,
+"end": 1163.095,
+"dur": 0.82,
+"flags": []
+},
+{
+"n": 332,
+"group": 34,
+"text": "salaan",
+"used": "Buug 1: Salaan, saaxiib!",
+"ids": [
+"book:b01:word:b01-salaan"
+],
+"src": "/audio/books/book-01/words/salaan.mp3",
+"start": 1165.77,
+"end": 1166.47,
+"dur": 0.7,
+"flags": []
+},
+{
+"n": 333,
+"group": 34,
+"text": "magac",
+"used": "Buug 1: Salaan, saaxiib!",
+"ids": [
+"book:b01:word:b01-magac"
+],
+"src": "/audio/books/book-01/words/magac.mp3",
+"start": 1169.255,
+"end": 1169.675,
+"dur": 0.42,
+"flags": []
+},
+{
+"n": 334,
+"group": 34,
+"text": "fiican",
+"used": "Buug 1: Salaan, saaxiib!",
+"ids": [
+"book:b01:word:b01-fiican"
+],
+"src": "/audio/books/book-01/words/fiican.mp3",
+"start": 1172.585,
+"end": 1173.18,
+"dur": 0.6,
+"flags": []
+},
+{
+"n": 335,
+"group": 34,
+"text": "qol",
+"used": "Buug 3: Gurigayga",
+"ids": [
+"book:b03:word:b03-qol"
+],
+"src": "/audio/books/book-03/words/qol.mp3",
+"start": 1175.985,
+"end": 1176.505,
+"dur": 0.52,
+"flags": []
+},
+{
+"n": 336,
+"group": 34,
+"text": "fasal",
+"used": "Buug 4: Dugsigayga",
+"ids": [
+"book:b04:word:b04-fasal"
+],
+"src": "/audio/books/book-04/words/fasal.mp3",
+"start": 1179.21,
+"end": 1179.865,
+"dur": 0.65,
+"flags": []
+},
+{
+"n": 337,
+"group": 34,
+"text": "waxbarasho",
+"used": "Buug 4: Dugsigayga",
+"ids": [
+"book:b04:word:b04-waxbarasho"
+],
+"src": "/audio/books/book-04/words/waxbarasho.mp3",
+"start": 1182.755,
+"end": 1183.61,
+"dur": 0.85,
+"flags": []
+},
+{
+"n": 338,
+"group": 34,
+"text": "qiime",
+"used": "Buug 5: Suuqa",
+"ids": [
+"book:b05:word:b05-qiime"
+],
+"src": "/audio/books/book-05/words/qiime.mp3",
+"start": 1186.485,
+"end": 1186.97,
+"dur": 0.49,
+"flags": []
+},
+{
+"n": 339,
+"group": 34,
+"text": "geel",
+"used": "Buug 6: Xayawaanka",
+"ids": [
+"book:b06:word:b06-geel"
+],
+"src": "/audio/books/book-06/words/geel.mp3",
+"start": 1189.815,
+"end": 1190.315,
+"dur": 0.5,
+"flags": []
+},
+{
+"n": 340,
+"group": 34,
+"text": "ari",
+"used": "Buug 6: Xayawaanka",
+"ids": [
+"book:b06:word:b06-ari"
+],
+"src": "/audio/books/book-06/words/ari.mp3",
+"start": 1192.645,
+"end": 1192.915,
+"dur": 0.27,
+"flags": [
+"similar-word",
+"ran-into-heading"
+]
+},
+{
+"n": 341,
+"group": 35,
+"text": "ido",
+"used": "Buug 6: Xayawaanka",
+"ids": [
+"book:b06:word:b06-ido"
+],
+"src": "/audio/books/book-06/words/ido.mp3",
+"start": 1208.225,
+"end": 1208.68,
+"dur": 0.46,
+"flags": []
+},
+{
+"n": 342,
+"group": 35,
+"text": "daruur",
+"used": "Buug 7: Maalin roobaad",
+"ids": [
+"book:b07:word:b07-daruur"
+],
+"src": "/audio/books/book-07/words/daruur.mp3",
+"start": 1211.44,
+"end": 1212.12,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 343,
+"group": 35,
+"text": "cimilo",
+"used": "Buug 7: Maalin roobaad",
+"ids": [
+"book:b07:word:b07-cimilo"
+],
+"src": "/audio/books/book-07/words/cimilo.mp3",
+"start": 1214.93,
+"end": 1215.56,
+"dur": 0.63,
+"flags": []
+},
+{
+"n": 344,
+"group": 35,
+"text": "dhul",
+"used": "Buug 7: Maalin roobaad",
+"ids": [
+"book:b07:word:b07-dhul"
+],
+"src": "/audio/books/book-07/words/dhul.mp3",
+"start": 1218.32,
+"end": 1218.87,
+"dur": 0.55,
+"flags": [
+"similar-word"
+]
+},
+{
+"n": 345,
+"group": 35,
+"text": "magaalo",
+"used": "Buug 8: Socodka magaalada",
+"ids": [
+"book:b08:word:b08-magaalo"
+],
+"src": "/audio/books/book-08/words/magaalo.mp3",
+"start": 1221.655,
+"end": 1222.375,
+"dur": 0.72,
+"flags": []
+},
+{
+"n": 346,
+"group": 35,
+"text": "maktabad",
+"used": "Buug 8: Socodka magaalada",
+"ids": [
+"book:b08:word:b08-maktabad"
+],
+"src": "/audio/books/book-08/words/maktabad.mp3",
+"start": 1225.12,
+"end": 1225.755,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 347,
+"group": 35,
+"text": "masaajid",
+"used": "Buug 8: Socodka magaalada",
+"ids": [
+"book:b08:word:b08-masaajid"
+],
+"src": "/audio/books/book-08/words/masaajid.mp3",
+"start": 1228.855,
+"end": 1229.495,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 348,
+"group": 35,
+"text": "dukaan",
+"used": "Buug 8: Socodka magaalada",
+"ids": [
+"book:b08:word:b08-dukaan"
+],
+"src": "/audio/books/book-08/words/dukaan.mp3",
+"start": 1232.555,
+"end": 1233.275,
+"dur": 0.72,
+"flags": []
+},
+{
+"n": 349,
+"group": 35,
+"text": "xaafad",
+"used": "Buug 8: Socodka magaalada",
+"ids": [
+"book:b08:word:b08-xaafad"
+],
+"src": "/audio/books/book-08/words/xaafad.mp3",
+"start": 1236.155,
+"end": 1236.71,
+"dur": 0.56,
+"flags": []
+},
+{
+"n": 350,
+"group": 35,
+"text": "farxad",
+"used": "Buug 9: Maalin aan la illaabi karin",
+"ids": [
+"book:b09:word:b09-farxad"
+],
+"src": "/audio/books/book-09/words/farxad.mp3",
+"start": 1238.935,
+"end": 1239.635,
+"dur": 0.7,
+"flags": [
+"ran-into-heading"
+]
+},
+{
+"n": 351,
+"group": 36,
+"text": "booqasho",
+"used": "Buug 9: Maalin aan la illaabi karin",
+"ids": [
+"book:b09:word:b09-booqasho"
+],
+"src": "/audio/books/book-09/words/booqasho.mp3",
+"start": 1250.175,
+"end": 1250.935,
+"dur": 0.76,
+"flags": []
+},
+{
+"n": 352,
+"group": 36,
+"text": "wadajir",
+"used": "Buug 10: Nabad iyo wadajir",
+"ids": [
+"book:b10:word:b10-wadajir"
+],
+"src": "/audio/books/book-10/words/wadajir.mp3",
+"start": 1253.645,
+"end": 1254.155,
+"dur": 0.51,
+"flags": []
+},
+{
+"n": 353,
+"group": 36,
+"text": "midnimo",
+"used": "Buug 10: Nabad iyo wadajir",
+"ids": [
+"book:b10:word:b10-midnimo"
+],
+"src": "/audio/books/book-10/words/midnimo.mp3",
+"start": 1257.165,
+"end": 1257.85,
+"dur": 0.68,
+"flags": []
+},
+{
+"n": 354,
+"group": 36,
+"text": "caawimo",
+"used": "Buug 10: Nabad iyo wadajir",
+"ids": [
+"book:b10:word:b10-caawimo"
+],
+"src": "/audio/books/book-10/words/caawimo.mp3",
+"start": 1260.58,
+"end": 1261.275,
+"dur": 0.69,
+"flags": []
+},
+{
+"n": 355,
+"group": 36,
+"text": "caddaalad",
+"used": "Buug 10: Nabad iyo wadajir",
+"ids": [
+"book:b10:word:b10-caddaalad"
+],
+"src": "/audio/books/book-10/words/caddaalad.mp3",
+"start": 1263.945,
+"end": 1264.58,
+"dur": 0.64,
+"flags": []
+},
+{
+"n": 356,
+"group": 36,
+"text": "jacayl",
+"used": "Buug 10: Nabad iyo wadajir",
+"ids": [
+"book:b10:word:b10-jacayl"
+],
+"src": "/audio/books/book-10/words/jacayl.mp3",
+"start": 1267.405,
+"end": 1268.055,
+"dur": 0.65,
+"flags": []
+}
+]

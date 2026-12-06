@@ -8,6 +8,7 @@
  */
 import type { AudioEntry } from '../audio';
 import { allDialogues, allLessons, allPassages, allVocabulary } from './index';
+import { ttsWordAudit } from '../recordings/tts-words';
 
 /** Changes to this audit map must be backed by real recordings and evidence. */
 export const schoolRecordingAudit: Record<string, Partial<AudioEntry>> = {};
@@ -16,6 +17,7 @@ const entry = (id: string, text: string, path: string, kind: AudioEntry['kind'],
   id, contentId, text, path, kind,
   status: 'NOT_RECORDED', reviewStatus: 'NOT_RECORDED', pronunciationStatus: 'NOT_RECORDED',
   speaker: '', dialect: '', license: '', consent: '', recordedAt: '', reviewer: '', reviewedAt: '', reviewEvidence: '',
+  ...ttsWordAudit(id),
   ...schoolRecordingAudit[id],
 });
 
