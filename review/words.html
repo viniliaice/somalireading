@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the 356 word clips</title>
+<style>
+  :root { --blue:#2743c9; --orange:#f28c28; --ink:#1d2433; --soft:#eef1fb; --bad:#c62828; --ok:#2e7d32; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fafbff; }
+  header { position:sticky; top:0; z-index:2; background:var(--blue); color:#fff; padding:12px 16px; }
+  header h1 { margin:0 0 4px; font-size:1.15rem; }
+  header p { margin:0; font-size:.9rem; opacity:.95; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
+  .bar button, .bar label { font:inherit; font-size:.9rem; }
+  main { max-width:860px; margin:0 auto; padding:12px 12px 120px; }
+  .intro { background:#fff; border:1px solid #dfe4f5; border-radius:12px; padding:12px 14px; margin:8px 0 16px; }
+  .intro li { margin:2px 0; }
+  h2 { font-size:1rem; margin:22px 0 8px; display:flex; gap:10px; align-items:center; }
+  .row { display:grid; grid-template-columns:44px 52px 1fr auto; gap:8px; align-items:center; background:#fff;
+         border:1px solid #e3e7f3; border-radius:10px; padding:6px 8px; margin:6px 0; }
+  .row.bad { border-color:var(--bad); background:#fff5f5; }
+  .row.playing { outline:3px solid var(--orange); }
+  .n { color:#6b7280; font-variant-numeric:tabular-nums; text-align:right; }
+  .so { font-size:1.15rem; font-weight:600; }
+  .used { display:block; font-size:.78rem; color:#6b7280; font-weight:400; }
+  .flag { display:inline-block; font-size:.72rem; font-weight:600; border-radius:999px; padding:1px 8px; margin:2px 4px 0 0; background:#fff3e0; color:#8a4b00; }
+  button { min-height:44px; min-width:44px; border-radius:10px; border:1px solid #c9d0ea; background:#fff; cursor:pointer; font:inherit; }
+  button.play { background:var(--blue); color:#fff; border-color:var(--blue); font-size:1.1rem; }
+  button.mark[aria-pressed="true"] { background:var(--bad); color:#fff; border-color:var(--bad); }
+  .note { grid-column:2 / -1; display:none; }
+  .row.bad .note { display:block; }
+  .note input { width:100%; min-height:40px; font:inherit; padding:6px 8px; border:1px solid #e0b4b4; border-radius:8px; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #dfe4f5; padding:10px 12px; }
+  footer .inner { max-width:860px; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  footer textarea { width:100%; height:90px; font:13px/1.4 ui-monospace, monospace; display:none; }
+  footer.show textarea { display:block; }
+  .count { font-weight:600; }
+  @media (max-width:520px){ .row { grid-template-columns:34px 48px 1fr; } .row .mark { grid-column:3; justify-self:start; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Check the 356 word clips (AI voice)</h1>
+  <p>Cut from <i>ElevenLabs_2026-12-05T22_12_03__s50_sim75_v4 (2).mp3</i>. Children can't hear them yet. They stay locked until you approve.</p>
+  <div class="bar">
+    <label><input type="checkbox" id="onlyFlagged"> Only show clips I flagged for a closer listen</label>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <b>How to check</b>
+    <ol>
+      <li>Press ▶ on each word (or “▶ Play group” to hear all 10). Check that it is the <b>right word</b>, the <b>whole word</b> (no missing end), and that <b>no number is heard</b> after it.</li>
+      <li>If something is wrong, press <b>✗ Problem</b> and type what you hear (optional).</li>
+      <li>At the bottom, press <b>Copy my answers</b> and paste them into the chat.</li>
+    </ol>
+    <b>Orange labels</b> mark clips worth a closer listen:
+    <ul>
+      <li><span class="flag">ran into heading</span> the AI voice ran straight from the word into the next group heading, so the cut is between joined words.</li>
+      <li><span class="flag">similar word</span> my checker confused it with a similar word nearby (e.g. Fur/Xir buugga). The numbers on both sides match, so it's probably right.</li>
+      <li><span class="flag">slash removed</span> the AI voice said the English word “slash”; I cut it out and joined the two words.</li>
+      <li><span class="flag">has pause</span> the phrase has a comma or question mark, so it keeps the AI voice's pause.</li>
+    </ul>
+    Almost every word ran straight into the next number, so word endings are the main thing to listen for.
+  </div>
+  <div id="list">Loading…</div>
+</main>
+<footer id="foot">
+  <div class="inner">
+    <span class="count" id="count">0 problems</span>
+    <button id="copy">Copy my answers</button>
+    <button id="clear">Clear marks</button>
+    <textarea id="out" readonly aria-label="Your answers"></textarea>
+  </div>
+</footer>
+<script>
+const FLAG_TEXT = {'ran-into-heading':'ran into heading','similar-word':'similar word','slash-removed':'slash removed','has-pause':'has pause'};
+const KEY = 'somali_word_clip_review_v1';
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { marks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch {} update(); };
+let current = null, queue = [];
+function play(item, rowEl, then) {
+  if (current) { current.audio.pause(); current.row.classList.remove('playing'); }
+  const audio = new Audio(item.src + '?v=1');
+  current = {audio, row: rowEl};
+  rowEl.classList.add('playing');
+  audio.onended = audio.onerror = () => { rowEl.classList.remove('playing'); if (then) setTimeout(then, 450); };
+  audio.play().catch(() => rowEl.classList.remove('playing'));
+}
+function update() {
+  const bad = Object.keys(marks).filter(k => marks[k] && marks[k].bad);
+  document.getElementById('count').textContent = bad.length === 1 ? '1 problem' : bad.length + ' problems';
+}
+fetch('./words-review.json').then(r => r.json()).then(items => {
+  const list = document.getElementById('list'); list.textContent = '';
+  const groups = {};
+  items.forEach(it => (groups[it.group] ||= []).push(it));
+  Object.keys(groups).map(Number).sort((a,b)=>a-b).forEach(g => {
+    const h = document.createElement('h2');
+    h.innerHTML = `<span>Koox ${g}</span>`;
+    const pg = document.createElement('button'); pg.textContent = '▶ Play group';
+    h.appendChild(pg); list.appendChild(h);
+    const rows = [];
+    groups[g].forEach(it => {
+      const row = document.createElement('div'); row.className = 'row'; row.dataset.flagged = it.flags.length ? '1' : '';
+      const flags = it.flags.map(f => `<span class="flag">${FLAG_TEXT[f] || f}</span>`).join('');
+      row.innerHTML = `<span class="n">${it.n}</span><button class="play" aria-label="Play ${it.text}">▶</button>
+        <span class="so" lang="so">${it.text}<span class="used" lang="en">${it.used} · ${it.dur}s</span>${flags}</span>
+        <button class="mark" aria-pressed="false">✗ Problem</button>
+        <label class="note">What do you hear? <input type="text" placeholder="e.g. end is cut off / wrong word / number at the end"></label>`;
+      const mk = row.querySelector('.mark'), note = row.querySelector('.note input');
+      const st = marks[it.n];
+      if (st && st.bad) { row.classList.add('bad'); mk.setAttribute('aria-pressed','true'); note.value = st.note || ''; }
+      row.querySelector('.play').onclick = () => play(it, row);
+      mk.onclick = () => {
+        const on = mk.getAttribute('aria-pressed') !== 'true';
+        mk.setAttribute('aria-pressed', String(on)); row.classList.toggle('bad', on);
+        marks[it.n] = {bad: on, note: note.value, text: it.text}; save();
+      };
+      note.oninput = () => { marks[it.n] = {bad: true, note: note.value, text: it.text}; save(); };
+      rows.push([it,row]); list.appendChild(row);
+    });
+    pg.onclick = () => { let i = 0; const next = () => { if (i < rows.length) { const [it,row] = rows[i++]; row.scrollIntoView({block:'center', behavior:'smooth'}); play(it,row,next); } }; next(); };
+  });
+  document.getElementById('onlyFlagged').onchange = e => {
+    document.querySelectorAll('.row').forEach(r => { r.style.display = e.target.checked && !r.dataset.flagged ? 'none' : ''; });
+  };
+  document.getElementById('copy').onclick = async () => {
+    const bad = Object.keys(marks).filter(k => marks[k] && marks[k].bad).map(Number).sort((a,b)=>a-b);
+    const lines = bad.length ? bad.map(n => `${n}. ${marks[n].text}${marks[n].note ? ' — ' + marks[n].note : ''}`) : ['No problems.'];
+    const text = `Word clip check: ${bad.length} problem(s) out of 356\n` + lines.join('\n') + (bad.length ? '\nAll other clips are OK.' : '');
+    const out = document.getElementById('out'); out.value = text; document.getElementById('foot').classList.add('show');
+    try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied ✓'; } catch { out.select(); }
+  };
+  document.getElementById('clear').onclick = () => { if (confirm('Clear all your marks?')) { marks = {}; save(); location.reload(); } };
+  update();
+});
+</script>
+</body>
+</html>

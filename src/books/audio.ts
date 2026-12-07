@@ -6,11 +6,13 @@
  */
 import type { AudioEntry } from '../audio';
 import { allBookPages, allBookWords, books } from './index';
+import { ttsWordAudit } from '../recordings/tts-words';
 
 const entry = (id: string, text: string, path: string, kind: AudioEntry['kind'], contentId: string): AudioEntry => ({
   id, contentId, text, path, kind,
   status: 'NOT_RECORDED', reviewStatus: 'NOT_RECORDED', pronunciationStatus: 'NOT_RECORDED',
   speaker: '', dialect: '', license: '', consent: '', recordedAt: '', reviewer: '', reviewedAt: '', reviewEvidence: '',
+  ...ttsWordAudit(id),
 });
 
 function buildBookAudio(): AudioEntry[] {

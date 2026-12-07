@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { books, allBookPages, allBookWords, libraryTotals, objectiveQuestions, outputQuestion } from '../src/books/index';
 import { BOOK_PAGE_COUNT, type StoryBook } from '../src/books/types';
 import { bookAudioManifest } from '../src/books/audio';
+import { ttsWordIds } from '../src/recordings/tts-words';
 
 const PUBLIC = join(process.cwd(), 'public');
 
@@ -139,7 +140,8 @@ describe('review and audio honesty', () => {
 
   it('book audio is NOT_RECORDED with the full metadata columns present', () => {
     expect(bookAudioManifest.length).toBe(50 * 2 + books.reduce((n, b) => n + b.words.length, 0));
-    for (const a of bookAudioManifest) {
+    // Word clips cut from the AI-voice file are checked in tests/tts-words.test.ts.
+    for (const a of bookAudioManifest.filter(x => !ttsWordIds.has(x.id))) {
       expect(a.status).toBe('NOT_RECORDED');
       expect(a.reviewStatus).toBe('NOT_RECORDED');
       expect(a.dialect).toBe(''); // filled by the recording workflow, never invented

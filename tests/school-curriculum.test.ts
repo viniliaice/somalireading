@@ -10,6 +10,7 @@ import {
   lessonSkills, objectiveExercises, schoolTotals, stages,
 } from '../src/curriculum/index';
 import { schoolAudioManifest } from '../src/curriculum/audio';
+import { ttsWordIds } from '../src/recordings/tts-words';
 import { diagnosticItems, pathways, scoreDiagnostic } from '../src/curriculum/pathways';
 import { buildContentReview, contentReview, hasContentApproval } from '../src/curriculum/review';
 import { readingLevels } from '../src/curriculum/reading';
@@ -182,7 +183,8 @@ describe('Stage 1 preservation', () => {
 describe('audio manifest for school content', () => {
   it('starts every school recording as NOT_RECORDED and unapproved', () => {
     expect(schoolAudioManifest.length).toBeGreaterThan(100);
-    for (const a of schoolAudioManifest) {
+    // Word clips cut from the AI-voice file are checked in tests/tts-words.test.ts.
+    for (const a of schoolAudioManifest.filter(x => !ttsWordIds.has(x.id))) {
       expect(a.status).toBe('NOT_RECORDED');
       expect(a.reviewStatus).toBe('NOT_RECORDED');
       expect(a.pronunciationStatus).toBe('NOT_RECORDED');
