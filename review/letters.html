@@ -24,6 +24,7 @@
   .row.playing, button.ref.playing { outline:3px solid var(--orange); }
   .n { color:#6b7280; font-variant-numeric:tabular-nums; text-align:right; font-size:.85rem; }
   .so { font-size:1.15rem; font-weight:600; }
+  .badge.no { background:#fdecea; color:#8e1b1b; }
   .badge { display:inline-block; font-size:.72rem; font-weight:700; border-radius:999px; padding:1px 8px; margin-left:6px; background:#e8f5e9; color:#1b5e20; vertical-align:middle; }
   button { min-height:44px; min-width:44px; border-radius:10px; border:1px solid #c9d0ea; background:#fff; cursor:pointer; font:inherit; padding:0 10px; }
   button.play { background:var(--blue); color:#fff; border-color:var(--blue); font-size:1.1rem; padding:0; }
@@ -43,7 +44,7 @@
 <body>
 <header>
   <h1>Check the AI letter sounds</h1>
-  <p>ElevenLabs voices “Anas” (107 clips) and “Salma” (short “a”). Only Salma's a-4 is used in the app; the others are candidates. <a href="./words.html">Word clips →</a></p>
+  <p>ElevenLabs voices “Anas” (107 clips) and “Salma” (short “a”). Green = in the app now. <a href="./words.html">Word clips →</a></p>
 </header>
 <main>
   <div class="intro">
@@ -53,7 +54,7 @@
       <li>Is it the <b>right Somali sound</b>, said clearly and not cut off? If not, press <b>✗ Problem</b> and type what's wrong (optional).</li>
       <li>At the bottom, press <b>Copy my answers</b> and paste them into the chat.</li>
     </ol>
-    The consonants are said as syllables with “a” (Ba, Ca, Dha…), followed by two example words. Nothing here changes the app until you decide.
+    The consonants are said as syllables with “a” (Ba, Ca, Dha…), followed by two example words. Since 2026-12-07 the app uses Anas for 19 consonants, the 5 long vowels and 5 words (green). c, dh and the short vowels e, i, o, u are still your recordings; short a is Salma.
   </div>
   <div id="list">Loading…</div>
 </main>
@@ -102,7 +103,7 @@ fetch('./letters-review.json').then(r => r.json()).then(sections => {
       total++; order.push(it.key);
       const row = document.createElement('div'); row.className = 'row';
       row.innerHTML = `<span class="n">${esc(it.label)}</span><button class="play" aria-label="Play ${esc(it.text)}">▶</button>
-        <span class="so" lang="so">${esc(it.text)}${it.badge ? `<span class="badge" lang="en">${esc(it.badge)}</span>` : ''}</span>
+        <span class="so" lang="so">${esc(it.text)}${it.badge ? `<span class="badge${it.badge.startsWith('not') ? ' no' : ''}" lang="en">${esc(it.badge)}</span>` : ''}</span>
         <button class="mark" aria-pressed="false">✗ Problem</button>
         <label class="note">What's wrong? <input type="text" placeholder="e.g. wrong sound / cut off / sounds English"></label>`;
       const mk = row.querySelector('.mark'), note = row.querySelector('.note input');

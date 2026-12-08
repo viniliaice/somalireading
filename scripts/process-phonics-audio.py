@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Convert Stage 1 phonics recordings into the MP3 files the app expects.
 
-Input:  audio-masters/*.m4a  (original phone recordings, kept untouched), except the sounds listed
-        in SOURCE_OVERRIDES (short "a" comes from an ElevenLabs file supplied on 2026-12-05)
+Input:  audio-masters/*.m4a  (original phone recordings, kept untouched), except the clips listed
+        in SOURCE_OVERRIDES (short "a" from the ElevenLabs "Salma" file; most consonants, the long
+        vowels and five words from the ElevenLabs "Anas" file, both supplied on 2026-12-05)
 Output: public/audio/sounds/<grapheme>.mp3  and  public/audio/words/<word>.mp3
 
 Processing per clip (no noise reduction or other effects):
@@ -49,8 +50,44 @@ WORDS = ["af", "eray", "ilig", "orod", "ubax", "bisad", "tufaax", "jalaato", "xa
 # Short "a": the owner's A.m4a contains no voiced vowel (breath and clicks only, see
 # teacher-review/QA_FINAL_REPORT.md). On 2026-12-05 the owner supplied an ElevenLabs recording and
 # chose the 4th lone "a" in it (11.61-12.02 s). A.m4a itself is kept untouched.
+# Anas (ElevenLabs AI voice, 2026-12-07): the owner listened to all 107 Anas clips on
+# review/letters.html and asked for every Anas recording to be used except the ones with problems:
+# c ("Ca" sounds like "qaa"), dh ("Dha" sounds like English "tha") and the glottal-stop words.
+# So c and dh stay the owner's recordings. Anas has no lone short e/i/o/u, so those stay the owner's
+# too. Times are the cut points in audio-candidates/elevenlabs-anas-2026-12-05/manifest.csv. Long vowels
+# use the second, level take in each vowel group ("aa", not the rising "Aa").
+ANAS = "ElevenLabs_2026-12-05T15_26_13_Anas - Calm, Attractive and Clear_pvc_s50_sim75_v4.mp3"
 SOURCE_OVERRIDES = {
     "a": ("ElevenLabs_2026-12-05T15_38_51_Salma - Calm_pvc_s50_sim75_v4.mp3", 11.61, 12.02),
+    "b": (ANAS, 0.02, 0.56),  # #1 "Ba"
+    "d": (ANAS, 4.74, 5.37),  # #7 "Da"
+    "f": (ANAS, 9.62, 10.22),  # #13 "Fa"
+    "g": (ANAS, 12.12, 12.70),  # #16 "Ga"
+    "h": (ANAS, 14.42, 14.96),  # #19 "Ha"
+    "j": (ANAS, 16.74, 17.33),  # #22 "Ja"
+    "k": (ANAS, 19.21, 19.68),  # #25 "Ka"
+    "kh": (ANAS, 21.40, 21.97),  # #28 "Kha"
+    "l": (ANAS, 23.28, 23.83),  # #30 "La"
+    "m": (ANAS, 25.56, 26.13),  # #33 "Ma"
+    "n": (ANAS, 28.10, 28.66),  # #36 "Na"
+    "r": (ANAS, 30.67, 31.22),  # #39 "Ra"
+    "s": (ANAS, 33.03, 33.61),  # #42 "Sa"
+    "sh": (ANAS, 35.42, 36.01),  # #45 "Sha"
+    "t": (ANAS, 37.79, 38.21),  # #48 "Ta"
+    "w": (ANAS, 39.80, 40.37),  # #51 "Wa"
+    "x": (ANAS, 41.96, 42.49),  # #54 "Xa"
+    "y": (ANAS, 44.15, 44.69),  # #57 "Ya"
+    "q": (ANAS, 46.55, 46.98),  # #60 "Qa"
+    "aa": (ANAS, 51.69, 52.15),  # #67 "aa"
+    "ee": (ANAS, 54.58, 55.05),  # #71 "ee"
+    "ii": (ANAS, 57.49, 57.97),  # #75 "ii"
+    "oo": (ANAS, 60.29, 60.78),  # #79 "oo"
+    "uu": (ANAS, 63.09, 63.57),  # #83 "uu"
+    "hooyo": (ANAS, 15.22, 15.84),  # #20 "hooyo"
+    "yaxaas": (ANAS, 45.51, 46.36),  # #59 "yaxaas"
+    "qalin": (ANAS, 47.88, 48.36),  # #62 "qalin"
+    "eray": (ANAS, 55.31, 55.87),  # #72 "Eray"
+    "orod": (ANAS, 60.97, 61.50),  # #80 "Orod"
 }
 
 TARGET_PEAK_DB = -1.5

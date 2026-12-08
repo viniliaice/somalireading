@@ -73,7 +73,7 @@
 "label": "#1",
 "text": "Ba",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/b/ba.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-2",
@@ -94,7 +94,7 @@
 {
 "id": "c",
 "title": "c · Anas",
-"note": "",
+"note": "c = ع (/ʕ/). Anas says \"qaa\" here, so the app keeps your own c recording.",
 "ref": {
 "label": "App now",
 "src": "/audio/sounds/c.mp3"
@@ -105,14 +105,14 @@
 "label": "#4",
 "text": "Ca",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/c/ca.mp3",
-"badge": ""
+"badge": "not used: qaa, not caa"
 },
 {
 "key": "anas-5",
 "label": "#5",
 "text": "cunto",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/c/cunto.mp3",
-"badge": ""
+"badge": "not used: c is wrong"
 },
 {
 "key": "anas-6",
@@ -137,7 +137,7 @@
 "label": "#7",
 "text": "Da",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/d/da.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-8",
@@ -158,7 +158,7 @@
 {
 "id": "dh",
 "title": "dh · Anas",
-"note": "",
+"note": "Anas says English \"tha\", so the app keeps your own dh recording.",
 "ref": {
 "label": "App now",
 "src": "/audio/sounds/dh.mp3"
@@ -169,21 +169,21 @@
 "label": "#10",
 "text": "Dha",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/dh/dha.mp3",
-"badge": ""
+"badge": "not used: tha"
 },
 {
 "key": "anas-11",
 "label": "#11",
 "text": "dhaqan",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/dh/dhaqan.mp3",
-"badge": ""
+"badge": "not used: tha"
 },
 {
 "key": "anas-12",
 "label": "#12",
 "text": "dhul",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/dh/dhul.mp3",
-"badge": ""
+"badge": "not used: thu"
 }
 ]
 },
@@ -201,7 +201,7 @@
 "label": "#13",
 "text": "Fa",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/f/fa.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-14",
@@ -233,7 +233,7 @@
 "label": "#16",
 "text": "Ga",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/g/ga.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-17",
@@ -265,14 +265,14 @@
 "label": "#19",
 "text": "Ha",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/h/ha.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-20",
 "label": "#20",
 "text": "hooyo",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/h/hooyo.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-21",
@@ -297,7 +297,7 @@
 "label": "#22",
 "text": "Ja",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/j/ja.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-23",
@@ -329,7 +329,7 @@
 "label": "#25",
 "text": "Ka",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/k/ka.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-26",
@@ -361,7 +361,7 @@
 "label": "#28",
 "text": "Kha",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/kh/kha.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-29",
@@ -386,7 +386,7 @@
 "label": "#30",
 "text": "La",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/l/la.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-31",
@@ -418,7 +418,7 @@
 "label": "#33",
 "text": "Ma",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/m/ma.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-34",
@@ -450,7 +450,7 @@
 "label": "#36",
 "text": "Na",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/n/na.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-37",
@@ -482,7 +482,7 @@
 "label": "#39",
 "text": "Ra",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/r/ra.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-40",
@@ -514,7 +514,7 @@
 "label": "#42",
 "text": "Sa",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/s/sa.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-43",
@@ -546,7 +546,7 @@
 "label": "#45",
 "text": "Sha",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/sh/sha.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-46",
@@ -578,7 +578,7 @@
 "label": "#48",
 "text": "Ta",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/t/ta.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-49",
@@ -610,7 +610,7 @@
 "label": "#51",
 "text": "Wa",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/w/wa.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-52",
@@ -642,7 +642,7 @@
 "label": "#54",
 "text": "Xa",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/x/xa.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-55",
@@ -674,7 +674,7 @@
 "label": "#57",
 "text": "Ya",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/y/ya.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-58",
@@ -688,7 +688,7 @@
 "label": "#59",
 "text": "yaxaas",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/y/yaxaas.mp3",
-"badge": ""
+"badge": "in the app"
 }
 ]
 },
@@ -706,7 +706,7 @@
 "label": "#60",
 "text": "Qa",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/q/qa.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-61",
@@ -720,7 +720,7 @@
 "label": "#62",
 "text": "qalin",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/q/qalin.mp3",
-"badge": ""
+"badge": "in the app"
 }
 ]
 },
@@ -742,14 +742,14 @@
 "label": "#64",
 "text": "la'aan",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/hamza/la-aan.mp3",
-"badge": ""
+"badge": "not used: lacaan, not la aan"
 },
 {
 "key": "anas-65",
 "label": "#65",
 "text": "ma'ahan",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/hamza/ma-ahan.mp3",
-"badge": ""
+"badge": "not used: should be maa han"
 }
 ]
 },
@@ -774,7 +774,7 @@
 "label": "#67",
 "text": "aa",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/aa/aa-2.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-68",
@@ -813,14 +813,14 @@
 "label": "#71",
 "text": "ee",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/ee/ee-2.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-72",
 "label": "#72",
 "text": "Eray",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/ee/eray.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-73",
@@ -852,7 +852,7 @@
 "label": "#75",
 "text": "ii",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/ii/ii-2.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-76",
@@ -891,14 +891,14 @@
 "label": "#79",
 "text": "oo",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/oo/oo-2.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-80",
 "label": "#80",
 "text": "Orod",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/oo/orod.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-81",
@@ -930,7 +930,7 @@
 "label": "#83",
 "text": "uu",
 "src": "/audio-candidates/elevenlabs-anas-2026-12-05/uu/uu-2.mp3",
-"badge": ""
+"badge": "in the app"
 },
 {
 "key": "anas-84",

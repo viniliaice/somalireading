@@ -47,13 +47,34 @@ export const shortARecording:Partial<AudioEntry> = {
  reviewedAt:'2026-12-05',
  reviewEvidence:'In the Arena session the owner was told the old a.mp3 had no vowel, listened to the new candidate and old/new comparisons, was told the voice is higher than the other recordings, and chose "Use it now" on 2026-12-05. Processing only trims, high-passes, fades and sets the level (scripts/process-phonics-audio.py). A Somali teacher review is still recommended.'
 };
+// Anas (ElevenLabs AI voice) replaced most of the owner's sounds on 2026-12-07. The owner listened to
+// all 107 Anas clips on review/letters.html, reported 7 problems (c "Ca" sounds like "qaa", dh sounds
+// like English "tha" in Dha/dhaqan/dhul, and the glottal-stop words la'aan and ma'ahan), and asked for
+// every other Anas recording to be used. So c and dh stay the owner's; Anas has no lone short e/i/o/u,
+// so those stay the owner's too. The owner was told the Anas long vowels are only slightly longer than
+// the short vowels and chose to use them anyway. The cut points are SOURCE_OVERRIDES in
+// scripts/process-phonics-audio.py; the replaced files are in audio-candidates/replaced/.
+export const ANAS_SOUNDS=['b','d','f','g','h','j','k','kh','l','m','n','r','s','sh','t','w','x','y','q','aa','ee','ii','oo','uu'];
+export const ANAS_WORDS=['hooyo','yaxaas','qalin','eray','orod'];
+export const anasRecording:Partial<AudioEntry> = {
+ status:'APPROVED', reviewStatus:'APPROVED', pronunciationStatus:'APPROVED',
+ speaker:'ElevenLabs synthetic voice "Anas" (AI voice, not a human recording), supplied by the project owner',
+ dialect:'Not verified (synthetic voice); chosen by the owner, a Somaliland Somali speaker',
+ license:'ElevenLabs output supplied by the project owner; use under the owner’s ElevenLabs plan terms',
+ consent:'No human speaker; the project owner chose this AI voice on 2026-12-07',
+ recordedAt:'2026-12-05',
+ reviewer:'Project owner (GitHub: viniliaice)',
+ reviewedAt:'2026-12-07',
+ reviewEvidence:'In the Arena session the owner listened to all 107 Anas clips on review/letters.html, marked 7 problems (Ca, cunto, Dha, dhaqan, dhul, la\'aan, ma\'ahan) and wrote "All other clips are OK. make all the recording anas except those ones i have a problem with" on 2026-12-07. Told that the Anas long vowels are only slightly longer than the short vowels, the owner chose "Use Anas anyway". Processing only trims, high-passes, fades and sets the level (scripts/process-phonics-audio.py). A Somali teacher review is still recommended.'
+};
 const recordedSounds=[...letters.map(l=>l.grapheme),'aa','ee','ii','oo','uu'];
 const recordedWords=Array.from(new Set([...letters.map(l=>l.word),...pairs.flatMap(p=>[p.short,p.long])]));
-const soundRecording=(g:string)=>g==='a'?shortARecording:phonicsRecording;
+const soundRecording=(g:string)=>g==='a'?shortARecording:ANAS_SOUNDS.includes(g)?anasRecording:phonicsRecording;
+const wordRecording=(w:string)=>ANAS_WORDS.includes(w)?anasRecording:phonicsRecording;
 export const recordingAudit:Record<string,Partial<AudioEntry>> = Object.fromEntries([
  ...recordedSounds.map(g=>[`sound:${g}`,soundRecording(g)]),
  ...letters.flatMap(l=>['upper','lower'].map(form=>[`name:${l.grapheme}:${form}`,soundRecording(l.grapheme)])),
- ...recordedWords.map(w=>[`word:${w}`,phonicsRecording])
+ ...recordedWords.map(w=>[`word:${w}`,wordRecording(w)])
 ]);
 const entry=(id:string,contentId:string,text:string,path:string,kind:AudioEntry['kind']):AudioEntry=>({
  id,contentId,text,path,kind,status:'NOT_RECORDED',reviewStatus:'NOT_RECORDED',pronunciationStatus:'NOT_RECORDED',speaker:'',dialect:'',license:'',consent:'',recordedAt:'',reviewer:'',reviewedAt:'',reviewEvidence:'',...(recordingAudit[id]??ttsWordAudit(id))

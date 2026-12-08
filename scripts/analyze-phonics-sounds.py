@@ -34,6 +34,10 @@ CONSONANTS = ["b", "t", "j", "x", "kh", "d", "r", "s", "sh", "dh", "c", "g", "f"
 # burst, the speaker probably added a vowel ("b" -> "ba").
 STOPS = {"b", "t", "d", "dh", "g", "k", "q", "j", "c"}
 FRICATIVES = {"s", "sh", "f", "h", "x", "kh"}
+# Voiced consonants (m, n, l, r, w, y) are as periodic as a vowel, so the zero-crossing test cannot
+# see where an added vowel starts. There the vowel onset is where most of the energy moves into the
+# 500-2500 Hz band (the open vowel's formants) and stays there.
+SONORANTS = {"m", "n", "l", "r", "w", "y"}
 
 TARGET_RMS_DB = -20.0
 MAX_GAIN_DB = 6.0
@@ -84,6 +88,17 @@ def analyse(g: str) -> dict:
     # does not become "ba-a-da". Keeps the consonant and the start of its transition
     # (60 ms for stops, 30 ms for held sounds); never leaves less than 80 ms.
     blend_end = None
+    if g in SONORANTS:
+        spec = np.abs(np.fft.rfft(frames * np.hanning(n), axis=1)) ** 2
+        freqs = np.fft.rfftfreq(n, 1 / RATE)
+        share = spec[:, (freqs > 500) & (freqs < 2500)].sum(axis=1) / (spec.sum(axis=1) + 1e-12)
+        vocalic = (share > 10 ** (-6 / 10)) & (rms > loud * 10 ** (-15 / 20))
+        onset = next((i for i in range(first, last - 1) if vocalic[i:i + 3].all()), None)
+        if onset is not None and (last - onset + 1) * FRAME >= 0.1:
+            end = onset * FRAME + 0.03
+            if end - first * FRAME >= 0.08 and end < (last + 1) * FRAME - 0.04:
+                blend_end = round(end * 1000)
+                notes.append(f"added vowel from ~{onset * FRAME * 1000:.0f} ms (voiced consonant); blend stops at {blend_end} ms")
     if (g in STOPS or g in FRICATIVES) and vowel_ms >= 100 and vowel_start is not None:
         keep = 0.06 if g in STOPS else 0.03
         end = vowel_start * FRAME + keep

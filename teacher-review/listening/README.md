@@ -9,6 +9,8 @@ Two things are kept separate everywhere:
 
 The project owner approved all 65 recordings on 2026-12-02. This review is a second, independent check by a teacher.
 
+> **Out of date since 2026-12-07:** most sounds are now the ElevenLabs "Anas" voice (see `public/audio/README.md`). The rendered clips in `audio/` still use the earlier recordings. For the current sounds, use `review/letters.html` or the app itself.
+
 ## What to open
 
 | File | What it is |
