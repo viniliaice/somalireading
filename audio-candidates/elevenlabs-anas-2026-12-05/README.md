@@ -6,7 +6,7 @@
 ## Status
 
 * This is an **AI-generated voice** (ElevenLabs professional voice clone "Anas"). It is not a person reading. Its speaker, licence and consent are therefore different from the 65 approved recordings in `public/audio/` (the owner's voice, Somaliland Somali, approved 2026-12-02).
-* **The app doesn't use these clips, and they replace nothing.** Moving any of them into the app is a separate decision for the owner, after a Somali teacher has listened.
+* **Update 2026-12-07: most of these clips are now in the app.** The owner listened to all 107 on `review/letters.html`. The owner kept their own recordings for **c** ("Ca" sounds like "qaa"; c is ع /ʕ/) and **dh** ("Dha", "dhaqan" and "dhul" sound like English "tha"), and rejected the glottal-stop words la'aan and ma'ahan (heard as "lacaan"; it should be "maa han"). Everything else was OK'd, so the app's sounds b d f g h j k kh l m n r s sh t w x y q, the long vowels aa ee ii oo uu (second take) and the words hooyo, yaxaas, qalin, eray and orod now come from this file (`SOURCE_OVERRIDES` in `scripts/process-phonics-audio.py`, audit record `anasRecording` in `src/audio.ts`). The owner's replaced files are in `../replaced/`.
 * **Processing:** cut at the pauses only, with a 10 ms fade in and 30 ms fade out. No noise reduction, no level change, no speed change.
 
 ## What is here (107 clips, `manifest.csv` has the exact start and end of each in the source)

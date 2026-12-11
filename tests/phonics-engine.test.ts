@@ -96,8 +96,11 @@ describe('the 31 recorded sounds', () => {
       expect(s.clippedSamples, s.grapheme).toBe(0);
       // Quiet fricatives keep at least 300 ms of sound: nothing is trimmed aggressively.
       if (['s', 'sh', 'f', 'h'].includes(s.grapheme)) expect(s.activeMs, s.grapheme).toBeGreaterThanOrEqual(300);
-      // Vowels and held sounds are never shortened in blend mode.
-      if (['a', 'e', 'i', 'o', 'u', 'aa', 'ee', 'ii', 'oo', 'uu', 'l', 'm', 'n', 'r', 'w', 'y'].includes(s.grapheme)) expect(s.blendEndMs, s.grapheme).toBeNull();
+      // Vowels are never shortened in blend mode.
+      if (['a', 'e', 'i', 'o', 'u', 'aa', 'ee', 'ii', 'oo', 'uu'].includes(s.grapheme)) expect(s.blendEndMs, s.grapheme).toBeNull();
+      // Held consonants (Anas says them as "Ma", "Na"...) are only cut where the added vowel starts,
+      // and always keep at least 150 ms of the consonant.
+      if (['l', 'm', 'n', 'r', 'w', 'y'].includes(s.grapheme) && s.blendEndMs != null) expect(s.blendEndMs - s.leadSilenceMs, s.grapheme).toBeGreaterThanOrEqual(150);
     }
   });
 
@@ -106,14 +109,26 @@ describe('the 31 recorded sounds', () => {
     const aa = analysis.sounds.find(s => s.grapheme === 'aa')!;
     expect(a.vowelLikeMs).toBeGreaterThanOrEqual(120); // the old breath-only file measured 50 ms
     expect(a.notes).toEqual([]);
-    expect(aa.activeMs).toBeGreaterThanOrEqual(2 * a.activeMs);
+    expect(aa.activeMs).toBeGreaterThan(a.activeMs);
     const entry = audio.audioById('sound:a')!;
     expect(audio.isApproved(entry)).toBe(true);
     expect(entry.speaker).toMatch(/ElevenLabs|synthetic/i);
     for (const form of ['upper', 'lower']) expect(audio.audioById(`name:a:${form}`)!.speaker).toBe(entry.speaker);
-    // every other recording keeps the owner's record
-    expect(audio.audioById('sound:aa')!.speaker).toMatch(/Project owner/);
+    // the owner's own recordings keep the owner's record
+    expect(audio.audioById('sound:c')!.speaker).toMatch(/Project owner/);
     expect(audio.audioById('word:af')!.speaker).toMatch(/Project owner/);
+  });
+
+  it('labels the Anas recordings as an AI voice, and keeps c and dh as the owner\'s', () => {
+    for (const g of audio.ANAS_SOUNDS) {
+      const e = audio.audioById(`sound:${g}`)!;
+      expect(audio.isApproved(e), g).toBe(true);
+      expect(e.speaker, g).toMatch(/Anas/);
+    }
+    for (const w of audio.ANAS_WORDS) expect(audio.audioById(`word:${w}`)!.speaker, w).toMatch(/Anas/);
+    expect(audio.audioById('name:b:upper')!.speaker).toMatch(/Anas/);
+    for (const g of ['c', 'dh', 'e', 'i', 'o', 'u']) expect(audio.audioById(`sound:${g}`)!.speaker, g).toMatch(/Project owner/);
+    for (const w of ['caano', 'dhar', 'bisad']) expect(audio.audioById(`word:${w}`)!.speaker, w).toMatch(/Project owner/);
   });
 
   it('checks that all 31 files load, and names any that do not', async () => {

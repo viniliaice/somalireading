@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the AI letter sounds</title>
+<style>
+  :root { --blue:#2743c9; --orange:#f28c28; --ink:#1d2433; --bad:#c62828; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fafbff; }
+  header { position:sticky; top:0; z-index:2; background:var(--blue); color:#fff; padding:12px 16px; }
+  header h1 { margin:0 0 4px; font-size:1.15rem; }
+  header p { margin:0; font-size:.9rem; opacity:.95; }
+  header a { color:#fff; }
+  main { max-width:860px; margin:0 auto; padding:12px 12px 120px; }
+  .intro { background:#fff; border:1px solid #dfe4f5; border-radius:12px; padding:12px 14px; margin:8px 0 16px; }
+  .intro li { margin:2px 0; }
+  section { margin:22px 0 0; }
+  h2 { font-size:1.05rem; margin:0 0 4px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .snote { margin:0 0 6px; font-size:.85rem; color:#4b5563; }
+  .row { display:grid; grid-template-columns:52px 52px 1fr auto; gap:8px; align-items:center; background:#fff;
+         border:1px solid #e3e7f3; border-radius:10px; padding:6px 8px; margin:6px 0; }
+  .row.bad { border-color:var(--bad); background:#fff5f5; }
+  .row.playing, button.ref.playing { outline:3px solid var(--orange); }
+  .n { color:#6b7280; font-variant-numeric:tabular-nums; text-align:right; font-size:.85rem; }
+  .so { font-size:1.15rem; font-weight:600; }
+  .badge.no { background:#fdecea; color:#8e1b1b; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:700; border-radius:999px; padding:1px 8px; margin-left:6px; background:#e8f5e9; color:#1b5e20; vertical-align:middle; }
+  button { min-height:44px; min-width:44px; border-radius:10px; border:1px solid #c9d0ea; background:#fff; cursor:pointer; font:inherit; padding:0 10px; }
+  button.play { background:var(--blue); color:#fff; border-color:var(--blue); font-size:1.1rem; padding:0; }
+  button.ref { border-color:#9aa6d6; font-size:.9rem; }
+  button.mark[aria-pressed="true"] { background:var(--bad); color:#fff; border-color:var(--bad); }
+  .note { grid-column:2 / -1; display:none; }
+  .row.bad .note { display:block; }
+  .note input { width:100%; min-height:40px; font:inherit; padding:6px 8px; border:1px solid #e0b4b4; border-radius:8px; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #dfe4f5; padding:10px 12px; }
+  footer .inner { max-width:860px; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  footer textarea { width:100%; height:90px; font:13px/1.4 ui-monospace, monospace; display:none; }
+  footer.show textarea { display:block; }
+  .count { font-weight:600; }
+  @media (max-width:520px){ .row { grid-template-columns:40px 48px 1fr; } .row .mark { grid-column:3; justify-self:start; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Check the AI letter sounds</h1>
+  <p>ElevenLabs voices “Anas” (107 clips) and “Salma” (short “a”). Green = in the app now. <a href="./words.html">Word clips →</a></p>
+</header>
+<main>
+  <div class="intro">
+    <b>How to check</b>
+    <ol>
+      <li>Press ▶ to hear a clip, or “▶ Play all” for a whole letter. <b>▶ App now</b> plays the sound the app uses today, so you can compare.</li>
+      <li>Is it the <b>right Somali sound</b>, said clearly and not cut off? If not, press <b>✗ Problem</b> and type what's wrong (optional).</li>
+      <li>At the bottom, press <b>Copy my answers</b> and paste them into the chat.</li>
+    </ol>
+    The consonants are said as syllables with “a” (Ba, Ca, Dha…), followed by two example words. Since 2026-12-07 the app uses Anas for 19 consonants, the 5 long vowels and 5 words (green). c, dh and the short vowels e, i, o, u are still your recordings; short a is Salma.
+  </div>
+  <div id="list">Loading…</div>
+</main>
+<footer id="foot">
+  <div class="inner">
+    <span class="count" id="count">0 problems</span>
+    <button id="copy">Copy my answers</button>
+    <button id="clear">Clear marks</button>
+    <textarea id="out" readonly aria-label="Your answers"></textarea>
+  </div>
+</footer>
+<script>
+const KEY = 'somali_letter_sound_review_v1';
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { marks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch {} update(); };
+let current = null;
+function play(src, el, then) {
+  if (current) { current.audio.pause(); current.el.classList.remove('playing'); }
+  const audio = new Audio(src);
+  current = {audio, el};
+  el.classList.add('playing');
+  audio.onended = audio.onerror = () => { el.classList.remove('playing'); if (then) setTimeout(then, 450); };
+  audio.play().catch(() => el.classList.remove('playing'));
+}
+function update() {
+  const bad = Object.keys(marks).filter(k => marks[k] && marks[k].bad);
+  document.getElementById('count').textContent = bad.length === 1 ? '1 problem' : bad.length + ' problems';
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let total = 0, order = [];
+fetch('./letters-review.json').then(r => r.json()).then(sections => {
+  const list = document.getElementById('list'); list.textContent = '';
+  sections.forEach(sec => {
+    const el = document.createElement('section');
+    const h = document.createElement('h2'); h.innerHTML = `<span>${esc(sec.title)}</span>`;
+    const all = document.createElement('button'); all.textContent = '▶ Play all'; h.appendChild(all);
+    if (sec.ref) {
+      const ref = document.createElement('button'); ref.className = 'ref'; ref.textContent = '▶ ' + sec.ref.label;
+      ref.title = 'The sound the app plays today'; ref.onclick = () => play(sec.ref.src, ref); h.appendChild(ref);
+    }
+    el.appendChild(h);
+    if (sec.note) { const p = document.createElement('p'); p.className = 'snote'; p.textContent = sec.note; el.appendChild(p); }
+    const rows = [];
+    sec.items.forEach(it => {
+      total++; order.push(it.key);
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<span class="n">${esc(it.label)}</span><button class="play" aria-label="Play ${esc(it.text)}">▶</button>
+        <span class="so" lang="so">${esc(it.text)}${it.badge ? `<span class="badge${it.badge.startsWith('not') ? ' no' : ''}" lang="en">${esc(it.badge)}</span>` : ''}</span>
+        <button class="mark" aria-pressed="false">✗ Problem</button>
+        <label class="note">What's wrong? <input type="text" placeholder="e.g. wrong sound / cut off / sounds English"></label>`;
+      const mk = row.querySelector('.mark'), note = row.querySelector('.note input');
+      const name = `${sec.title} — ${it.label ? it.label + ' ' : ''}${it.text}`;
+      const st = marks[it.key];
+      if (st && st.bad) { row.classList.add('bad'); mk.setAttribute('aria-pressed','true'); note.value = st.note || ''; }
+      row.querySelector('.play').onclick = () => play(it.src, row);
+      mk.onclick = () => {
+        const on = mk.getAttribute('aria-pressed') !== 'true';
+        mk.setAttribute('aria-pressed', String(on)); row.classList.toggle('bad', on);
+        marks[it.key] = {bad: on, note: note.value, name}; save();
+      };
+      note.oninput = () => { marks[it.key] = {bad: true, note: note.value, name}; save(); };
+      rows.push([it,row]); el.appendChild(row);
+    });
+    all.onclick = () => { let i = 0; const next = () => { if (i < rows.length) { const [it,row] = rows[i++]; row.scrollIntoView({block:'center', behavior:'smooth'}); play(it.src,row,next); } }; next(); };
+    list.appendChild(el);
+  });
+  document.getElementById('copy').onclick = async () => {
+    const bad = order.filter(k => marks[k] && marks[k].bad);
+    const lines = bad.length ? bad.map(k => `${marks[k].name}${marks[k].note ? ' — ' + marks[k].note : ''}`) : ['No problems.'];
+    const text = `Letter sound check: ${bad.length} problem(s) out of ${total}\n` + lines.join('\n') + (bad.length ? '\nAll other clips are OK.' : '');
+    const out = document.getElementById('out'); out.value = text; document.getElementById('foot').classList.add('show');
+    try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied ✓'; } catch { out.select(); }
+  };
+  document.getElementById('clear').onclick = () => { if (confirm('Clear all your marks?')) { marks = {}; save(); location.reload(); } };
+  update();
+});
+</script>
+</body>
+</html>
