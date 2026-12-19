@@ -13,7 +13,9 @@ function FillBlank({ step, onAnswered, onDone }: ActivityProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const correct = selected === step.answer;
-  const sentence = (step.sentence ?? '').replace('___', selected ? `[${selected}]` : '___');
+  const raw = step.sentence ?? '';
+  // Unselected: show the sentence exactly as authored (blank intact). Selected: fill the whole blank run.
+  const sentence = selected ? raw.replace(/_+/, `[${selected}]`) : raw;
   return (
     <Card step={step}>
       <p style={{ fontSize: 17 }}><T text={sentence} /></p>
