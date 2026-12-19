@@ -9,6 +9,7 @@ import { stages, schoolTotals } from '../curriculum/index';
 import { BILLING_PERIOD, CURRENCY, PLANS, PLAN_ACCESS_IDS, formatPrice, type Plan } from './pricing';
 import { useAuth } from '../auth/AuthContext';
 import { useAccessStatus } from '../access/useAccessStatus';
+import { sampleCards, samplePath, takeReturnSection, TRY_SECTION_ID } from '../try/meta';
 import './parents.css';
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
@@ -31,6 +32,20 @@ function useReveal() {
   }, []);
 }
 
+/** Coming back from a sample lesson: jump straight to the section it was opened from. */
+function useReturnToSection() {
+  useEffect(() => {
+    const id = takeReturnSection();
+    const el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    el.querySelectorAll('.rv').forEach(r => r.classList.add('in'));
+    el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }, []);
+}
+
+const emojiSrc = (symbol: string) =>
+  `/emoji/${Array.from(symbol).filter(c => c.codePointAt(0) !== 0xfe0f).map(c => c.codePointAt(0)!.toString(16)).join('-')}.svg`;
+
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 type Intent = { checkout: Plan };
@@ -43,6 +58,7 @@ const WRITING_STAGE = stages[5] ?? stages[0];
 
 export function ParentsHome() {
   useReveal();
+  useReturnToSection();
   const [menuOpen, setMenuOpen] = useState(false);
   const [intent, setIntent] = useState<Intent | null>(null);
   const { user, loading: authLoading, signOut } = useAuth();
@@ -147,6 +163,33 @@ export function ParentsHome() {
             </a>
           ))}
         </div>
+      </section>
+
+      {/* 4b — try the lessons: four short sample lessons, open to everyone */}
+      <section className="ph-section ph-try-section" id={TRY_SECTION_ID} aria-labelledby="ph-try-title">
+        <p className="ph-eyebrow center rv">ISKU DAY CASHARRADA</p>
+        <h2 className="rv" id="ph-try-title">Isku day casharrada</h2>
+        <p className="ph-sub center rv" lang="en">Four short sample lessons — no account needed. Pick one and tap Start.</p>
+        <ol className="ph-try-grid">
+          {sampleCards.map((c, i) => (
+            <li key={c.title} className={`ph-try rv t${i + 1}`}>
+              <div className="ph-try-top">
+                <span className="ph-try-num" aria-hidden="true">{i + 1}</span>
+                <img className="ph-try-emoji" src={emojiSrc(c.emoji)} alt="" aria-hidden="true" />
+              </div>
+              <h3>{c.title}</h3>
+              <p className="ph-try-goal">{c.goal}</p>
+              <p className="ph-sub" lang="en">{c.blurbEn}</p>
+              <p className="ph-try-focus" aria-label={c.focus.join(', ')}>
+                {c.focus.map(f => <span key={f}>{f}</span>)}
+              </p>
+              <a className="ph-btn blue full ph-try-btn" href={samplePath(i + 1)} aria-label={`Bilow casharka ${i + 1}: ${c.title}`}>
+                Bilow <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <p className="ph-try-meta">{c.minutes} daqiiqo</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* 5 — learning pathway */}

@@ -132,6 +132,36 @@ html { scroll-behavior: smooth; }
 .ph-skill h3 { font-size: 18.5px; margin: 13px 0 7px; }
 .ph-skill p { font-size: 14.5px; line-height: 1.55; margin: 0 0 4px; }
 
+/* ── try the lessons (four sample lessons) ──────────────────────── */
+.ph-try-section { padding-top: 0; scroll-margin-top: 76px; }
+.ph-try-grid { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.ph-try { display: flex; flex-direction: column; background: var(--white); border: 2px solid var(--line); border-radius: 20px; padding: 18px 18px 14px; box-shadow: 6px 8px 0 rgba(23, 32, 63, 0.08); }
+.ph-try-top { display: flex; align-items: center; justify-content: space-between; }
+.ph-try-num { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; background: var(--blue); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; }
+.ph-try.t2 .ph-try-num { background: var(--amber); color: var(--navy); }
+.ph-try.t3 .ph-try-num { background: var(--terra); }
+.ph-try.t4 .ph-try-num { background: var(--green); }
+.ph-try-emoji { width: 46px; height: 46px; }
+.ph-try h3 { font-size: 19px; margin: 12px 0 4px; }
+.ph-try-goal { font-size: 15px; font-weight: 700; line-height: 1.45; margin: 0 0 4px; }
+.ph-try .ph-sub { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
+.ph-try-focus { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 14px; }
+.ph-try-focus span { background: var(--tint); color: var(--blue-deep); border-radius: 10px; padding: 4px 10px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 16px; }
+.ph-try-btn { min-height: 48px; }
+.ph-try-meta { text-align: center; color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+@media (max-width: 1024px) { .ph-try-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .ph-try-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ph-try { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 14px; }
+  .ph-try-top { grid-row: span 2; }
+  .ph-try-emoji { display: none; }
+  .ph-try h3 { margin: 0 0 2px; font-size: 18px; }
+  .ph-try .ph-sub { display: none; }
+  .ph-try-focus, .ph-try-btn, .ph-try-meta { grid-column: 1 / -1; }
+  .ph-try-focus { margin: 10px 0 12px; }
+  .ph-try-focus span { font-size: 15px; }
+}
+
 /* ── pathway ─────────────────────────────────────────────────────── */
 .ph-path-section { background: var(--tint); }
 .ph-path { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
