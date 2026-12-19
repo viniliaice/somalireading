@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import {
   ArrowRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, CreditCard, Feather, GraduationCap,
-  Headphones, Map, Menu, Mic, PenLine, Smartphone,
-  Star, TrendingUp, User, UserPlus, X,
+  Headphones, Layers, Map, Menu, Mic, PenLine, Smartphone,
+  Star, User, UserPlus, X,
 } from 'lucide-react';
 import { books as libraryBooks } from '../books/index';
 import { stages, schoolTotals } from '../curriculum/index';
@@ -10,6 +10,11 @@ import { BILLING_PERIOD, CURRENCY, PLANS, PLAN_ACCESS_IDS, formatPrice, type Pla
 import { useAuth } from '../auth/AuthContext';
 import { useAccessStatus } from '../access/useAccessStatus';
 import { sampleCards, samplePath, takeReturnSection, TRY_SECTION_ID } from '../try/meta';
+import BlendWord from '../BlendWord';
+import { Emoji } from '../school/activities';
+import PhonicsDemo from './PhonicsDemo';
+import GrammarDemo from './GrammarDemo';
+import LessonPreview from './LessonPreview';
 import './parents.css';
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
@@ -48,6 +53,9 @@ const emojiSrc = (symbol: string) =>
 
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+/** In-page anchor: never change the hash (any non-`#/` hash routes into the school app). */
+const jump = (id: string) => (e: MouseEvent) => { e.preventDefault(); scrollToId(id); };
+
 type Intent = { checkout: Plan };
 
 const SPEAKING_STAGE = stages[3] ?? stages[0];
@@ -82,7 +90,7 @@ export function ParentsHome() {
 
   return (
     <div className="ph-page">
-      {/* 2 — navigation */}
+      {/* navigation */}
       <header className="ph-header">
         <a className="ph-brand" href="#/">
           <span className="ph-logo"><GraduationCap size={22} /></span>
@@ -90,6 +98,7 @@ export function ParentsHome() {
         </a>
         <nav className={`ph-nav ${menuOpen ? 'open' : ''}`} aria-label="Bogagga">
           {navLink('Home', '#/', () => window.scrollTo({ top: 0, behavior: 'smooth' }))}
+          {navLink('Try a Lesson', '#cashar', () => scrollToId('cashar'))}
           {navLink('Learn Somali', '#/dugsi')}
           {navLink('Reading Books', '#/books')}
           {navLink('Speaking', `#/stage/${SPEAKING_STAGE.id}`)}
@@ -117,55 +126,54 @@ export function ParentsHome() {
         </button>
       </header>
 
-      {/* 3 — hero */}
+      {/* hero */}
       <section className="ph-hero">
         <div className="ph-hero-copy">
           <p className="ph-pill rv">AF-SOOMAALI · {totals.stages} HEER · {libraryBooks.length} SHEEKO-BUUG</p>
-          <h1 className="rv">Baro Af-Soomaali. <em>Akhri. Hadal. Faham.</em></h1>
-          <h2 className="ph-hero-sub rv" lang="en">Learn Somali. Read confidently. Speak naturally.</h2>
-          <p className="ph-lead rv">SomaliReading waa madal waxbarasho oo kaa caawinaysa inaad barato Af-Soomaaliga, ku hadasho kalsooni, akhrido sheekooyin qurux badan, fahamto erayada iyo suugaanta Soomaaliyeed.</p>
-          <p className="ph-sub rv" lang="en">SomaliReading is your online destination for learning Somali through interactive lessons, authentic conversations, beautiful children's books and Somali literature.</p>
+          <h1 className="rv">Help Your Child Read Somali <em>with Confidence</em></h1>
+          <p className="ph-hero-sub rv" lang="en">From learning their first Somali sounds to mastering reading, vocabulary, and grammar – give your child an interactive learning experience designed to make Somali easier and more enjoyable.</p>
+          <p className="ph-lead rv" lang="so">Erayada ugu horreeya ilaa akhris, erayo iyo naxwe — casharro interactive ah oo Af-Soomaali ka dhigaya fudud oo farxad leh.</p>
           <div className="ph-actions rv">
-            <a className="ph-btn blue lg" href="#/dugsi">Bilow Waxbarashada <ArrowRight size={18} /></a>
-            <a className="ph-btn ghost lg" href="#/books">Eeg Buugaagta <BookOpen size={18} /></a>
+            <a className="ph-btn blue lg" href="#/dugsi">Start Learning <ArrowRight size={18} /></a>
+            <a className="ph-btn ghost lg" href="#cashar" onClick={jump('cashar')}>Explore Free Lessons <BookOpen size={18} /></a>
+          </div>
+          <p className="ph-trust rv">
+            <Check size={16} aria-hidden="true" />
+            Casharrada waxay kala duwan yihiin toddobo heer oo barasho ah — laga bilaabo bilow ilaa heer sare.{' '}
+            <span lang="en">Lessons are structured for seven learning stages, from beginner to advanced.</span>
+          </p>
+        </div>
+        <div className="ph-hero-art">
+          <div className="ph-art-scene" aria-hidden="true">
+            <img className="ph-art-main" src="/images/hero-reading-children.png" alt="" />
+            {covers.map((b, i) => (
+              <img key={b.id} className={`ph-art-cover c${i + 1}`} src={b.cover} alt="" />
+            ))}
+            <span className="ph-float-letter l1">b</span>
+            <span className="ph-float-letter l2">dh</span>
+            <span className="ph-float-letter l3">kh</span>
+            <span className="ph-float-letter l4">aa</span>
+            <span className="ph-sound-chip s1">a <small>/a/</small></span>
+            <span className="ph-sound-chip s2">sh <small>/ʃ/</small></span>
+            <span className="ph-sound-chip s3">oo <small>/oː/</small></span>
+          </div>
+          <div className="ph-hero-demo rv">
+            <p className="ph-demo-label">Casharka toos ah — tap a tile to hear it <span lang="so">· riix</span></p>
+            <BlendWord word="bisad" compact />
           </div>
         </div>
-        <div className="ph-hero-art rv" aria-hidden="true">
-          <img className="ph-art-main" src="/images/hero-reading-children.png" alt="" />
-          {covers.map((b, i) => (
-            <img key={b.id} className={`ph-art-cover c${i + 1}`} src={b.cover} alt="" />
-          ))}
-          <span className="ph-chip t1">sheeko <small>story</small></span>
-          <span className="ph-chip t2">buug <small>book</small></span>
-          <span className="ph-chip t3">akhris <small>reading</small></span>
-          <span className="ph-chip t4">qalin <small>pen</small></span>
-        </div>
       </section>
 
-      {/* 4 — what learners can achieve */}
-      <section className="ph-section" id="waxbarasho">
-        <p className="ph-eyebrow center rv">WAX KA BARO AF-SOOMAALIGA</p>
-        <h2 className="rv">Afar xirfad oo muhiim ah</h2>
-        <p className="ph-sub center rv" lang="en">Four skills your child will build.</p>
-        <div className="ph-skill-grid">
-          {[
-            { icon: Headphones, t: 'Dhagaysi — Listening', so: 'Faham Af-Soomaali hadlaya, maqal dhawaaqyada Af-Soomaaliga, oo aqoonsi erayo.', en: 'Understand spoken Somali, hear the sounds of Somali and recognise words.', href: `#/stage/${stages[0].id}`, cls: 'blue' },
-            { icon: Mic, t: 'Hadal — Speaking', so: 'Ku celceli wadahadal, dhawaaqyo iyo Af-Soomaali maalinle ah.', en: 'Practise conversations, pronunciation and everyday Somali.', href: `#/stage/${SPEAKING_STAGE.id}`, cls: 'amber' },
-            { icon: BookOpen, t: 'Akhris — Reading', so: 'Baro xarfaha, erayada, jumladdaha, buugaagta iyo sheekooyinka.', en: 'Learn to read Somali letters, words, sentences, books and stories.', href: `#/stage/${READING_STAGE.id}`, cls: 'terra' },
-            { icon: PenLine, t: 'Qoris — Writing', so: 'Baro higgaadda, dhismaha jumladdaha iyo qoris madax-banaan.', en: 'Learn spelling, sentence construction and independent writing.', href: `#/stage/${WRITING_STAGE.id}`, cls: 'navy' },
-          ].map(s => (
-            <a key={s.t} className={`ph-skill rv ${s.cls}`} href={s.href}>
-              <span className="ph-skill-icon"><s.icon size={22} /></span>
-              <h3>{s.t}</h3>
-              <p>{s.so}</p>
-              <p className="ph-sub" lang="en">{s.en}</p>
-              <span className="ph-link">Baro <ArrowRight size={15} /></span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {/* interactive phonics */}
+      <PhonicsDemo />
 
-      {/* 4b — try the lessons: four short sample lessons, open to everyone */}
+      {/* interactive grammar */}
+      <GrammarDemo />
+
+      {/* real lesson preview */}
+      <LessonPreview />
+
+      {/* try the lessons: four short sample lessons, open to everyone */}
       <section className="ph-section ph-try-section" id={TRY_SECTION_ID} aria-labelledby="ph-try-title">
         <p className="ph-eyebrow center rv">ISKU DAY CASHARRADA</p>
         <h2 className="rv" id="ph-try-title">Isku day casharrada</h2>
@@ -192,33 +200,95 @@ export function ParentsHome() {
         </ol>
       </section>
 
-      {/* 5 — learning pathway */}
-      <section className="ph-section ph-path-section" id="manhaj">
-        <p className="ph-eyebrow center rv">MANHAJKA WAXBARASHADA</p>
-        <h2 className="rv">Jidka waxbarashada — todoba heer</h2>
-        <p className="ph-sub center rv" lang="en">Our learning pathway — a seven-stage Somali curriculum.</p>
-        <ol className="ph-path">
+      {/* learning stages */}
+      <section className="ph-section ph-stages-section white" id="heerarka">
+        <p className="ph-eyebrow center rv">HEERARKA BARASHADA · LEARNING STAGES</p>
+        <h2 className="rv">One Platform. Every Stage of the Reading Journey.</h2>
+        <p className="ph-sub center rv">Seven real stages — from the first sounds to literature — each with its own level, modules and lessons.</p>
+        <p className="ph-sub center rv" lang="so">Toddoba heer oo dhab ah — heer kasta heerkiisa, qaybihiisa iyo casharradiisa.</p>
+        <div className="ph-stages-land rv" aria-hidden="true">
+          <img src="/images/learning-landscape.png" alt="" loading="lazy" />
+        </div>
+        <ol className="ph-stage-grid">
           {stages.map(st => {
             const ready = st.modules.some(m => m.lessons.length > 0);
+            const lessonCount = st.modules.reduce((n, m) => n + m.lessons.length, 0);
             return (
-              <li key={st.id} className="ph-path-item rv">
-                <span className="ph-path-num">{st.index}</span>
-                <div>
-                  <h3>Heerka {st.index} — {st.titleSo}</h3>
-                  <p className="ph-sub">{st.descriptionSo}</p>
-                  <p className="ph-sub" lang="en">{st.titleEn} · {st.levelEn}</p>
-                  {!ready && <span className="ph-soon">Soo socda · Coming soon</span>}
+              <li key={st.id} className={`ph-stage-card rv ${ready ? '' : 'soon'}`}>
+                <span className="ph-stage-emoji" aria-hidden="true"><Emoji symbol={st.emoji} size={30} /></span>
+                <div className="ph-stage-body">
+                  <div className="ph-stage-top">
+                    <span className="ph-stage-num">{st.index}</span>
+                    <span className="ph-stage-level">{st.levelSo} · <span lang="en">{st.levelEn}</span></span>
+                  </div>
+                  <h3>{st.titleSo}</h3>
+                  <p className="ph-sub" lang="en">{st.titleEn}</p>
+                  <p className="ph-stage-desc">{st.descriptionSo}</p>
+                  <ul className="ph-stage-tags">
+                    {st.modules.slice(0, 3).map(m => <li key={m.id}>{m.titleSo}</li>)}
+                    {st.modules.length > 3 && <li>+{st.modules.length - 3}</li>}
+                  </ul>
+                  <p className="ph-stage-count">{lessonCount} cashar · {st.modules.length} qayb</p>
+                  {ready
+                    ? <a className="ph-link" href={`#/dugsi/${st.index}`}>Eeg heerka <ArrowRight size={15} /></a>
+                    : <span className="ph-soon">Soo socda · Coming soon</span>}
                 </div>
               </li>
             );
           })}
         </ol>
         <div className="center rv">
-          <a className="ph-btn blue lg" href="#/dugsi">Eeg Manhajka oo Dhan <ArrowRight size={18} /></a>
+          <a className="ph-btn blue lg" href="#cashar" onClick={jump('cashar')}>Tusaale cashar — Try a sample lesson <ArrowRight size={18} /></a>
         </div>
       </section>
 
-      {/* 6 — book library */}
+      {/* four skills */}
+      <section className="ph-section" id="waxbarasho">
+        <p className="ph-eyebrow center rv">WAX KA BARO AF-SOOMAALIGA</p>
+        <h2 className="rv">Afar xirfad oo muhiim ah</h2>
+        <p className="ph-sub center rv" lang="en">Four skills your child will build.</p>
+        <div className="ph-skill-grid">
+          {[
+            { icon: Headphones, t: 'Dhagaysi — Listening', so: 'Faham Af-Soomaali hadlaya, maqal dhawaaqyada Af-Soomaaliga, oo aqoonsi erayo.', en: 'Understand spoken Somali, hear the sounds of Somali and recognise words.', href: `#/stage/${stages[0].id}`, cls: 'blue' },
+            { icon: Mic, t: 'Hadal — Speaking', so: 'Ku celceli wadahadal, dhawaaqyo iyo Af-Soomaali maalinle ah.', en: 'Practise conversations, pronunciation and everyday Somali.', href: `#/stage/${SPEAKING_STAGE.id}`, cls: 'amber' },
+            { icon: BookOpen, t: 'Akhris — Reading', so: 'Baro xarfaha, erayada, jumladdaha, buugaagta iyo sheekooyinka.', en: 'Learn to read Somali letters, words, sentences, books and stories.', href: `#/stage/${READING_STAGE.id}`, cls: 'terra' },
+            { icon: PenLine, t: 'Qoris — Writing', so: 'Baro higgaadda, dhismaha jumladdaha iyo qoris madax-banaan.', en: 'Learn spelling, sentence construction and independent writing.', href: `#/stage/${WRITING_STAGE.id}`, cls: 'navy' },
+          ].map(s => (
+            <a key={s.t} className={`ph-skill rv ${s.cls}`} href={s.href}>
+              <span className="ph-skill-icon"><s.icon size={22} /></span>
+              <h3>{s.t}</h3>
+              <p>{s.so}</p>
+              <p className="ph-sub" lang="en">{s.en}</p>
+              <span className="ph-link">Baro <ArrowRight size={15} /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* why parents choose */}
+      <section className="ph-section ph-why-section">
+        <p className="ph-eyebrow center light rv">MAXAA U DOORAN? · WHY PARENTS CHOOSE SOMALIREADING</p>
+        <h2 className="light rv">Waa maxay SomaliReading?</h2>
+        <div className="ph-why-grid">
+          {[
+            { icon: Feather, so: 'Barashada akhriska oo ku salaysan Af-Soomaali kaliya.', en: 'Somali-focused reading education.' },
+            { icon: Headphones, so: 'Xaraf-saaris interactive — dhawaaq kasta wuu shaqaynayaa.', en: 'Interactive phonics you can tap and hear.' },
+            { icon: Mic, so: 'Dhawaaqyo Af-Soomaali oo dhab ah oo la duubay — ma aha cod ka soo baxay mashiin.', en: 'Real recorded Somali pronunciation — never machine speech.' },
+            { icon: Star, so: 'Baro xawaarahaaga — maalmo iyo habeenno.', en: 'Learn at your own pace.' },
+            { icon: BookOpen, so: 'Jimicsiyo akhris oo interactive ah oo jawaab leh.', en: 'Interactive reading exercises with feedback.' },
+            { icon: Layers, so: 'Naxwe aragti ah — erayada doorkooda arag.', en: 'Visual grammar instruction — see each word’s role.' },
+            { icon: Map, so: 'Toddobo heer oo xakameysan, heer kasta casharro leh.', en: 'Structured learning stages with real lessons.' },
+            { icon: Smartphone, so: 'Telefoon, tablet iyo kombuyuutar — meel kasta.', en: 'On phones, tablets and computers.' },
+          ].map(w => (
+            <div key={w.en} className="ph-why rv">
+              <span className="ph-why-icon"><w.icon size={20} /></span>
+              <div><p>{w.so}</p><p className="ph-sub light" lang="en">{w.en}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* book library */}
       <section className="ph-section ph-books-section" id="buugaag">
         <p className="ph-eyebrow center light rv">MAKTABADDA SHEEKOYINKA</p>
         <h2 className="light rv">Sheekooyin Qurux Badan. Akhris Farxad Leh.</h2>
@@ -229,7 +299,7 @@ export function ParentsHome() {
         </div>
       </section>
 
-      {/* 7 — culture and literature */}
+      {/* culture and literature */}
       <section className="ph-section" id="suugaan">
         <p className="ph-eyebrow center rv">DHAQAN IYO SUUGAAN</p>
         <h2 className="rv">Baro Suugaanta iyo Dhaqanka Soomaaliyeed</h2>
@@ -246,11 +316,12 @@ export function ParentsHome() {
         </div>
       </section>
 
-      {/* 8 — pricing */}
+      {/* pricing */}
       <section className="ph-section ph-pricing-section" id="qiimaha">
         <p className="ph-eyebrow center rv">QIIMAHA · PRICING</p>
-        <h2 className="rv">Dooro Qorshaha Kugu Habboon</h2>
-        <p className="ph-sub center rv">Ku bilow safarkaaga barashada Af-Soomaaliga.</p>
+        <h2 className="rv">Give Your Child the Gift of Reading Somali</h2>
+        <p className="ph-sub center rv">Start building a strong foundation in Somali reading today.</p>
+        <p className="ph-sub center rv" lang="so">Bilow sal adag oo barashada akhriska Af-Soomaaliga maanta.</p>
         <div className="ph-plans">
           {PLANS.map(p => (
             <div key={p.id} className={`ph-plan rv ${p.id === 'full' ? 'featured' : ''}`}>
@@ -275,9 +346,19 @@ export function ParentsHome() {
             <><strong>Waqti lacag-bixinta weli lama go'aamin</strong> — waxa la tusi doonaa marka la go'aamiyo. <span lang="en">The billing period has not been decided; only the amounts above are final.</span></>
           )}
         </p>
+        <div className="ph-pay-strip rv">
+          <p className="ph-pay-title">Sida lacagta loo bixiyo · How subscription works</p>
+          <ol>
+            <li><strong>1 · Samee akoon</strong> — abuur akoonka SomaliReading.</li>
+            <li><strong>2 · Dooro qorshaha</strong> — $5.99 ama $25 (USD).</li>
+            <li><strong>3 · Codsiga gelitaanka</strong> — boggu codsi gelitaan ayaa gudbinaya; <em>halkan lacag lama bixin</em>.</li>
+            <li><strong>4 · Hubi oo fur</strong> — lacag-bixinta la hubiyo, qof ayaa gelitaanka ogolaanaya.</li>
+          </ol>
+          <p className="ph-sub" lang="en">Create an account, choose a plan, an access request is filed from this site (no card payment happens here), and a person approves access once the payment has been checked.</p>
+        </div>
       </section>
 
-      {/* 9 — how it works */}
+      {/* how it works */}
       <section className="ph-section ph-steps-section">
         <p className="ph-eyebrow center rv">SIDA LOO SHAQEEYO</p>
         <h2 className="rv">Saddex tallaabo oo fudud</h2>
@@ -300,35 +381,42 @@ export function ParentsHome() {
         </div>
       </section>
 
-      {/* 10 — why SomaliReading */}
-      <section className="ph-section ph-why-section">
-        <p className="ph-eyebrow center light rv">MAXAA U DOORAN?</p>
-        <h2 className="light rv">Waa maxay SomaliReading?</h2>
-        <div className="ph-why-grid">
-          {[
-            { icon: Map, so: 'Manhaj waxbarasho oo si xidhiidhsan loo qoray.', en: 'A structured, sequenced curriculum.' },
-            { icon: TrendingUp, so: 'Hagaajin xirfadaha hadalka iyo akhriska.', en: 'Improving speaking and reading skills.' },
-            { icon: BookOpen, so: 'Barashada Af-Soomaaliga sheekooyin sawir leh.', en: 'Learning with illustrated Somali stories.' },
-            { icon: Feather, so: 'Ogaanshaha dhaqanka iyo suugaanta Soomaaliyeed.', en: 'Discovering Somali culture and literature.' },
-            { icon: Star, so: 'Baro xawaarahaagaaga — maalmo iyo habeennada.', en: 'Learning at your own pace.' },
-            { icon: Smartphone, so: 'Telefoon, tablet iyo kombuyuutar — meel kasta.', en: 'On mobile, tablet and computer.' },
-          ].map(w => (
-            <div key={w.en} className="ph-why rv">
-              <span className="ph-why-icon"><w.icon size={20} /></span>
-              <div><p>{w.so}</p><p className="ph-sub light" lang="en">{w.en}</p></div>
-            </div>
-          ))}
+      {/* parent confidence */}
+      <section className="ph-section ph-conf-section" id="kalsooni">
+        <div className="ph-conf-grid">
+          <div className="ph-conf-copy">
+            <p className="ph-eyebrow rv">HORUMAR AAMIN AH · PARENT CONFIDENCE</p>
+            <h2 className="rv">Learning Somali Should Be Enjoyable.</h2>
+            <p className="ph-sub rv">Every lesson moves your child forward — with real audio, instant feedback and a path they can see.</p>
+            <ul className="ph-conf-list">
+              {[
+                ['Aqoonsiga xarfaha iyo dhawaaqyada', 'Recognise letters and sounds'],
+                ['Isku-dhafka dhawaaqyada erayo', 'Blend sounds into words'],
+                ['Akhrita jumlado fudud', 'Read simple sentences'],
+                ['Kor u qaadhista erayada', 'Develop vocabulary'],
+                ['Fahamka naxwaha', 'Understand grammar'],
+                ['Horumar casharro xakameysan', 'Progress through structured lessons'],
+              ].map(([so, en]) => (
+                <li key={en} className="rv"><Check size={16} aria-hidden="true" /> <span>{so}</span> <small lang="en">{en}</small></li>
+              ))}
+            </ul>
+          </div>
+          <div className="ph-conf-demo rv">
+            <p className="ph-demo-label">Toos u riix — live from the app <span lang="so">· dhagayso</span></p>
+            <BlendWord word="qalin" />
+            <p className="ph-sub center">“qalin” = pen · waxaan ku baranaynaa dhawaaqyada erayga kasta.</p>
+          </div>
         </div>
       </section>
 
-      {/* 11 — FAQ */}
+      {/* FAQ */}
       <section className="ph-section" id="su-aalo">
         <p className="ph-eyebrow center rv">SU'AALAHA BADAN</p>
         <h2 className="rv">Su'aalaha laga jawaabayo</h2>
         <FAQ />
       </section>
 
-      {/* 12 — final CTA */}
+      {/* final CTA */}
       <section className="ph-final rv">
         <h2>Safarkaaga Af-Soomaaliga Maanta Bilow!</h2>
         <p>Baro ereyo cusub, ku hadal kalsooni, akhri sheekooyin, kuna faan afkaaga hooyo.</p>
@@ -338,7 +426,7 @@ export function ParentsHome() {
         </div>
       </section>
 
-      {/* 13 — footer */}
+      {/* footer */}
       <footer className="ph-footer dark">
         <div className="ph-foot-grid">
           <div>

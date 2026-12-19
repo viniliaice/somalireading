@@ -17,7 +17,10 @@ const GATED_ROUTES = [
 ];
 
 test.beforeEach(async ({ page }) => {
-  await page.evaluate(() => localStorage.clear());
+  // Clear stored state before each app navigation. `addInitScript` runs before
+  // page scripts on every load (the old direct evaluate hit about:blank, where
+  // localStorage is denied in current Chromium).
+  await page.addInitScript(() => localStorage.clear());
 });
 
 for (const route of GATED_ROUTES) {
