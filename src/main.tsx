@@ -17,6 +17,8 @@ import {SignInPage, SignUpPage} from './auth/AuthPages';
 import {AccessGate} from './access/AccessGate';
 import {AccountPage} from './access/AccountPage';
 const StoryScene = lazy(() => import('./StoryScene'));
+// The free sample lessons from the homepage (no account needed); loaded only when opened.
+const TryLessonPage = lazy(() => import('./try/TryLessonPage'));
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-700.css';
 import '@fontsource/nunito/latin-700.css';
@@ -76,7 +78,7 @@ function StoryPage({onBack}:{onBack:()=>void}){
 function Root(){const [hash,setHash]=useState(()=>window.location.hash);useEffect(()=>{const f=()=>setHash(window.location.hash);window.addEventListener('hashchange',f);return()=>window.removeEventListener('hashchange',f)},[]);
  // Paid content (the learning app and the legacy phonics/culture experience) sits behind the
  // access gate: signed-out visitors get a sign-in prompt, signed-in customers without approved
- // access see the honest status notice. The marketing homepage, info pages and auth pages stay public.
- return <AuthProvider>{hash.startsWith('#/signin')?<SignInPage/>:hash.startsWith('#/signup')?<SignUpPage/>:hash.startsWith('#/account')?<AccountPage/>:hash.startsWith('#/xaraf')?<AccessGate><App/></AccessGate>:hash===''||hash==='#'||hash==='#/'?<ParentsHome/>:hash.startsWith('#/privacy')||hash.startsWith('#/terms')||hash.startsWith('#/help')?<InfoPage route={hash}/>:<AccessGate><SchoolApp/></AccessGate>}</AuthProvider>;}
+ // access see the honest status notice. The marketing homepage, info pages, auth pages and the four sample lessons (#/isku-day) stay public.
+ return <AuthProvider>{hash.startsWith('#/signin')?<SignInPage/>:hash.startsWith('#/signup')?<SignUpPage/>:hash.startsWith('#/account')?<AccountPage/>:hash.startsWith('#/xaraf')?<AccessGate><App/></AccessGate>:hash.startsWith('#/isku-day')?<Suspense fallback={null}><TryLessonPage hash={hash}/></Suspense>:hash===''||hash==='#'||hash==='#/'?<ParentsHome/>:hash.startsWith('#/privacy')||hash.startsWith('#/terms')||hash.startsWith('#/help')?<InfoPage route={hash}/>:<AccessGate><SchoolApp/></AccessGate>}</AuthProvider>;}
 const root = document.getElementById('root');
 if(root) createRoot(root).render(<React.StrictMode><Root/></React.StrictMode>);

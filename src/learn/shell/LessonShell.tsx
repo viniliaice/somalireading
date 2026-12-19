@@ -44,9 +44,17 @@ export interface LessonShellProps {
   /** One flashcard word marked remembered or not. */
   onVocab: (vocabId: string, correct: boolean) => void;
   onLegacyOpen?: (route: string) => void;
+  /**
+   * Optional: the lesson that comes next. When set, the finish page’s main button opens it
+   * (“Casharka xiga”) and leaving goes through a smaller button. Without it nothing changes.
+   */
+  next?: { label: string; onNext: () => void };
+  /** Optional wording for leaving the lesson (defaults: back to the stage map). */
+  exit?: { label: string; ariaLabel: string };
 }
 
-export function LessonShell({ lesson, onExit, onGrade, onVocab, onLegacyOpen }: LessonShellProps) {
+export function LessonShell({ lesson, onExit, onGrade, onVocab, onLegacyOpen, next: nextLesson, exit }: LessonShellProps) {
+  const exitLabel = exit?.label ?? 'Dib u noqo heerka';
   const steps = lesson.steps;
   // Page 0 is the intro, pages 1..n are the steps, page n+1 is the finish screen.
   const total = steps.length + 2;
@@ -61,7 +69,7 @@ export function LessonShell({ lesson, onExit, onGrade, onVocab, onLegacyOpen }: 
   const isFinish = index === steps.length + 1;
   const go = useCallback((i: number) => setIndex(Math.max(0, Math.min(i, steps.length + 1))), [steps.length]);
   const back = useCallback(() => (index === 0 ? onExit() : go(index - 1)), [index, onExit, go]);
-  const next = useCallback(() => (isFinish ? onExit() : go(index + 1)), [isFinish, onExit, go, index]);
+  const next = useCallback(() => (isFinish ? (nextLesson ? nextLesson.onNext() : onExit()) : go(index + 1)), [isFinish, nextLesson, onExit, go, index]);
 
   // Keyboard: ← / → turn pages, unless the learner is typing.
   useEffect(() => {
@@ -114,7 +122,7 @@ export function LessonShell({ lesson, onExit, onGrade, onVocab, onLegacyOpen }: 
     <WordTapContext.Provider value={wordTap}>
     <div className="sc-lesson sc-wizard ln-shell" data-lesson={lesson.id}>
       <div className="sc-wizard-top">
-        <button type="button" className="ln-exit" onClick={onExit} aria-label="Ka bax casharka, dib ugu noqo khariidadda heerka">
+        <button type="button" className="ln-exit" onClick={onExit} aria-label={exit?.ariaLabel ?? 'Ka bax casharka, dib ugu noqo khariidadda heerka'}>
           <X size={20} aria-hidden="true" /> <span>Ka bax</span>
         </button>
         <div className="sc-wizard-bar" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={index + 1} aria-label="Horumarka casharka">
@@ -172,6 +180,9 @@ export function LessonShell({ lesson, onExit, onGrade, onVocab, onLegacyOpen }: 
               <ul className="sc-goals">{lesson.recap.map((r, i) => <li key={i}><Emoji symbol="✅" size={20} /> <T text={r} /></li>)}</ul>
               <div className="sc-done-actions">
                 <button type="button" className="sc-btn secondary" onClick={() => { setFirstTry({}); setDone({}); go(0); }}><RotateCcw size={16} aria-hidden="true" /> Mar kale</button>
+                {nextLesson && (
+                  <button type="button" className="sc-btn ghost" onClick={onExit}>{exitLabel}</button>
+                )}
                 {lesson.legacyRoute && (
                   <button type="button" className="sc-btn ghost" onClick={() => onLegacyOpen?.(lesson.legacyRoute!)}>Qor oo sahami xarfaha <ArrowRight size={15} aria-hidden="true" /></button>
                 )}
@@ -183,12 +194,13 @@ export function LessonShell({ lesson, onExit, onGrade, onVocab, onLegacyOpen }: 
       </div>
 
       <div className="sc-wizard-nav">
-        <button type="button" className="sc-nav-back ln-back" onClick={back} aria-label={index === 0 ? 'Dib u noqo heerka' : 'Bogga hore'}>
+        <button type="button" className="sc-nav-back ln-back" onClick={back} aria-label={index === 0 ? exitLabel : 'Bogga hore'}>
           <ArrowLeft size={22} aria-hidden="true" /> <span>Dib</span>
         </button>
         <button type="button" className="sc-nav-next" onClick={next}>
           {index === 0 ? <>Aan bilowno <ArrowRight size={22} aria-hidden="true" /></>
-            : isFinish ? <>Dib u noqo heerka <Check size={20} aria-hidden="true" /></>
+            : isFinish && nextLesson ? <>{nextLesson.label} <ArrowRight size={22} aria-hidden="true" /></>
+            : isFinish ? <>{exitLabel} <Check size={20} aria-hidden="true" /></>
             : index === steps.length ? <>Dhammee <Emoji symbol="🎉" size={26} /></>
             : <>Xiga <ArrowRight size={22} aria-hidden="true" /></>}
         </button>
