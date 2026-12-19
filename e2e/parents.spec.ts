@@ -8,8 +8,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('homepage explains the product and shows both exact prices', async ({ page }) => {
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Baro Af-Soomaali. Akhri. Hadal. Faham.');
-  await expect(page.getByText('Learn Somali. Read confidently. Speak naturally.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Help Your Child Read Somali with Confidence');
+  await expect(page.getByText('From learning their first Somali sounds to mastering reading')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Start Learning' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore Free Lessons' })).toBeVisible();
   await expect(page.getByText('Wax Ka Baro Af-Soomaaliga', { ignoreCase: true })).toBeVisible();
   // pricing — exactly the two plans with the exact amounts and USD
   await expect(page.getByRole('heading', { name: 'Website Access', exact: true })).toBeVisible();
@@ -20,6 +22,8 @@ test('homepage explains the product and shows both exact prices', async ({ page 
   await expect(page.getByText('Waqti lacag-bixinta weli lama go’aamin').or(page.getByText('Waqti lacag-bixinta weli lama go\'aamin'))).toBeVisible();
   await expect(page.locator('.ph-plan')).toHaveCount(2);
   await expect(page.locator('.ph-plan.featured')).toHaveCount(1); // $25 plan gets stronger emphasis
+  // all seven real stages are listed — real titles/levels, no invented ages
+  await expect(page.locator('.ph-stage-card')).toHaveCount(7);
 });
 
 test('navigation works and content links now meet the access gate when signed out', async ({ page }) => {
@@ -74,6 +78,74 @@ test('faq accordion works', async ({ page }) => {
   await expect(q).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button', { name: /Sideen ku bixin karaa lacagta/ }).click();
   await expect(page.getByText('Nidaamka lacag-bixinta weli lama dhammaystirin')).toBeVisible();
+});
+
+test('phonics demo: tap a letter, hear it, and switch to combinations and words', async ({ page }) => {
+  const demo = page.locator('#dhawaaq');
+  await demo.scrollIntoViewIfNeeded();
+  await expect(demo.getByRole('heading', { name: 'Tap. Listen. Learn to Read.' })).toBeVisible();
+  // letters: all 26 real graphemes; tapping one selects it and shows its example word
+  await expect(demo.locator('.ph-letter-chip')).toHaveCount(26);
+  await demo.locator('.ph-letter-chip[aria-label="Xarafka b, dhagayso dhawaaqiisa"]').click();
+  await expect(demo.locator('.ph-letter-chip.on')).toHaveText('B');
+  await expect(demo.locator('.ph-letter-word-so')).toContainText('bisad');
+  // the approved recording plays through the real engine — an unapproved/missing
+  // sound would surface a message, so none may appear after the tap
+  await page.waitForTimeout(900);
+  await expect(demo.locator('.ph-demo-msg')).toHaveCount(0);
+  // combinations: A / BA / BAA drive the sound-out tiles
+  await demo.getByRole('tab', { name: 'Isku-darka' }).click();
+  await demo.locator('.ph-demo-chip', { hasText: /^ba$/ }).click();
+  await expect(demo.locator('.ph-seq-tile')).toHaveCount(2); // b + a
+  await demo.getByRole('tab', { name: 'Erayada' }).click();
+  await demo.locator('.ph-demo-chip', { hasText: /^bar$/ }).click();
+  await expect(demo.locator('.ph-seq-tile')).toHaveCount(3); // b + a + r
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('grammar demo: tap a word for its role, switch examples, legend is shown', async ({ page }) => {
+  const gram = page.locator('#naxwe');
+  await gram.scrollIntoViewIfNeeded();
+  await expect(gram.getByRole('heading', { name: 'Understand Somali Grammar Visually' })).toBeVisible();
+  // default example: Kani waa buug — tap the noun for its role and explanation
+  await expect(gram.locator('.ph-gtoken')).toHaveCount(3);
+  await gram.locator('.ph-gtoken', { hasText: /^buug$/ }).click();
+  await expect(gram.locator('.ph-role-chip')).toContainText('Magac');
+  await expect(gram.locator('.ph-gram-why')).toBeVisible();
+  // switch to the focus-particle example and tap “baa”
+  await gram.getByRole('tab', { name: 'Diirad: baa' }).click();
+  await expect(gram.locator('.ph-gtoken')).toHaveCount(3);
+  await gram.locator('.ph-gtoken', { hasText: /^baa$/ }).click();
+  await expect(gram.locator('.ph-role-chip')).toContainText('Diirad');
+  // legend shows every role
+  await expect(gram.locator('.ph-legend-item')).toHaveCount(7);
+});
+
+test('lesson preview: sample activities give real feedback and track progress', async ({ page }) => {
+  const prev = page.locator('#cashar');
+  await prev.scrollIntoViewIfNeeded();
+  await expect(prev.getByRole('heading', { name: 'Experience a Real Lesson' })).toBeVisible();
+  // phonics sample: first-letter question — wrong greys out, right passes
+  await expect(prev.locator('.ph-preview-tabs button')).toHaveCount(4);
+  const wrong = prev.locator('.sc-kid-option').filter({ hasNotText: 'B b' }).first();
+  const right = prev.locator('.sc-kid-option', { hasText: /^B b$/ });
+  await wrong.click();
+  await expect(prev.locator('.sc-kid-option.wrong')).toHaveCount(1);
+  await right.click();
+  await expect(prev.locator('.ph-preview-feedback')).toContainText('Waa sax');
+  // grammar sample: fill in the focus particle
+  await prev.getByRole('tab', { name: 'Naxwe' }).click();
+  await prev.locator('.sc-chip', { hasText: /^waa$/ }).click();
+  await prev.getByRole('button', { name: 'Hubi' }).click();
+  await expect(prev.getByText('Jawaabta saxda ah:', { exact: false })).toBeVisible();
+  await expect(prev.locator('.ph-preview-feedback')).toContainText('Mar kale');
+  await prev.getByRole('button', { name: /Mar kale/ }).click();
+  await prev.locator('.sc-chip', { hasText: /^baa$/ }).click();
+  await prev.getByRole('button', { name: 'Hubi' }).click();
+  await expect(prev.locator('.ph-preview-feedback')).toContainText('Waa sax');
+  await expect(prev.locator('.ph-preview-progress span.on')).toHaveCount(2); // phonics + grammar
+  // limited free content: a note points at pricing, nothing is written anywhere
+  await expect(prev.locator('.ph-preview-note')).toContainText('Tusaale kooban');
 });
 
 test('parents page fits phone and desktop with no horizontal overflow', async ({ page }) => {
